@@ -1,6 +1,12 @@
+# PAPI Counter Interfaces
+
 # [High Level API](papi-hl.md)
 
-# Welcome
+The high level API (Application Programming Interface) lets you record hardware events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is designed for simplicity, not flexibility. For more details , click [here](papi-hl.md) or on the title above. 
+
+
+
+## Welcome
 
 Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
 
