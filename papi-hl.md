@@ -1,0 +1,133 @@
+# High Level API
+The high-level API (**A**pplication **P**rogramming **I**nterface) provides the ability to record hardware events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is intended for programmers who want to perform simple event measurements in a very convenient way as they only have to mark code sections. Events to be recorded are determined via an environment variable that lists comma separated events for any component. This enables the programmer to perform different measurements without recompiling. In addition, the programmer does not need to take care of printing hardware events since an output is generated at the end of each measurement.
+
+Some of the benefits of using the high-level API rather than the low-level API are that it is easier to use and requires less setup. This ease of use comes with somewhat higher overhead and loss of flexibility.
+
+It should also be noted that the high-level API can be used in conjunction with the low-level API and in fact does call the low-level API.
+
+The three functions of the high-level API, as shown in the table below, allow the programmer to record and print specific hardware events from both C and Fortran.
+
+Function name                                          | Description
+------------------------------------------------------ | ----------------------------------------------
+[**PAPI\_hl\_region_begin**]() (const char \*region)   | begin a new region for reading hardware events
+[**PAPI\_hl\_read**]() (const char \*region)           | read hardware events inside a region
+[**PAPI\_hl\_region_end**]() (const char \*region)     | end region and store difference of hardware events
+
+# Recording Hardware Events
+The following code example shows the use of high-level API by marking a code section.
+### C:
+```c
+#include "papi.h"
+	
+int main()
+{
+	int retval;
+			
+	retval = PAPI_hl_region_begin("computation");
+	if ( retval != PAPI_OK )
+		handle_error(1);
+		
+	/* Do some computation here */
+		
+	retval = PAPI_hl_region_end("computation");
+	if ( retval != PAPI_OK )
+		handle_error(1);
+}
+```    
+
+### Fortran:
+```fortran
+#include "fpapi.h"
+
+      program main
+      integer retval
+
+      call PAPIf_hl_region_begin("computation", retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_region_begin failed!"
+      end if
+
+      !do some computation here
+
+      call PAPIf_hl_region_end("computation", retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_region_end failed!"
+      end if
+      
+      end program main
+```
+**Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside a region. However, the name argument must match the corresponding region name.
+    
+#### Measurement Run:
+If events are not specified via environment variable **PAPI_EVENTS** an output with default events will be generated after the run.
+If supported by the respective machine the following default events will be recorded:
+
+* perf::TASK-CLOCK
+* PAPI\_TOT\_INS
+* PAPI\_TOT\_CYC
+* PAPI\_FP\_INS
+* PAPI\_FP\_OPS
+
+**Note:** Default events that are not available on the current machine, e.g. PAPI\_FP\_OPS, will be automatically skipped. If **PAPI_EVENTS** is set no default events will be recorded.
+
+The output will be generated in the current directory by default. However, it is recommended to specify an output directory for larger measurements, especially for MPI applications via environment variable  **PAPI\_OUTPUT\_DIRECTORY**.
+
+Example for setting hardware events and output directory:
+
+```bash
+export PAPI_EVENTS="PAPI_TOT_INS,PAPI_TOT_CYC"
+export PAPI_OUTPUT_DIRECTORY=$scratch/measurement
+```
+
+This will generate a directory called "papi" in "$scratch/measurement" that contains one or more output files in case of a MPI application.
+
+**Note:** Hardware events are stored as delta values meaning the difference of the value from the end region call and the begin region call. Other events like temperature or power can be specified as instant values, see below. In this case only the value of the end region call is stored.
+
+Example for setting instant events:
+
+```bash
+export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
+```
+
+##### Possible output file for a serial application:
+```bash
+cat papi/rank_Y8wOaM 
+CPU in MHz:1994
+Thread,JSON{Region:{Event:Value,...},...}
+140306573408448,{"computation":{"REGION_COUNT":"4","CYCLES":"803553532","PAPI_TOT_INS":"800005802","PAPI_TOT_CYC":"800319604"}}
+```
+**Note:** The output example above shows hardware events for the region "computation". As it is a serial application there is only one thread containing hardware events. In case of a thread parallel application there would be a line for each thread. MPI applications would be saved in multiple files, each per MPI rank. In case more measurements will be performed, the high-level API will not overwrite or delete old measurement directories. Instead, a timestamp is added to the old directory.
+
+#### Human-Readable Output:
+
+The generated measurement directory, see above, can be converted in a better readable output via python. The python script **papi\_hl\_output\_writer.py** generates a JSON output file that contains all threads and MPI ranks of the measurement as well as derived metrics like IPC and others.
+
+Example to generate a JSON output:
+
+```json
+python papi_hl_output_writer.py --source=papi --type=accumulated
+{
+    "computation": {
+        "Region count": 4,
+        "Real time in s": 0.4,
+        "IPC": 1.0,
+        "Number of ranks": 1,
+        "Number of threads": 1,
+        "Number of processes": 1
+    }
+}
+```
+**Note:** The JSON output example above has been generated with the type option "accumulated" which summarizes performance events over all threads and MPI ranks. Use "**papi\_hl\_output\_writer.py --help**" to see all available options.
+
+
+# High Level API Advanced
+
+The following four functions of the high-level API are optional and allow the user to control initialization and finalization as well as determine PAPI events and trigger output generation from both C and Fortran. 
+
+Function name                                          | Description
+-------------------------------------------------------| ----------------------------------------------
+[**PAPI\_hl\_init**]() ()                              | intialize high-level API
+[**PAPI\_hl\_finalize**]() ()                          | shutdown eventsets and clear up everything
+[**PAPI\_hl\_set_events**]() (const char \*region)     | set specfic events to be recorded
+[**PAPI\_hl\_print_output**]() ()                      | generate output
+
