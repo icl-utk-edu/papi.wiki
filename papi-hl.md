@@ -2,7 +2,7 @@
 The high-level API (**A**pplication **P**rogramming **I**nterface) provides the ability to record hardware events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is intended for programmers who want to perform simple event measurements in a very convenient way as they only have to mark code sections. Events to be recorded are determined via an environment variable that lists comma separated events for any component. This enables the programmer to perform different measurements without recompiling. In addition, the programmer does not need to take care of printing hardware events since an output is generated at the end of each measurement.
 
 Some of the benefits of using the high-level API rather than the low-level API are that it is easier to use and requires less setup.
-The dynamic determination of hardware events via the environment variable and the automatic detection of components makes the use of the high-level API very flexible.
+The dynamic setting of hardware events via the environment variable and the automatic detection of components makes the use of the high-level API extremely simple.
 
 It should also be noted that the high-level API can be used in conjunction with the low-level API and in fact does call the low-level API.
 
