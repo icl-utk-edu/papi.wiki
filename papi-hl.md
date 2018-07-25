@@ -90,14 +90,14 @@ Example for setting instant events:
 export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
 ```
 
-##### Possible output file for a serial application:
+#### Possible output file for a serial application:
 ```bash
 cat papi/rank_Y8wOaM 
 CPU in MHz:1994
 Thread,JSON{Region:{Event:Value,...},...}
 140306573408448,{"computation":{"REGION_COUNT":"4","CYCLES":"803553532","PAPI_TOT_INS":"800005802","PAPI_TOT_CYC":"800319604"}}
 ```
-**Note:** The output example above shows hardware events for the region "computation". As it is a serial application there is only one thread containing hardware events. In case of a thread parallel application there would be a line for each thread. MPI applications would be saved in multiple files, each per MPI rank. In case more measurements will be performed, the high-level API will not overwrite or delete old measurement directories. Instead, a timestamp is added to the old directory.
+**Note:** The output example above shows hardware events for the region "computation". As it is a serial application there is only one thread containing hardware events. In case of a thread parallel application there would be a line for each thread. MPI applications would be saved in multiple files, each per MPI rank. In case more measurements are performed, the high-level API will not overwrite or delete old measurement directories. Instead, a timestamp is added to the old directory.
 
 #### Human-Readable Output:
 
