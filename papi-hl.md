@@ -15,7 +15,7 @@ Function name                                          | Description
 [**PAPI\_hl\_region_end**]() (const char \*region)     | end region and store difference of hardware events
 
 # Recording Hardware Events
-The following code example shows the use of high-level API by marking a code section.
+The following code example shows the use of the high-level API by marking a code section.
 ### C:
 ```c
 #include "papi.h"
@@ -60,8 +60,8 @@ int main()
 **Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside a region. However, the name argument must match the corresponding region name.
     
 #### Measurement Run:
-If events are not specified via environment variable **PAPI_EVENTS** an output with default events will be generated after the run.
-If supported by the respective machine the following default events will be recorded:
+If events are not specified via environment variable **PAPI_EVENTS** an output with default events is generated after the run.
+If supported by the respective machine the following default events are recorded:
 
 * perf::TASK-CLOCK
 * PAPI\_TOT\_INS
@@ -69,9 +69,9 @@ If supported by the respective machine the following default events will be reco
 * PAPI\_FP\_INS
 * PAPI\_FP\_OPS
 
-**Note:** Default events that are not available on the current machine, e.g. PAPI\_FP\_OPS, will be automatically skipped. If **PAPI_EVENTS** is set no default events will be recorded.
+**Note:** Default events that are not available on the current machine, e.g. PAPI\_FP\_OPS, are automatically skipped. If **PAPI_EVENTS** is set no default events are recorded.
 
-The output will be generated in the current directory by default. However, it is recommended to specify an output directory for larger measurements, especially for MPI applications via environment variable  **PAPI\_OUTPUT\_DIRECTORY**.
+The output is generated in the current directory by default. However, it is recommended to specify an output directory for larger measurements, especially for MPI applications via environment variable  **PAPI\_OUTPUT\_DIRECTORY**.
 
 Example for setting hardware events and output directory:
 
@@ -97,7 +97,7 @@ CPU in MHz:1994
 Thread,JSON{Region:{Event:Value,...},...}
 140306573408448,{"computation":{"REGION_COUNT":"4","CYCLES":"803553532","PAPI_TOT_INS":"800005802","PAPI_TOT_CYC":"800319604"}}
 ```
-**Note:** The output example above shows hardware events for the region "computation". As it is a serial application there is only one thread containing hardware events. In case of a thread parallel application there would be a line for each thread. MPI applications would be saved in multiple files, each per MPI rank. In case more measurements are performed, the high-level API will not overwrite or delete old measurement directories. Instead, a timestamp is added to the old directory.
+**Note:** The output example above shows hardware events for the region "computation". As it is a serial application there is only one thread containing hardware events. In case of a thread parallel application there would be a line for each thread. MPI applications would be saved in multiple files, each per MPI rank. In case more measurements are performed, the high-level library will not overwrite or delete old measurement directories. Instead, a timestamp is added to the old directory.
 
 #### Human-Readable Output:
 
@@ -131,4 +131,93 @@ Function name                                          | Description
 [**PAPI\_hl\_finalize**]() ()                          | shutdown eventsets and clear up everything
 [**PAPI\_hl\_set_events**]() (const char \*region)     | set specfic events to be recorded
 [**PAPI\_hl\_print_output**]() ()                      | generate output
+
+The following code example shows the use of the advanced high-level API.
+### C:
+```c
+#include "papi.h"
+	
+int main()
+{
+	int retval;
+	
+	retval = PAPI_hl_init();
+	if ( retval != PAPI_OK )
+		handle_error(1);
+		
+	retval = PAPI_hl_set_events("perf::TASK-CLOCK, PAPI_TOT_INS");
+	if ( retval != PAPI_OK )
+		handle_error(1);
+
+			
+	retval = PAPI_hl_region_begin("computation");
+	if ( retval != PAPI_OK )
+		handle_error(1);
+		
+	/* Do some computation here */
+	
+	retval = PAPI_hl_read("computation");
+	if ( retval != PAPI_OK )
+		handle_error(1);
+	
+	/* Do some computation here */
+		
+	retval = PAPI_hl_region_end("computation");
+	if ( retval != PAPI_OK )
+		handle_error(1);
+		
+	PAPI_hl_print_output();
+	
+	retval = PAPI_hl_finalize();
+	if ( retval != PAPI_OK )
+		handle_error(1);
+}
+```    
+
+### Fortran:
+```fortran
+#include "fpapi.h"
+
+      program main
+      integer retval
+      
+      call PAPIf_hl_init(retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_init failed!"
+      end if
+      
+      call PAPIf_hl_set_events("perf::TASK-CLOCK,PAPI_TOT_INS", retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_set_events failed!"
+      end if
+
+      call PAPIf_hl_region_begin("computation", retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_region_begin failed!"
+      end if
+
+      !do some computation here
+      
+      call PAPIf_hl_read("main", retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_read failed!"
+      end if
+      
+      !do some computation here
+
+      call PAPIf_hl_region_end("computation", retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_region_end failed!"
+      end if
+      
+      call PAPIf_hl_print_output()
+
+      call PAPIf_hl_finalize(retval)
+      if ( retval .NE. PAPI_OK ) then
+         write (*,*) "PAPIf_hl_finalize failed!"
+      end if
+      
+      end program main
+```
+
 
