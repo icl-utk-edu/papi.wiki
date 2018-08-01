@@ -198,7 +198,7 @@ int main()
 
       !do some computation here
       
-      call PAPIf_hl_read("main", retval)
+      call PAPIf_hl_read("computation", retval)
       if ( retval .NE. PAPI_OK ) then
          write (*,*) "PAPIf_hl_read failed!"
       end if
