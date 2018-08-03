@@ -69,7 +69,10 @@ If supported by the respective machine the following default events are recorded
 * PAPI\_FP\_INS
 * PAPI\_FP\_OPS
 
-**Note:** Default events that are not available on the current machine, e.g. PAPI\_FP\_OPS, are automatically skipped. If **PAPI_EVENTS** is set no default events are recorded.
+**Note:** Default events that are not available on the current machine, e.g. PAPI\_FP\_OPS, are automatically skipped.
+If **PAPI_EVENTS** is set, no default events are recorded.
+If some of the specified events cannot be interpreted, only the correct ones are taken for the measurement.
+Set environment variable **PAPI_VERBOSE=1** to get more information.
 
 The output is generated in the current directory by default. However, it is recommended to specify an output directory for larger measurements, especially for MPI applications via environment variable  **PAPI\_OUTPUT\_DIRECTORY**.
 
@@ -127,7 +130,7 @@ The following four functions of the high-level API are optional and allow the us
 
 Function name                                          | Description
 -------------------------------------------------------| ----------------------------------------------
-[**PAPI\_hl\_init**]() ()                              | intialize high-level API
+[**PAPI\_hl\_init**]() ()                              | intialize high-level library
 [**PAPI\_hl\_finalize**]() ()                          | shutdown eventsets and clear up everything
 [**PAPI\_hl\_set_events**]() (const char \*region)     | set specfic events to be recorded
 [**PAPI\_hl\_print_output**]() ()                      | generate output
