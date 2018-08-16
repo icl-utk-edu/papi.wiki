@@ -6,7 +6,8 @@ The high level API (Application Programming Interface) lets you record hardware 
 
 
 ***
-## Welcome
+
+<!--## Welcome
 
 Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
 
@@ -47,4 +48,4 @@ You can check out the source of this page to see how that's done, and make sure 
 [lexers]: http://pygments.org/docs/lexers/
 
 
-Have fun!
+Have fun!-->
