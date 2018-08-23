@@ -132,7 +132,7 @@ Function name                                          | Description
 -------------------------------------------------------| ----------------------------------------------
 [**PAPI\_hl\_init**]() ()                              | intialize high-level library
 [**PAPI\_hl\_finalize**]() ()                          | shutdown eventsets and clear up everything
-[**PAPI\_hl\_set_events**]() (const char \*region)     | set specfic events to be recorded
+[**PAPI\_hl\_set_events**]() (const char \*events)     | set specfic events to be recorded
 [**PAPI\_hl\_print_output**]() ()                      | generate output
 
 The following code example shows the use of the advanced high-level API.
@@ -222,5 +222,3 @@ int main()
       
       end program main
 ```
-
-
