@@ -85,7 +85,7 @@ Example for setting performance events and output directory:
 
 ```bash
 export PAPI_EVENTS="PAPI_TOT_INS,PAPI_TOT_CYC"
-export PAPI_OUTPUT_DIRECTORY=$scratch/measurement
+export PAPI_OUTPUT_DIRECTORY="$scratch/measurement"
 ```
 
 This will generate a directory called "papi" in "$scratch/measurement" that contains one or more output files in case of a MPI application.
