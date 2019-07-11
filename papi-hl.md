@@ -75,9 +75,6 @@ If supported by the respective machine the following default events are recorded
 If **PAPI_EVENTS** is set, the default events are not recorded (unless they are added to **PAPI_EVENTS**).
 If some of the specified events cannot be interpreted, only the correct ones are taken for the measurement.
 
-<!---
-Set environment variable **PAPI_VERBOSE=1** to get more information.
--->
 
 The output is generated in the current directory by default. However, it is recommended to specify an output directory for larger measurements, especially for MPI applications via environment variable  **PAPI\_OUTPUT\_DIRECTORY**.
 
@@ -85,7 +82,7 @@ Example for setting performance events and output directory:
 
 ```bash
 export PAPI_EVENTS="PAPI_TOT_INS,PAPI_TOT_CYC"
-export PAPI_OUTPUT_DIRECTORY="$scratch/measurement"
+export PAPI_OUTPUT_DIRECTORY="scratch/measurement"
 ```
 
 This will generate a directory called "papi" in "$scratch/measurement" that contains one or more output files in case of a MPI application.
