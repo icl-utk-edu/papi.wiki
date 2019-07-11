@@ -85,7 +85,7 @@ export PAPI_EVENTS="PAPI_TOT_INS,PAPI_TOT_CYC"
 export PAPI_OUTPUT_DIRECTORY="scratch/measurement"
 ```
 
-This will generate a directory called "papi" in "$scratch/measurement" that contains one or more output files in case of a MPI application.
+This will generate a directory called "papi" in "scratch/measurement" that contains one or more output files in case of a MPI application.
 
 **Note:** Performance events are stored as delta values, meaning the difference of the value from the end region call and the begin region call. Some events, like temperature or power, are specified as instantaneous values (see example below). In this case, only the value of the end region call is stored.
 
