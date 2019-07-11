@@ -95,7 +95,7 @@ Example for setting instantaneous events:
 export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
 ```
 
-#### Possible Output File
+#### Possible Output File:
 
 Example of an output file for a serial application:
 
