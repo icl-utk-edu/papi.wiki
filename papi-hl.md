@@ -83,7 +83,7 @@ The output is generated in the current directory by default. However, it is reco
 
 Example for setting performance events and output directory:
 
-```
+```bash
 export PAPI_EVENTS="PAPI_TOT_INS,PAPI_TOT_CYC"
 export PAPI_OUTPUT_DIRECTORY=$scratch/measurement
 ```
@@ -94,7 +94,7 @@ This will generate a directory called "papi" in "$scratch/measurement" that cont
 
 Example for setting instantaneous events:
 
-```
+```bash
 export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
 ```
 
@@ -158,7 +158,7 @@ The new high-level API also supports multiplexing of cpu core events via the env
 
 Enable multiplexing support:
 
-```
+```bash
 export PAPI_MULTIPLEX=1
 ```
 
