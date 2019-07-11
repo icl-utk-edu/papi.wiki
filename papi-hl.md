@@ -102,7 +102,7 @@ export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
 
 Example of an output file for a serial application:
 
-```json
+```bash
 cat papi/rank_Y8wOaM 
 {
   "cpu in mhz":"1995",
@@ -134,7 +134,7 @@ The generated measurement output (see example above) can be converted in a bette
 
 Example to generate an enhanced output:
 
-```json
+```bash
 papi_hl_output_writer.py --type=accumulate
 {
     "computation": {
