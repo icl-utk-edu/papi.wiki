@@ -134,7 +134,7 @@ The generated measurement output (see example above) can be converted in a bette
 
 Example to generate an enhanced output:
 
-```bash
+```
 papi_hl_output_writer.py --type=accumulate
 {
     "computation": {
