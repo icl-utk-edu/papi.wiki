@@ -58,7 +58,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 ***
 
 
-# PAPI 5.6.0 Release {#myid2}
+### PAPI 5.6.0 Release {#myid2}
 
 PAPI 5.6.0 was released December 20, 2017. It contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events.  Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
 
