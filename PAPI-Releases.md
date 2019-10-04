@@ -1,8 +1,8 @@
 # PAPI Releases
 
-* [PAPI 5.7.0 Release](#PAPI-5.7.0-Release) March 4, 2019
+* [PAPI 5.7.0 Release](#papi-5.7.0-release) March 4, 2019
 
-* [PAPI 5.6.0 Release](#PAPI-5.6.0-Release) December 20, 2017
+* [PAPI 5.6.0 Release](#papi-5.6.0-release) December 20, 2017
 
 
 
