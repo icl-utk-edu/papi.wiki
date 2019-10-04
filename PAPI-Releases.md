@@ -6,8 +6,8 @@
 * [View License](#markdown-header-license) 
 
 
-***
 
+***
 # PAPI 5.7.0 Release 
 ***
 
@@ -130,7 +130,7 @@ For specific and detailed information on changes made in this release, see Chang
 
 ***
 # License
-
+***
 
 Copyright © 2019 The University of Tennessee. All rights reserved.
 
