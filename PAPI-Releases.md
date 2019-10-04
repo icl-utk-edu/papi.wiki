@@ -2,15 +2,15 @@
 
 * [PAPI 5.7.0 Release](#papi-570-release) March 4, 2019
 
-* [PAPI 5.6.0 Release](#myid2) December 20, 2017
+* [PAPI 5.6.0 Release](#PAPI-560-Release) December 20, 2017
 
 
 
 ***
 
-
-
 # PAPI 5.7.0 Release
+
+***
 
 PAPI 5.7.0 was released March 4, 2019. This release includes a new component, called "pcp", which interfaces to the Performance Co-Pilot (PCP). It enables PAPI users to monitor IBM POWER9 hardware performance events, particularly shared “NEST” events without root access.
 
@@ -57,8 +57,9 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 
 ***
 
+# PAPI 5.6.0 Release
 
-### PAPI 5.6.0 Release {#myid2}
+***
 
 PAPI 5.6.0 was released December 20, 2017. It contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events.  Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
 
