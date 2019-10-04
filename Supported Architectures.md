@@ -1,9 +1,14 @@
 # Supported Architectures
 
+## AMD
 
+Family 17h Zeppelin Zen
 
-| d |   |   |   |   |
-|---|---|---|---|---|
-|   |   |   |   |   |
-|   |   |   |   |   |
-|   |   |   |   |   |
+## AMD GPUs
+
+***
+
+| Day     | Meal    | Price |
+| --------|---------|-------|
+| Monday  | pasta   | $6    |
+| Tuesday | chicken | $8    |
