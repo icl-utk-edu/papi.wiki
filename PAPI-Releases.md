@@ -2,7 +2,7 @@
 
 * [PAPI 5.7.0 Release](#PAPI-5.7.0-Release) March 4, 2019
 
-* [PAPI 5.6.0 Release](#PAPI-5.6.0-Release-(December-20,-2017) December 20, 2017
+* [PAPI 5.6.0 Release](#PAPI-5.6.0-Release) December 20, 2017
 
 
 
@@ -12,7 +12,7 @@
 
 # PAPI 5.7.0 Release
 
-PAPI 5.7 is available since March 4, 2019. This release includes a new component, called "pcp", which interfaces to the Performance Co-Pilot (PCP). It enables PAPI users to monitor IBM POWER9 hardware performance events, particularly shared “NEST” events without root access.
+PAPI 5.7.0 was released March 4, 2019. This release includes a new component, called "pcp", which interfaces to the Performance Co-Pilot (PCP). It enables PAPI users to monitor IBM POWER9 hardware performance events, particularly shared “NEST” events without root access.
 
 This release also upgrades the (to date read-only) PAPI “nvml” component with write access to the information and controls exposed via the NVIDIA Management Library. The PAPI “nvml” component now supports both---measuring and capping power usage---on recent NVIDIA GPU architectures (e.g. V100).
 
@@ -58,9 +58,9 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 ***
 
 
-# PAPI 5.6.0 Release (December 20, 2017)
+# PAPI 5.6.0 Release
 
-PAPI 5.6.0 contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events.  Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
+PAPI 5.6.0 was released December 20, 2017. It contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events.  Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
 
 For specific and detailed information on changes made in this release, see ChangeLogP560.txt for keywords of interest or go directly to the PAPI git repository.
 
