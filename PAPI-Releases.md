@@ -2,7 +2,7 @@
 
 * [PAPI 5.7.0 Release](#papi-570-release) March 4, 2019
 
-* [PAPI 5.6.0 Release](#PAPI-560-Release) December 20, 2017
+* [PAPI 5.6.0 Release](#heike) December 20, 2017
 
 
 
@@ -57,7 +57,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 
 ***
 
-# PAPI 560 Release
+# Heike
 
 ***
 
