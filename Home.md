@@ -14,6 +14,7 @@ The objective is to enable monitoring of both types of performance events—hard
 
 ## [Downloading and Installing PAPI](Downloading-and-Installing-PAPI.md)
 
+## [PAPI 5.7.0 Release](PAPI-5.7.0-Release)
 
 # PAPI Counter Interfaces
 
