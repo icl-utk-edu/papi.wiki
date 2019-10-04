@@ -57,7 +57,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 
 ***
 
-# PAPI 5.6.0 Release
+# PAPI 560 Release
 
 ***
 
