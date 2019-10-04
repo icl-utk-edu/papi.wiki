@@ -2,6 +2,8 @@
 
 * [PAPI 5.7.0 Release](#markdown-header-papi-570-release) March 4, 2019
 * [PAPI 5.6.0 Release](#markdown-header-papi-560-release) December 20, 2017
+* [PAPI 5.5.1 Release](#markdown-header-papi-551-release) November 18, 2016
+* [View License](#markdown-header-license) 
 
 
 
@@ -104,3 +106,42 @@ To verify the integrity of the download, check the MD5 hash "md5sum papi-5.6.0.t
 
 
 ***
+***
+# PAPI 5.5.1 Release 
+***
+***
+
+PAPI 5.5.1 was released November, 18, 2016. This is a point release intended primarily to add support for uncore performance monitoring events on Intel Xeon Phi Knights Landing (KNL).  Other minor bugfixes have also been made.
+
+For specific and detailed information on changes made in this release, see ChangeLogP551.txt for keywords of interest or go directly to the PAPI git repository.
+
+
+## New Platforms
+
+* Added Knights Landing (KNL) uncore event support via libpfm4.
+
+
+## Bug Fixes
+
+* Fix some possible string termination problems.
+* Cleanup lustre and mx components.
+* Enable RAPL for Broadwell-EP.
+
+
+## [Download papi-5.5.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-5.5.1.tar.gz)
+
+
+***
+***
+# License
+***
+***
+
+Copyright © 2019 The University of Tennessee. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+* Redistribution of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+* Redistribution in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer listed in this license in the documentation and/or other materials provided with the distribution.
+* Neither the name of the copyright holders nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+This software is provided by the copyright holders and contributors "as is" and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. in no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
