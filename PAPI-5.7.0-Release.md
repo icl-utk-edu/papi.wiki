@@ -9,9 +9,7 @@ We have added power monitoring as well as PMU support for recent Intel architect
 For specific and detailed information on changes made for this release, see ChangeLogP570.txt for filenames or keywords of interest and change summaries, or go directly to the [PAPI git repository](https://bitbucket.org/icl/papi.git).
 
 
-
 ## Some Major Changes for PAPI 5.7 include:
-
 
 * Added the component PCP (Performance Co-Pilot, IBM) which allows access toPCP events via the PAPI interface.
 * Added support for IBM POWER9 processors.
@@ -32,7 +30,8 @@ For specific and detailed information on changes made for this release, see Chan
 * Cleaning up of the source code, added documentation and test/utility files.
 
 
-## Acknowledgements:
+## Acknowledgements
+
 This release is the result of efforts from many people. The PAPI team would like to express special Thanks to Vince Weaver, Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Phil Mucci, and Konstantin Stefanov.
 
 
