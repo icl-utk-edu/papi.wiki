@@ -55,6 +55,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 
 
 
+***
 # PAPI 5.6.0 Release
 ***
 
@@ -101,10 +102,9 @@ To verify the integrity of the download, check the MD5 hash "md5sum papi-5.6.0.t
     fdd075860b2bc4b8de8b8b5c3abf594a
 
 
-***
+
 ***
 # PAPI 5.5.1 Release 
-***
 ***
 
 PAPI 5.5.1 was released November, 18, 2016. This is a point release intended primarily to add support for uncore performance monitoring events on Intel Xeon Phi Knights Landing (KNL).  Other minor bugfixes have also been made.
@@ -127,8 +127,8 @@ For specific and detailed information on changes made in this release, see Chang
 ## [Download papi-5.5.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-5.5.1.tar.gz)
 
 
-***
 
+***
 # License
 
 
