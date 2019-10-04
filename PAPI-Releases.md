@@ -7,11 +7,11 @@
 
 
 ***
+***
 
-<span style="color:blue"> 
 # PAPI 5.7.0 Release 
-</span>
 
+***
 ***
 
 PAPI 5.7.0 was released March 4, 2019. This release includes a new component, called "pcp", which interfaces to the Performance Co-Pilot (PCP). It enables PAPI users to monitor IBM POWER9 hardware performance events, particularly shared “NEST” events without root access.
