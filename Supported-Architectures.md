@@ -16,7 +16,7 @@
 |**ARM** | Cortex, Cavium ThunderX, ARM64 | uncore | |
 |**Cray**| Gemini network | |
 |        | Aries network | | 
-|**IBM** | Power 9 | "NEST" event support via PCP, power monitoring (lmsensors) |
+|**IBM** | Power 9 | "NEST" event support via PCP, Power monitoring (lmsensors) |
 |        | Power 5, 6, 7, 8 |  |
 |        | Blue Gene Q   | 5D-Torus, I/O system, EMON power monitoring |
 |        | Blue Gene L,P | |
@@ -32,4 +32,8 @@
 |        | Knights Landing | Power monitoring and capping |
 |        | Knights Corner | Power monitoring |
 |**InfiniBand**| InfiniBand network | |
-|**NVIDIA**| Tesla, Kepler, Maxwell, Pascal, Volta | NVLink, Power monitoring and capping  |
+|**NVIDIA**| Tesla, Kepler, Maxwell, Pascal, Volta | NVLink, Power monitoring and capping |
+|        | Pascal | NVLink, Power monitoring |
+|        | Maxwell | Power monitoring |
+|        | Kepler | Power monitoring |
+|        | Tesla | |
