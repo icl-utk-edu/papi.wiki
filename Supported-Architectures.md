@@ -10,6 +10,8 @@
 |        | Family 12h   | |
 |        | Family 11h   | |
 |        | Family 10h   | |
+|        | Opteron      | |
+|        | Athlon       | |
 |**AMD GPUs**| Vega     | power monitoring, temperature, fan |
 |**ARM** | Cortex, Cavium ThunderX, ARM64 | uncore | |
 |**Cray**| Gemini network | |
@@ -18,7 +20,9 @@
 |        | Power 5, 6, 7, 8 |  |
 |        | Blue Gene Q   | 5D-Torus, I/O system, EMON power monitoring |
 |        | Blue Gene L,P | |
-|**Intel**| Skylake, Kabylake, Cascadelake | Power monitoring and capping |
+|**Intel**| Cascadelake | Power monitoring and capping |
+|        | Kabylake  | Power monitoring and capping |
+|        | Skylake | Power monitoring and capping |
 |        | Broadwell (H/DE/EP) | Power monitoring and capping |
 |        | Haswell (EP) | Power monitoring and capping |
 |        | Ivy Bridge (EP) | Power monitoring |
@@ -28,6 +32,4 @@
 |        | Knights Landing | Power monitoring and capping |
 |        | Knights Corner | Power monitoring |
 |**InfiniBand**| InfiniBand network | |
-|**NVIDIA**| Tesla, Kepler, Maxwell, Pascal, Volta | support for multiple GPUs |
-|        |   | support for NVLink | 
-|        |   | Power monitoring and capping |
+|**NVIDIA**| Tesla, Kepler, Maxwell, Pascal, Volta | NVLink, Power monitoring and capping  |
