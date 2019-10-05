@@ -1,7 +1,7 @@
 # Supported Architectures
 
 
-| Vendor | Architecture | Additional Support |
+| Vendor | Hardware counter (core, uncore) | Additional Support |
 |--------|--------------|--------------------|
 |**AMD** | Family 17h Zeppelin Zen | power monitoring |
 |        | Family 16h Jaguar | |
@@ -14,7 +14,7 @@
 |**ARM** | Cortex, Cavium ThunderX, ARM64 | uncore | |
 |**Cray**| Gemini network | |
 |        | Aries network | | 
-|**IBM** | Power 9 | power monitoring (lmsensors) |
+|**IBM** | Power 9 | "NEST" event support via PCP, power monitoring (lmsensors) |
 |        | Power 5, 6, 7, 8 |  |
 |        | Blue Gene Q   | 5D-Torus, I/O system, EMON power/energy |
 |        | Blue Gene L,P | |
