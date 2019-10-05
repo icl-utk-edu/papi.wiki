@@ -32,7 +32,7 @@
 |        | Knights Landing | Power monitoring and capping |
 |        | Knights Corner | Power monitoring |
 |**InfiniBand**| InfiniBand network | |
-|**NVIDIA**| Tesla, Kepler, Maxwell, Pascal, Volta | NVLink, Power monitoring and capping |
+|**NVIDIA**| Volta | NVLink, Power monitoring and capping |
 |        | Pascal | NVLink, Power monitoring |
 |        | Maxwell | Power monitoring |
 |        | Kepler | Power monitoring |
