@@ -1,5 +1,6 @@
 * [Overview](#markdown-header-overview)
 * [How to Download and Install PAPI](Downloading-and-Installing-PAPI.md)
+* [How to Use PAPI](Using-PAPI.md) (under construction)
 * [Supported Architectures](Supported-Architectures.md)
 * [PAPI Releases](PAPI-Releases.md)
 * [The new High-Level API](papi-hl.md)
