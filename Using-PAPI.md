@@ -1,5 +1,9 @@
 # Using PAPI (under construction)
 
+
+* [The new High-Level API](papi-hl.md)
+
+
 To use PAPI in your own programs:
 
 * Read the PAPI Overview found at:
