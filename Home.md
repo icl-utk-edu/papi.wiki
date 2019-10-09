@@ -3,7 +3,7 @@
 * [How to Use PAPI](Using-PAPI.md) (under construction)
 * [Supported Architectures](Supported-Architectures.md)
 * [PAPI Releases](PAPI-Releases.md)
-* [The new High-Level API](papi-hl.md)
+* [PAPI Papers and Presentations](https://www.icl.utk.edu/view/biblio/project/papi?items_per_page=All)
 
 ***
 
