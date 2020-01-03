@@ -1,0 +1,1 @@
+Description of PAPI's rate functions
