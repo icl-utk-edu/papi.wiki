@@ -1,6 +1,6 @@
-# Simplified Papi functions for event rates
+# Simplified PAPI Rate Functions
 
-The following functions allow users to obtain event rates.
+PAPI provides the following rate functions:
 
 Function Name                         | Description
 --------------------------------------| ----------------------------------------------
@@ -9,7 +9,7 @@ Function Name                         | Description
 [**PAPI\_epc**]()                     | Simplified call to get arbitrary events per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
 [**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
 
-The first call of a rate function will initialize the PAPI interface (if not already done), set up the counters to monitor and start the counters. Subsequent calls will read the counters and return values since the latest matching call. Nesting between different rate functions is not allowed as this will destroy the event set from the previous rate function.
+The first call of a rate function will initialize the PAPI interface (if not already done), set up the counters to monitor and start the counters. Subsequent calls will read the counters and return values since the **latest** matching call. Nesting between different rate functions is not allowed as this will destroy the event set from the previous rate function.
 
 Note that all rate functions are thread-safe and can therefore be called by multiple threads.
 
