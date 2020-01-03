@@ -11,9 +11,12 @@ The three functions of the new high-level API are listed in the table below. The
 
 Function Name                                          | Description
 ------------------------------------------------------ | ----------------------------------------------
-[**PAPI\_hl\_region_begin**]() (const char \*region)   | Read performance events at the beginning of a region <br /> (the first call also starts counting  the events)
-[**PAPI\_hl\_read**]() (const char \*region)           | Read performance events inside of a region and store the difference to the corresponding beginning of the region
-[**PAPI\_hl\_region_end**]() (const char \*region)     | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
+[**PAPI\_hl\_region_begin**]() (const char \*region)   | Read performance events at the beginning of a region 
+                                                       | (the first call also starts counting  the events)
+[**PAPI\_hl\_read**]() (const char \*region)           | Read performance events inside of a region and
+                                                       | store the difference to the corresponding beginning of the region
+[**PAPI\_hl\_region_end**]() (const char \*region)     | Read performance events at the end of a region and
+                                                       | store the difference to the corresponding beginning of the region
 
 # Recording Performance Events
 The following code example shows the use of the high-level API by marking a code section.
