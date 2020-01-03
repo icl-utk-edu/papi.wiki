@@ -67,8 +67,8 @@ If supported by the respective machine the following default events are recorded
 * perf::TASK-CLOCK
 * PAPI\_TOT\_INS
 * PAPI\_TOT\_CYC
-* PAPI\_FP\_INS
-* PAPI\_FP\_OPS
+* PAPI\_FP\_INS (if not available PAPI tries to use PAPI\_SP\_OPS or PAPI\_DP\_OPS)
+* PAPI\_FP\_OPS (if not available PAPI tries to use PAPI\_VEC\_SP or PAPI\_VEC\_DP)
 
 **Note:** Default events that are not available on the current machine, e.g. PAPI\_FP\_OPS, are automatically skipped.
 If **PAPI_EVENTS** is set, the default events are not recorded (unless they are added to **PAPI_EVENTS**).
