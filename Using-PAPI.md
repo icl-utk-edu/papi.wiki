@@ -1,7 +1,8 @@
 # Using PAPI (under construction)
 
 
-* [The new High-Level API](papi-hl.md)
+* [The High-Level API](papi-hl.md)
+* [Simplified rate functions](papi-rates.md)
 
 
 To use PAPI in your own programs:
