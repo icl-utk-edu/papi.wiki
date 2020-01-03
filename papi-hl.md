@@ -15,6 +15,8 @@ Function Name                                          | Description
 [**PAPI\_hl\_read**]() (const char \*region)           | Read performance events inside of a region and store the difference to the corresponding beginning of the region
 [**PAPI\_hl\_region_end**]() (const char \*region)     | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
 
+**Hint:** Click on a specific function to get a more detailed description.
+
 # Recording Performance Events
 The following code example shows the use of the high-level API by marking a code section.
 ### C:
