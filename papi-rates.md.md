@@ -4,10 +4,12 @@ PAPI provides the following rate functions:
 
 Function Name                         | Description
 --------------------------------------| ----------------------------------------------
-[**PAPI\_flops\_rate**]()             | Simplified call to get Mflops/s (floating point operation rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
-[**PAPI\_flips\_rate**]()             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
-[**PAPI\_epc**]()                     | Simplified call to get arbitrary events per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
-[**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
+[**PAPI\_flops\_rate**]()             | Simplified call to get Mflops/s (floating point operation rate), real and processor time.
+[**PAPI\_flips\_rate**]()             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
+[**PAPI\_epc**]()                     | Simplified call to get arbitrary events per cycle, real and processor time.
+[**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time.
+
+**Hint:** Click on a specific function to get a more detailed description.
 
 The first call of a rate function will initialize the PAPI interface (if not already done), set up the counters to monitor and start the counters. Subsequent calls will read the counters and return values since the **latest** matching call. Nesting between different rate functions is not allowed as this will destroy the event set from the previous rate function.
 
