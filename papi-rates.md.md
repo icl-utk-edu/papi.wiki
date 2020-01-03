@@ -2,12 +2,12 @@
 
 The following functions allow users to obtain event rates. All functions are self-initializing and thread-safe.
 
-Function Name                                          | Description
------------------------------------------------------- | ----------------------------------------------
-[**PAPI\_flops\_rate**]() (int event, ...)             | Simplified call to get Mflops/s (floating point operation rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
-[**PAPI\_flips\_rate**]() (int event, ...)             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
-[**PAPI\_epc**]() (int event, ...)                     | Simplified call to get arbitrary events per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
-[**PAPI\_ipc**]() (...)                                | Simplified call to get instructions per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
+Function Name                         | Description
+--------------------------------------| ----------------------------------------------
+[**PAPI\_flops\_rate**]()             | Simplified call to get Mflops/s (floating point operation rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
+[**PAPI\_flips\_rate**]()             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
+[**PAPI\_epc**]()                     | Simplified call to get arbitrary events per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
+[**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
 
 ## Example
 The following code example shows how to get Mflops/s (floating point operation rate).
