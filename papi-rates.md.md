@@ -1,6 +1,6 @@
 # Simplified Papi functions for event rates
 
-The following functions allow users to obtain event rates. All functions are self-initializing and thread-safe.
+The following functions allow users to obtain event rates.
 
 Function Name                         | Description
 --------------------------------------| ----------------------------------------------
@@ -8,6 +8,10 @@ Function Name                         | Description
 [**PAPI\_flips\_rate**]()             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
 [**PAPI\_epc**]()                     | Simplified call to get arbitrary events per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
 [**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time. See [Doxygen documentation](Link URL) for more details.
+
+The first call of a rate function will initialize the PAPI interface (if not already done), set up the counters to monitor and start the counters. Subsequent calls will read the counters and return values since the latest matching call. Nesting between different rate functions is not allowed as this will destroy the event set from the previous rate function.
+
+Note that all rate functions are thread-safe and can therefore be called by multiple threads.
 
 ## Example
 The following code example shows how to get Mflops/s (floating point operation rate).
@@ -20,11 +24,9 @@ int main()
 { 
   float real_time, proc_time, mflops;
   long long flpops;
-  float ireal_time, iproc_time, imflops;
-  long long iflpops;
   int retval;
 
-  if ( (retval = PAPI_flops_rate(PAPI_FP_OPS, &ireal_time, &iproc_time, &iflpops, &imflops)) < PAPI_OK )
+  if ( (retval = PAPI_flops_rate(PAPI_FP_OPS, &real_time, &proc_time, &flpops, &mflops)) < PAPI_OK )
   { 
     printf("Could not initialise PAPI_flops \n");
     printf("Your platform may not support floating point operation event.\n"); 
