@@ -2,7 +2,6 @@
 
 The following functions allow users to obtain event rates. All functions are self-initializing and thread-safe.
 
-
 Function Name                                          | Description
 ------------------------------------------------------ | ----------------------------------------------
 [**PAPI\_flops\_rate**]() (int event, ...)             | Simplified call to get Mflops/s (floating point operation rate), real and processor time. See [Doxygen documentation](Link URL) for more details.
