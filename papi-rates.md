@@ -8,12 +8,13 @@ Function Name                         | Description
 [**PAPI\_flips\_rate**]()             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
 [**PAPI\_epc**]()                     | Simplified call to get arbitrary events per cycle, real and processor time.
 [**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time.
+[**PAPI\_rate_stop**]()               | Stop a running event set of a rate function
 
 [comment]: # (**Hint:** Click on a specific function to get a more detailed description.)
 
 The first call of a rate function will initialize the PAPI interface (if not already done), set up the counters to monitor and start the counters. Subsequent calls will read the counters and return values since the **latest** matching call. Nesting between different rate functions is not allowed as this will destroy the event set from the previous rate function.
 
-Note that all rate functions are thread-safe and can therefore be called by multiple threads.
+Note that all rate functions are thread-safe and can therefore be called by multiple threads. If the programmer wants to mix rate and low-level API calls, he must call PAPI_rate_stop() if low-level calls are used after a rate call.
 
 ## Example
 The following code example shows how to get Mflops/s (floating point operation rate).
