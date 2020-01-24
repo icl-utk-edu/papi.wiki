@@ -11,13 +11,14 @@ It should also be noted that **the high-level API can be used in conjunction wit
 
 # High-Level Functions
 
-The three functions of the high-level API are listed in the table below. They allow users to record and print specific performance events from both C and Fortran.
+The four functions of the high-level API are listed in the table below. They allow users to record and print specific performance events from both C and Fortran.
 
 Function Name                                          | Description
 ------------------------------------------------------ | ----------------------------------------------
 [**PAPI\_hl\_region_begin**]() (const char \*region)   | Read performance events at the beginning of a region (the first call also starts counting  the events)
 [**PAPI\_hl\_read**]() (const char \*region)           | Read performance events inside of a region and store the difference to the corresponding beginning of the region
 [**PAPI\_hl\_region_end**]() (const char \*region)     | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
+[**PAPI\_hl\_stop**]() ()           | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
 
 [comment]: # (**Hint:** Click on a specific function to get a more detailed description.)
 
@@ -64,7 +65,7 @@ int main()
       
       end program main
 ```
-**Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside a region. However, the name argument must match the corresponding region name.
+**Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside of a region. However, the name argument must match the corresponding region name. It should also be noted, that a marked region is thread-local and therefore has to be in the same thread. If the programmer wants to mix high-level and low-level API calls, he must call PAPI_hl_stop() if low-level calls are used after a marked region.
     
 #### Measurement Run:
 If events are not specified via the environment variable **PAPI_EVENTS**, an output with default events is generated after the run.
