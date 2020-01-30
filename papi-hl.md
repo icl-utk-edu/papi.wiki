@@ -176,7 +176,7 @@ Environment Variable        | Description                                 | Type
 **PAPI_MULTIPLEX**          | Enable Multiplexing                         | -
 **PAPI_REPORT**             | Print output to stdout                      | -
 **PAPI\_OUTPUT\_DIRECTORY** | Path of the measurement directory           | Path 
-**PAPI\_NO\_WARNING**       | Suppress warnings and info                  | -
+**PAPI\_HL\_VERBOSE**       | Enables warnings and info                   | -
 **PAPI_DEBUG=HIGHLEVEL**    | Enable debugging of high-level routines     | String
 
 **Note:** Environment variables without a type are enabled when they are set to any value. The value will not be interpreted. To disable those variables use the command "unset".
