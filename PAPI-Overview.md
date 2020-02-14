@@ -1,6 +1,6 @@
 This page provides a general overview of the PAPI-C library with a discussion of all major features and functionality.
 
-1. [Intended Audience](#Intended-Audience)
+1. [Intended Audience](#intended-audience)
 2. [C and Fortran Calling Interfaces](#C-and-Fortran-Calling-Interfaces)
 3. [Example Code](#Example-Code)
 4. [Events]()
@@ -174,6 +174,3 @@ A collection of simple utility commands is available in the src/utils directory.
 |[papi\_event\_chooser]()|	given a list of named events, lists other events that can be counted with them
 |[papi\_mem\_info]()|	provides information on the memory architecture of the current processor
 |[papi\_native\_avail]()|	provides detailed information for PAPI native events
-
-
-
