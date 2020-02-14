@@ -1,11 +1,11 @@
 # Using PAPI
 
-* [Overview of PAPI-C](Papi-Overview.md)
+* [Overview of PAPI-C](PAPI-Overview.md)
 * [PAPI-C Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/papi/docs/)
 
 To use PAPI in your own programs:
 
-* Read the [Overview of PAPI-C](Papi-Overview.md).
+* Read the [Overview of PAPI-C](PAPI-Overview.md).
 * Try out the utility programs in /utils to see what's in your system.
 * Try a test program. Source for a number of tests in both C and FORTRAN is
   available in the src/tests/ and src/ftests/ directories. Find a program
