@@ -1,7 +1,7 @@
 * [High Level API](#markdown-header-high-level-api)
 * [High Level Functions](#markdown-header-high-level-functions)
 * [Recording Performance Events](#markdown-header-recording-performance-events)
-	* [Measurement Run](#markdown-header-measurement-run:)
+	* [Measurement Run](#markdown-header-measurement-run)
 	* [Possible Output File](#markdown-header-possible-output-file:)
 	* [Enhanced Output](#markdown-header-enhanced-output:)
 	* [Multiplexing Support](#markdown-header-multiplexing-support:)
