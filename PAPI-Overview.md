@@ -1,6 +1,6 @@
 This page provides a general overview of the PAPI-C library with a discussion of all major features and functionality.
 
-1. [Intended Audience](#markdown-header-intended-audience)
+1. [Intended Audience](#markdown-header-Intended-Audience)
 2. [C and Fortran Calling Interfaces](#C-and-Fortran-Calling-Interfaces)
 3. [Example Code](#Example-Code)
 4. [Events]()
