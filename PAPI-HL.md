@@ -13,7 +13,9 @@
 **Note:** The legacy high-level API (**A**pplication **P**rogramming **I**nterface) ([final release: 5.7.0](http://icl.utk.edu/papi/software/view.html?id=261)) has been redesigned (first release: 6.0.0).
 [comment]: # (Detailed information can be found in the [White Paper](Link URL).)
 
-The high-level API (**A**pplication **P**rogramming **I**nterface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is intended for users who want to perform simple event measurements in a very convenient way as they only have to mark code sections. **Events to be recorded are determined via an environment variable (PAPI_EVENTS)** that lists comma separated events for any component (see example below). This enables users to perform different measurements without recompiling. In addition, users do not need to take care of printing performance events since an output is generated at the end of each measurement.
+The high-level API (**A**pplication **P**rogramming **I**nterface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is intended for users who want to perform simple event measurements in a very convenient way as they only have to mark code sections.
+
+**Events to be recorded are determined via an environment variable (PAPI_EVENTS)** that lists comma separated events for any component (see example below). This enables users to perform different measurements without recompiling. In addition, users do not need to take care of printing performance events since an output is generated at the end of each measurement.
 
 Some of the benefits of using the high-level API rather than the low-level API are that it is easier to use and requires less setup. For instance, the dynamic setting of performance events via the environment variable and the automatic detection of components makes the use of the high-level API extremely simple.
 
