@@ -118,10 +118,10 @@ There are a number of options that can globally affect the operation of the enti
 
 ***
 # [PAPI Counter Interfaces]()
-## [High Level API]()
-The high-level API (Application Programming Interface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is designed for simplicity, not flexibility. For more details click [here](PAPI-hl.md) or on the title above.
+## [High Level API](PAPI-HL.md)
+The high-level API (Application Programming Interface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is designed for simplicity, not flexibility. For more details click [here](PAPI-HL.md) or on the title above.
 
-## [Simplified Rate Functions]()
+## [Simplified Rate Functions](PAPI-Rates.md)
 PAPI provides four simplified functions to get **Mflops/s** (floating point operation rate), **Mflips/s** (floating point instruction rate), **IPC** (instructions per cycle), and **EPC** (arbitrary events per cycle). For more details click [here](PAPI-Rates.md) or on the title above.
 
 ## [Low Level API]()
