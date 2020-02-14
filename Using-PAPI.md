@@ -1,14 +1,11 @@
-# Using PAPI (under construction)
+# Using PAPI
 
-
-* [The High-Level API](papi-hl.md)
-* [Simplified rate functions](papi-rates.md)
-
+* [Overview of PAPI-C](Papi-Overview.md)
+* [PAPI-C Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/papi/docs/)
 
 To use PAPI in your own programs:
 
-* Read the PAPI Overview found at:
-	http://icl.utk.edu/projects/papi/wiki/Main_Page.
+* Read the [Overview of PAPI-C](Papi-Overview.md).
 * Try out the utility programs in /utils to see what's in your system.
 * Try a test program. Source for a number of tests in both C and FORTRAN is
   available in the src/tests/ and src/ftests/ directories. Find a program

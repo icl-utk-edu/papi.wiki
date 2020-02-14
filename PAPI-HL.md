@@ -1,4 +1,4 @@
-# The High-Level API
+# High Level API
 
 **Note:** The legacy high-level API (**A**pplication **P**rogramming **I**nterface) ([final release: 5.7.0](http://icl.utk.edu/papi/software/view.html?id=261)) has been redesigned (first release: 6.0.0).
 [comment]: # (Detailed information can be found in the [White Paper](Link URL).)
@@ -20,7 +20,7 @@ Function Name                                          | Description
 [**PAPI\_hl\_region_end**]() (const char \*region)     | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
 [**PAPI\_hl\_stop**]() ()           | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
 
-[comment]: # (**Hint:** Click on a specific function to get a more detailed description.)
+**Hint:** Click on a specific function to get a more detailed description.
 
 # Recording Performance Events
 The following code example shows the use of the high-level API by marking a code section.

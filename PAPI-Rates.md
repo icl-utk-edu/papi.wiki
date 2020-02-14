@@ -1,4 +1,4 @@
-# Simplified PAPI Rate Functions
+# Simplified Rate Functions
 
 PAPI provides the following rate functions:
 
@@ -10,7 +10,7 @@ Function Name                         | Description
 [**PAPI\_ipc**]()                     | Simplified call to get instructions per cycle, real and processor time.
 [**PAPI\_rate_stop**]()               | Stop a running event set of a rate function
 
-[comment]: # (**Hint:** Click on a specific function to get a more detailed description.)
+**Hint:** Click on a specific function to get a more detailed description.
 
 The first call of a rate function will initialize the PAPI interface (if not already done), set up the counters to monitor and start the counters. Subsequent calls will read the counters and return values since the **latest** matching call. Nesting between different rate functions is not allowed as this will destroy the event set from the previous rate function.
 
