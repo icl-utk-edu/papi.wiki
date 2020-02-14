@@ -1,3 +1,13 @@
+* [High Level API](#markdown-header-high-level-api)
+* [High Level Functions](#markdown-header-high-level-functions)
+* [Recording Performance Events](#markdown-header-recording-performance-events)
+	* [Measurement Run](#markdown-header-measurement-run:)
+	* [Possible Output File](#markdown-header-possible-output-file:)
+	* [Enhanced Output](#markdown-header-enhanced-output:)
+	* [Multiplexing Support](#markdown-header-multiplexing-support:)
+* [Overview of Environment Variables](#markdown-header-overview-of-environment-variables)
+
+***
 # High Level API
 
 **Note:** The legacy high-level API (**A**pplication **P**rogramming **I**nterface) ([final release: 5.7.0](http://icl.utk.edu/papi/software/view.html?id=261)) has been redesigned (first release: 6.0.0).
@@ -9,6 +19,7 @@ Some of the benefits of using the high-level API rather than the low-level API a
 
 It should also be noted that **the high-level API can be used in conjunction with the low-level API** and, in fact, does call the low-level API.
 
+***
 # High-Level Functions
 
 The four functions of the high-level API are listed in the table below. They allow users to record and print specific performance events from both C and Fortran.
@@ -22,6 +33,7 @@ Function Name                                          | Description
 
 **Hint:** Click on a specific function to get a more detailed description.
 
+***
 # Recording Performance Events
 The following code example shows the use of the high-level API by marking a code section.
 ### C:
@@ -165,7 +177,7 @@ Enable multiplexing support:
 export PAPI_MULTIPLEX=1
 ```
 
-
+***
 # Overview of Environment Variables
 
 The following environment variables are only used by the high-level API: 
