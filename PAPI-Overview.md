@@ -41,7 +41,7 @@ The function calls in the Fortran interface are defined in the header file, **fp
  
 	PAPIF_function_name(arg1, arg2, …, check) 
  
-As you can see, the C function calls have equivalent Fortran function calls (PAPI\_\<call\> becomes PAPIF\_\<call\>). This is generally true for most function calls, except for the functions that return C pointers to structures, such as PAPI_get_opt and PAPI_get_executable_info, which are either not implemented in the Fortran interface, or implemented with different calling semantics. In the function calls of the Fortran interface, the return code of the corresponding C routine is returned in the argument, **check**.
+As you can see, the C function calls have equivalent Fortran function calls (PAPI\_<call\> becomes PAPIF\_<call\>). This is generally true for most function calls, except for the functions that return C pointers to structures, such as PAPI_get_opt and PAPI_get_executable_info, which are either not implemented in the Fortran interface, or implemented with different calling semantics. In the function calls of the Fortran interface, the return code of the corresponding C routine is returned in the argument, **check**.
 
 For most architectures, the following relation holds between the pseudo-types listed and Fortran variable types:
 
