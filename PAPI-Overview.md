@@ -90,13 +90,13 @@ In addition to the events that are native to each component, PAPI defines a set 
 
 All of these features are described in greater detail below.
 
-## [Native Events]()
-Native events comprise the set of all events that are available for a specific component. For cpus, there are generally far more native events available than can be mapped onto PAPI preset events. For other components, native events are generally the only option available. Click here, or on the title above for more information on native events and examples of their use.
+## [Native Events](PAPI-Events.md#markdown-header-native-events)
+Native events comprise the set of all events that are available for a specific component. For cpus, there are generally far more native events available than can be mapped onto PAPI preset events. For other components, native events are generally the only option available. Click [here](PAPI-Events.md#markdown-header-native-events), or on the title above for more information on native events and examples of their use.
 
-## [Preset Events]()
-Preset events, also known as predefined events, are a common set of cpu events deemed relevant and useful for application performance tuning. PAPI defines a set of about 100 preset events for cpus, which can be found here. A given cpu will implement a subset of those, often no more than several dozen. Although the names and calling semantics of preset events are standardized across platforms, the exact definitions are determined by the underlying hardware. Caveat emptor. For more details on preset events and examples of their use, click here, or on the title above.
+## [Preset Events](PAPI-Events.md#markdown-header-preset-events)
+Preset events, also known as predefined events, are a common set of cpu events deemed relevant and useful for application performance tuning. PAPI defines a set of about 100 preset events for cpus, which can be found here. A given cpu will implement a subset of those, often no more than several dozen. Although the names and calling semantics of preset events are standardized across platforms, the exact definitions are determined by the underlying hardware. Caveat emptor. For more details on preset events and examples of their use, click [here](PAPI-Events.md#markdown-header-preset-events), or on the title above.
 
-## [Event Query]()
+## [Event Query](PAPI-Events.md#markdown-header-event-query)
 Several low-level functions can be called to learn more about preset or native events.
 
 **PAPI\_query\_event** returns a **TRUE** or **FALSE** to indicate if a given event is implemented on a given platform;
@@ -105,10 +105,10 @@ Several low-level functions can be called to learn more about preset or native e
 
 **PAPI\_enum\_event** returns the next event in a sequence given the event code of a specific event. This function is useful for enumerating over a list of events.
 
-For more details on these functions and examples of their use, click [here](), or on the title above.
+For more details on these functions and examples of their use, click [here](PAPI-Events.md#markdown-header-event-query), or on the title above.
 
-## [Event Translation]()
-A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats. They are discussed with usage examples [here]() or by clicking on the title above.
+## [Event Translation](PAPI-Events.md#markdown-header-event-translation)
+A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats. They are discussed with usage examples [here](PAPI-Events.md#markdown-header-event-translation) or by clicking on the title above.
 
 ## [Event Sets]()
 Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here]() or on the title above.
