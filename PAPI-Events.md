@@ -77,14 +77,14 @@ The following low-level functions can be called to query about the existence of 
 
 ### Arguments
 
-* *EventCode* - a defined event, such as PAPI\_TOT\_INS.
-* *symbol* - the event symbol, or name, such as the preset name, PAPI\_BR\_CN.
-* *longDescr* - a descriptive string for the event of length less than PAPI\_MAX\_STR\_LEN.
-* *shortDescr* - a short descriptive string for the event of length less than 18 characters.
-* *count* - zero if the event CANNOT be counted.
-* *note* - additional text information about an event (if available).
-* *flags* - provides additional information about an event, e.g., PAPI\_DERIVED for an event derived from 2 or more other events.
-* *modifier* - modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
+* *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* *symbol* -- the event symbol, or name, such as the preset name, PAPI\_BR\_CN.
+* *longDescr* -- a descriptive string for the event of length less than PAPI\_MAX\_STR\_LEN.
+* *shortDescr* -- a short descriptive string for the event of length less than 18 characters.
+* *count* -- zero if the event CANNOT be counted.
+* *note* -- additional text information about an event (if available).
+* *flags* -- provides additional information about an event, e.g., PAPI\_DERIVED for an event derived from 2 or more other events.
+* *modifier* -- modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
 
 **PAPI\_query\_event** asks the PAPI library if the preset or native event exists on this architecture. If the event DOES exist, the function returns PAPI\_OK. If the event DOES NOT exist, the function returns an error code.
 
@@ -175,8 +175,8 @@ A preset or native event can be referenced by name or by event code. Most PAPI f
 
 ### Arguments
  
-* *EventCode* - a preset or native event of integer type, such as PAPI\_TOT\_INS. 
-* *EventName* - the event name string, such as the preset name, “PAPI\_BR\_CN”.
+* *EventCode* -- a preset or native event of integer type, such as PAPI\_TOT\_INS. 
+* *EventName* -- the event name string, such as the preset name, “PAPI\_BR\_CN”.
  
 Note that the preset does not actually have to be available on a given platform to call these functions. Native event names are platform specific and where feasible match those given in the vendor documentation.
 
