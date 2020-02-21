@@ -116,7 +116,7 @@ Event Sets are user-defined collections of hardware events (preset or native), w
 There are a number of options that can globally affect the operation of the entire PAPI library or locally affect a specific event set. These options can be reviewed and set by calling a pair of low-level functions, as described in more detail [here](PAPI-Options.md) and via the title above.
 
 ***
-# PAPI Counter Interfaces]
+# PAPI Counter Interfaces
 ## [High Level API](PAPI-HL.md)
 The high-level API (Application Programming Interface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is designed for simplicity, not flexibility. For more details click [here](PAPI-HL.md) or on the title above.
 
