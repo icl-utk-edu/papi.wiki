@@ -110,8 +110,8 @@ For more details on these functions and examples of their use, click [here](PAPI
 ## [Event Translation](PAPI-Events.md#markdown-header-event-translation)
 A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats. They are discussed with usage examples [here](PAPI-Events.md#markdown-header-event-translation) or by clicking on the title above.
 
-## [Event Sets](#markdown-header-event-sets)
-Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here](#markdown-header-event-sets) or on the title above.
+## [Event Sets](PAPI-EventSets.md)
+Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here](PAPI-EventSets.md) or on the title above.
 
 ## [Getting and Setting Options]()
 There are a number of options that can globally affect the operation of the entire PAPI library or locally affect a specific event set. These options can be reviewed and set by calling a pair of low-level functions, as described in more detail [here]() and via the title above.
