@@ -162,15 +162,15 @@ A preset or native event can be referenced by name or by event code. Most PAPI f
 ### C:
 
  
-	PAPI_event_name_to_code(''EventName'', ''EventCode'')
-	PAPI_event_code_to_name(''EventCode'', ''EventName'')
+	PAPI_event_name_to_code(EventName, EventCode)
+	PAPI_event_code_to_name(EventCode, EventName)
  
 
 ### Fortran:
 
  
-	PAPIF_event_name_to_code(''EventName'', ''EventCode'', ''check'')
-	PAPIF_event_code_to_name(''EventCode'', ''EventName'', ''check'')
+	PAPIF_event_name_to_code(EventName, EventCode, check)
+	PAPIF_event_code_to_name(EventCode, EventName, check)
  
 
 ### Arguments

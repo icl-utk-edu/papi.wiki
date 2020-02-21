@@ -113,8 +113,8 @@ A preset or native event can be referenced by name or by event code. Most PAPI f
 ## [Event Sets](PAPI-EventSets.md)
 Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here](PAPI-EventSets.md) or on the title above.
 
-## [Getting and Setting Options]()
-There are a number of options that can globally affect the operation of the entire PAPI library or locally affect a specific event set. These options can be reviewed and set by calling a pair of low-level functions, as described in more detail [here]() and via the title above.
+## [Getting and Setting Options](PAPI-Options.md)
+There are a number of options that can globally affect the operation of the entire PAPI library or locally affect a specific event set. These options can be reviewed and set by calling a pair of low-level functions, as described in more detail [here](PAPI-Options.md) and via the title above.
 
 ***
 # [PAPI Counter Interfaces]()

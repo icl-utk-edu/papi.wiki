@@ -17,12 +17,12 @@ An event set can be created by calling the following the low-level function:
 
 ### C:
  
-	PAPI_create_eventset (''*EventSet'')
+	PAPI_create_eventset (*EventSet)
 
 
 ### Fortran:
 
-	PAPIF_create_eventset(''EventSet'', ''check'')
+	PAPIF_create_eventset(EventSet, check)
 
  
 
@@ -44,15 +44,15 @@ Hardware events can be added to an event set by calling the following the low-le
 ### C:
 
  
-	PAPI_add_event(''EventSet'', ''EventCode'')
-	PAPI_add_events(''EventSet'', ''*EventCode'', ''number'')
+	PAPI_add_event(EventSet, EventCode)
+	PAPI_add_events(EventSet, *EventCode, number)
 
  
 ### Fortran:
 
  
-	PAPIF_add_event(''EventSet'', ''EventCode'', ''check'')
-	PAPIF_add_events(''EventSet'', ''EventCode'', ''number'', ''check'')
+	PAPIF_add_event(EventSet, EventCode, check)
+	PAPIF_add_events(EventSet, EventCode, number, check)
 
  
 ### Arguments
@@ -106,19 +106,19 @@ Hardware events in an event set can be started, read, added, and stopped by call
 ### C:
 
  
-	PAPI_start(''EventSet'')
-	PAPI_read(''EventSet'', ''*values'')
-	PAPI_accum(''EventSet'', ''*values'')
-	PAPI_stop(''EventSet'', ''*values'')
+	PAPI_start(EventSet)
+	PAPI_read(EventSet, *values)
+	PAPI_accum(EventSet, *values)
+	PAPI_stop(EventSet, *values)
 
  
 ### Fortran:
 
  
-	PAPIF_start(''EventSet'', ''check'')
-	PAPIF_read(''EventSet'', ''values'', ''check'')
-	PAPIF_accum(''EventSet'', ''values'', ''check'')
-	PAPIF_stop(''EventSet'', ''values, ''check'')
+	PAPIF_start(EventSet, check)
+	PAPIF_read(EventSet, values, check)
+	PAPIF_accum(EventSet, values, check)
+	PAPIF_stop(EventSet, values, check)
 
  
 
@@ -188,13 +188,13 @@ The hardware event counts in an event set can be reset to zero by calling the fo
 ### C:
 
  
-	PAPI_reset(''EventSet'')
+	PAPI_reset(EventSet)
 
  
 ### Fortran:
 
  
-	PAPIF_reset(''EventSet'', ''check'')
+	PAPIF_reset(EventSet, check)
 
  
 ### Arguments
@@ -216,15 +216,15 @@ A hardware event and an array of hardware events can be removed from an event se
 ## C:
 
  
-	PAPI_remove_event(''EventSet'', ''EventCode'')
-	PAPI_remove_events(''EventSet'', ''EventCode'', ''number'')
+	PAPI_remove_event(EventSet, EventCode)
+	PAPI_remove_events(EventSet, EventCode, number)
 
  
 ## Fortran:
 
  
-	PAPIF_remove_event(''EventSet'', ''EventCode'', check)
-	PAPIF_remove_events(''EventSet'', ''EventCode'', ''number'', check)
+	PAPIF_remove_event(EventSet, EventCode, check)
+	PAPIF_remove_events(EventSet, EventCode, number, check)
 
  
 ### Arguments
@@ -279,15 +279,15 @@ All the events in an event set can be emptied and destroyed by calling the follo
 ### C:
 
  
-	PAPI_cleanup_eventset(''EventSet'')
-	PAPI_destroy_eventset(''EventSet'')
+	PAPI_cleanup_eventset(EventSet)
+	PAPI_destroy_eventset(EventSet)
 
  
 ### Fortran:
 
  
-	PAPIF_cleanup_eventset(''EventSet'', check)
-	PAPIF_destroy_eventset(''EventSet'', check)
+	PAPIF_cleanup_eventset(EventSet, check)
+	PAPIF_destroy_eventset(EventSet, check)
  
 
 ### Arguments
@@ -341,13 +341,13 @@ The counting state of an Event Set can be obtained by calling the following low-
 ### C:
 
  
-	PAPI_state(''EventSet'', ''*status'')
+	PAPI_state(EventSet, *status)
 	
  
 ### Fortran:
 
  
-	PAPIF_state(''EventSet'', ''status'', ''check'')
+	PAPIF_state(EventSet, status, check)
 
  
 
