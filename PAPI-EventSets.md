@@ -1,7 +1,7 @@
 1. [Event Sets](#markdown-header-event-sets)
 	2. [Creating an Event Set](#markdown-header-creating-an-event-set)
 	3. [Adding Events to an Event Set](#markdown-header-adding-events-to-an-event-set)
-	4. [Starting, Reading, Adding to, And Stopping an Event Set](#markdown-header-starting,-reading,-adding-to,-and-stopping-an-event-set)
+	4. [Starting, Reading, Adding to, And Stopping an Event Set](#markdown-header-starting-reading-adding-to-and-stopping-an-event-set)
 	5. [Resetting Events in an Event Set](#markdown-header-resetting-events-in-an-event-set)
 	6. [Removing Events in an Event Set](#markdown-header-removing-events-in-an-event-set)
 	7. [Emptying and Destroying an Event Set](#markdown-header-emptying-and-destroying-an-event-set)
