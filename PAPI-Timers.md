@@ -25,32 +25,32 @@ In the following code example, **PAPI\_get\_real\_cyc** and **PAPI\_get\_real\_u
 
  
 	#include <papi.h>
-	
-	 main()
+		
+	main()
 	{
-	long_long start_cycles, end_cycles, start_usec, end_usec;
-	int EventSet = PAPI_NULL;
-	        
-	if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	  exit(1);
-	
-	/* Gets the starting time in clock cycles */
-	start_cycles = PAPI_get_real_cyc();
-	
-	/* Gets the starting time in microseconds */
-	start_usec = PAPI_get_real_usec();
-	
-	/*Create an EventSet */
-	if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	  exit(1);
-	/* Gets the ending time in clock cycles */
-	end_cycles = PAPI_get_real_cyc();
-	
-	/* Gets the ending time in microseconds */
-	end_usec = PAPI_get_real_usec();
-	
-	printf("Wall clock cycles: %lld\n", end_cycles - start_cycles);
-	prinf(“Wall clock time in microseconds: %lld\n”, end_usec - start_usec); 
+		long_long start_cycles, end_cycles, start_usec, end_usec;
+		int EventSet = PAPI_NULL;
+		    
+		if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+		exit(1);
+			
+		/* Gets the starting time in clock cycles */
+		start_cycles = PAPI_get_real_cyc();
+			
+		/* Gets the starting time in microseconds */
+		start_usec = PAPI_get_real_usec();
+			
+		/*Create an EventSet */
+		if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+		exit(1);
+		/* Gets the ending time in clock cycles */
+		end_cycles = PAPI_get_real_cyc();
+			
+		/* Gets the ending time in microseconds */
+		end_usec = PAPI_get_real_usec();
+			
+		printf("Wall clock cycles: %lld\n", end_cycles - start_cycles);
+		prinf(“Wall clock time in microseconds: %lld\n”, end_usec - start_usec); 
 	}
  
 ### Possible Output
@@ -77,32 +77,32 @@ In the following code example, **PAPI\_get\_virt\_cyc** and **PAPI\_get\_virt\_u
 
  
 	#include <papi.h>
-	
+		
 	main()
 	{
-	long_long start_cycles, end_cycles, start_usec, end_usec;
-	int EventSet = PAPI_NULL;
-	        
-	if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	  exit(1);
-	
-	/* Gets the starting time in clock cycles */
-	start_cycles = PAPI_get_virt_cyc();
-	
-	/* Gets the starting time in microseconds */
-	start_usec = PAPI_get_virt_usec();
-	
-	/*Create an EventSet */
-	if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	  exit(1);
-	/* Gets the ending time in clock cycles */
-	end_cycles = PAPI_get_virt_cyc();
-	
-	/* Gets the ending time in microseconds */
-	end_usec = PAPI_get_virt_usec();
-	
-	printf("Virtual clock cycles: %lld\n", end_cycles - start_cycles);
-	prinf(“Virtual clock time in microseconds: %lld\n”, end_usec - start_usec); 
+		long_long start_cycles, end_cycles, start_usec, end_usec;
+		int EventSet = PAPI_NULL;
+		    
+		if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+		exit(1);
+			
+		/* Gets the starting time in clock cycles */
+		start_cycles = PAPI_get_virt_cyc();
+			
+		/* Gets the starting time in microseconds */
+		start_usec = PAPI_get_virt_usec();
+			
+		/*Create an EventSet */
+		if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+		exit(1);
+		/* Gets the ending time in clock cycles */
+		end_cycles = PAPI_get_virt_cyc();
+			
+		/* Gets the ending time in microseconds */
+		end_usec = PAPI_get_virt_usec();
+			
+		printf("Virtual clock cycles: %lld\n", end_cycles - start_cycles);
+		prinf(“Virtual clock time in microseconds: %lld\n”, end_usec - start_usec); 
 	}
  
 ### Possible Output
