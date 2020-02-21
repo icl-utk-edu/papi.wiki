@@ -139,26 +139,23 @@ This section explains the PAPI functions associated with obtaining hardware and 
 # Advanced PAPI Features
 PAPI supports a number of advanced features beyond simple event counting. You can learn more about these advanced topics by following the title links below.
 
-## [Multiplexing]()
-Hardware Performance Counters are generally a scare resource. There are often many more events of interest than counters to count them on. Multiplexing is one way around this dilemma. It doesn't come without trade-offs. Click here or the title above to learn more.
+## [Multiplexing](PAPI-Multiplexing.md)
+Hardware Performance Counters are generally a scare resource. There are often many more events of interest than counters to count them on. Multiplexing is one way around this dilemma. It doesn't come without trade-offs. Click [here](PAPI-Multiplexing.md) or the title above to learn more.
 
-## [Parallel Programming]()
-PAPI can be used with parallel as well as serial programs. For a discussion of issues that come up in threaded or multiprocess environments, click here or the title above.
+## [Parallel Programming](PAPI-Parallel-Programs.md)
+PAPI can be used with parallel as well as serial programs. For a discussion of issues that come up in threaded or multiprocess environments, click [here](PAPI-Parallel-Programs.md) or the title above.
 
-## [Overflow]()
-Most processors can generate an interrupt when a performance counter exceeds a threshold value. PAPI allows you to attach an interrupt handler to that occurrence so you can perform periodic activities where the period is determined by an event other than time. Learn more by clicking here or the title above.
+## [Overflow](PAPI-Overflow.md)
+Most processors can generate an interrupt when a performance counter exceeds a threshold value. PAPI allows you to attach an interrupt handler to that occurrence so you can perform periodic activities where the period is determined by an event other than time. Learn more by clicking [here](PAPI-Overflow.md) or the title above.
 
-## [Statistical Profiling]()
-By using the overflow capabilities of PAPI, it is possible to create profiles of the distribution of various performance events across a selected address space. Learn more by clicking here or on the title above.
-
-## [Address Restriction]()
-Some processors, particularly the Intel Itanium, offer the capability to restrict the address range over which performance events can be generated. This allows, for example, the ability to collect cache miss events for individual data structures. Learn more [here]() or by clicking the title above.
+## [Statistical Profiling](PAPI-Statistical-Profiling.md)
+By using the overflow capabilities of PAPI, it is possible to create profiles of the distribution of various performance events across a selected address space. Learn more by clicking [here](PAPI-Statistical-Profiling.md) or on the title above.
 
 ***
-# [PAPI Error Handling]()
-Sometimes things don't go as planned. Most PAPI routines will tell you when that happens. It's always a good idea to check if things worked and let someone know if they didn't. To learn more about the return codes that PAPI provides, and how to turn them into meaningful messages, click [here]() or the title above.
+# [PAPI Error Handling](PAPI-Error-Handling.md)
+Sometimes things don't go as planned. Most PAPI routines will tell you when that happens. It's always a good idea to check if things worked and let someone know if they didn't. To learn more about the return codes that PAPI provides, and how to turn them into meaningful messages, click [here](PAPI-Error-Handling.md) or the title above.
 
-Many of the code snippets in this Overview and in the PAPI man pages refer to a routine called handle_error. One possible implementation of this routine is shown [here]().
+Many of the code snippets in this Overview and in the PAPI man pages refer to a routine called handle_error. One possible implementation of this routine is shown [here](#markdown-header-example-code).
 
 ***
 # PAPI Utilities

@@ -1,0 +1,119 @@
+1. [Multiplexing](#markdown-header-multiplexing)
+	2. [Using PAPI with Multiplexing](#markdown-header-using-papi-with-multiplexing)
+		3. [Initialization of Multiplex Support](#markdown-header-initialization-of-multiplex-support)
+		4. [Converting an EventSet into a Multiplexed EventSet](#markdown-header-converting-an-eventset-into-a-multiplexed-eventset)
+		5. [Example](#markdown-header-example)
+	6. [Multiplexing Issues](#markdown-header-multiplexing-issues)
+
+***
+# Multiplexing
+Multiplexing allows more events to be counted than can be supported by the hardware. When a microprocessor has a limited number of hardware counters, a large application with many hours of run time may require days or weeks of profiling in order to gather enough information on which to base a performance analysis. Multiplexing overcomes this limitation by subdividing the usage of the counter hardware over time (timesharing) among a large number of performance events.
+
+## Using PAPI with Multiplexing
+
+### Initialization of Multiplex Support
+
+Multiplex support in the PAPI library can be enabled and initialized by calling the following low-level function:
+
+#### C:
+ 
+	PAPI_muliplex_init()
+
+#### Fortran:
+ 
+	PAPIF_multiplex_init(check)
+
+The above function sets up the internal structures to allow more events to be counted than there are physical counters. It does this by timesharing the existing counters at some loss in precision. **This function should be used after calling PAPI\_library\_init**. After this function is called, the user can proceed to use the normal PAPI routines. It should be also noted that applications that make no use of multiplexing should not call this function.
+
+On success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
+
+For a code example, see the next section.
+
+### Converting an EventSet into a Multiplexed EventSet
+
+A standard event set can be converted to a multiplexed event set by the calling the following low-level functions:
+
+#### C:
+ 
+	PAPI_set_multiplex(int *EventSet);
+	PAPI_assign_eventset_component(int *EventSet, int *cidx);
+
+#### Fortran:
+ 
+	PAPIF_set_multiplex(EventSet, check)
+	PAPIF_assign_eventset_component(EventSet, cidx, check)
+
+#### Arguments
+
+* *EventSet*	-- an integer handle for a PAPI event set as created by PAPI\_create\_eventset
+* *cidx* -- an integer value for a component index; by convention the CPU is always 0
+* *check* -- an error return value for Fortran
+
+The above functions are used to convert a standard PAPI event set into an event set capable of handling multiplexed events. An event set must first be created with a call to PAPI\_create\_eventset. This event set is not bound to a component until either an event is added to it with PAPI\_add\_event(s) or by calling PAPI\_assign\_eventset\_component. PAPI\_set\_multiplex cannot be called until after the event set is bound to a component. Events can be added to an event set either before or after converting it into a multiplexed set, but the conversion must be done prior to calling PAPI\_start and using it as a multiplexed set.
+
+#### Example
+In the following code example, PAPI\_assign\_eventset\_component and PAPI\_set\_multiplex are used to convert a standard event set into a multiplexed event set:
+
+ 
+	#include <papi.h>
+	 
+	int retval, i, EventSet = PAPI_NULL, max_to_add = 6, j = 0;
+	long long *values;
+	const PAPI_preset_info_t *pset;
+	 
+	main()
+	{
+	  /* Initialize the PAPI library */
+	  retval = PAPI_library_init(PAPI_VER_CURRENT);
+	  if (retval != PAPI_VER_CURRENT) handle_error(1);
+	 
+	  /* Enable and initialize multiplex support */
+	  retval = PAPI_multiplex_init();
+	  if (retval != PAPI_OK) handle_error(retval);
+	 
+	 /* Create an EventSet */
+	  retval = PAPI_create_eventset(&EventSet);
+	  if (retval != PAPI_OK) handle_error(retval);
+	 
+	 /* Assign it to the CPU component */
+	  retval = PAPI_assign_eventset_component(EventSet, 0);
+	  if (retval != PAPI_OK) handle_error(retval);
+	 
+	 /* Convert the EventSet to a multiplexed event set */
+	  retval = PAPI_set_multiplex(EventSet);
+	  if (retval != PAPI_OK) handle_error(retval);
+	 
+	  for (i=0;i<PAPI_MAX_PRESET_EVENTS;i++)
+	  {
+	    if ((PAPI_query_event (i | PAPI_PRESET) == PAPI_OK)
+	    && ((i | PAPI_PRESET) != PAPI_TOT_CYC))
+	     {
+	     	retval = PAPI_add_event(&EventSet, pset->event_code);
+	        if (retval != PAPI_OK) handle_error(retval);
+	 
+	        if (++j >= max_to_add)
+	            break;
+	     }
+	  }
+	 
+	  values = (long_long *)malloc(max_to_add*sizeof(long_long));
+	  if (values == NULL)
+	    handle_error(1);
+	 
+	  /* Start counting events */
+	  retval = PAPI_start(EventSet);
+	  if (retval != PAPI_OK) handle_error(retval);
+	}
+
+On success, both functions return PAPI\_OK and on error, a non-zero error code is returned.
+
+For more code examples, see ctests/multiplex1.c and ctests/multiplex2.c.
+
+## Multiplexing Issues
+The following are some issues concerning multiplexing that the PAPI user should be aware of:
+
+**Hardware multiplexing is not supported by all platforms.** On those platforms where it is supported, PAPI takes advantage of it. Otherwise, PAPI implements software multiplexing through the use of a high-resolution interval timer. For more information on which platforms support hardware or software multiplexing, see Appendix H.
+
+Multiplexing unavoidably incurs a small amount of overhead when switching events. In addition, no single event is measured for the full analysis time. These factors can adversely affect the precision of reported counter values. In other words, the more events that are multiplexed, the more likely that the results will be statistically skewed. The amount of time spent in the measured regions should be greater than the multiplexing time slice times the number of events measured in order to get acceptable results.
+
+The default time slice for multiplexing is currently set at 100000 microseconds. Occasionally this setting can cause a resonant situation in the code in which a given pattern repeats at the same frequency that timers are switched out. This can by addressed by changing the time slice setting by calling PAPI_set_opt with the PAPI\_DEF\_MPX\_USEC option.
