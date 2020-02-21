@@ -21,7 +21,6 @@ This page provides a general overview of the PAPI-C library with a discussion of
 	19. [Parallel Programming](#markdown-header-parallel-programming)
 	20. [Overflow](#markdown-header-overflow)
 	22. [Statistical Profiling](#markdown-header-statistical-profiling)
-	22. [Address Restriction](#markdown-header-address-restriction)
 23. [PAPI Error Handling](#markdown-header-papi-error-handling)
 24. [PAPI Utilities](#markdown-header-papi-utilities)
 
