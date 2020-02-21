@@ -1,6 +1,6 @@
-1. [PAPI Timers](#markdown-header-papi-timers)
-	2. [Real Time](#markdown-header-real-time)
-	3. [Virtual Time](#markdown-header-virtual-time)
+* [PAPI Timers](#markdown-header-papi-timers)
+	* [Real Time](#markdown-header-real-time)
+	* [Virtual Time](#markdown-header-virtual-time)
 
 ***
 # PAPI Timers

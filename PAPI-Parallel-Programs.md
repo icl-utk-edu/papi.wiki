@@ -1,7 +1,7 @@
 # Using PAPI with Parallel Programs
 
-1. [Threads](#markdown-header-threads)
-2. [MPI](#markdown-header-mpi)
+* [Threads](#markdown-header-threads)
+* [MPI](#markdown-header-mpi)
 
 ## Threads
 A thread is an independent flow of instructions that can be scheduled to run by the operating system. Multi-threaded programming is a form of parallel programming where several controlled threads are executing concurrently in the program. All threads execute in the same memory space, and can therefore work concurrently on shared data. Threads can run in parallel on several processors, allowing a single program to divide its work between several processors, thus running faster than a single-threaded program, which runs on only one processor at a time.

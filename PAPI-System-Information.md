@@ -1,8 +1,8 @@
 # PAPI System Information
 
-1. [Executable Information](#markdown-header-executable-information)
-2. [Hardware Information](#markdown-header-hardware-information)
-3. [Substrate Information](#markdown-header-substrate-information)
+* [Executable Information](#markdown-header-executable-information)
+* [Hardware Information](#markdown-header-hardware-information)
+* [Substrate Information](#markdown-header-substrate-information)
 
 
 ## Executable Information

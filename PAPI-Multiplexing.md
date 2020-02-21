@@ -1,9 +1,9 @@
-1. [Multiplexing](#markdown-header-multiplexing)
-	2. [Using PAPI with Multiplexing](#markdown-header-using-papi-with-multiplexing)
-		3. [Initialization of Multiplex Support](#markdown-header-initialization-of-multiplex-support)
-		4. [Converting an EventSet into a Multiplexed EventSet](#markdown-header-converting-an-eventset-into-a-multiplexed-eventset)
-		5. [Example](#markdown-header-example)
-	6. [Multiplexing Issues](#markdown-header-multiplexing-issues)
+* [Multiplexing](#markdown-header-multiplexing)
+	* [Using PAPI with Multiplexing](#markdown-header-using-papi-with-multiplexing)
+		* [Initialization of Multiplex Support](#markdown-header-initialization-of-multiplex-support)
+		* [Converting an EventSet into a Multiplexed EventSet](#markdown-header-converting-an-eventset-into-a-multiplexed-eventset)
+		* [Example](#markdown-header-example)
+	* [Multiplexing Issues](#markdown-header-multiplexing-issues)
 
 ***
 # Multiplexing

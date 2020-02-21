@@ -1,6 +1,6 @@
-1. [PAPI Error Handling](#markdown-header-papi-error-handling)
-	2. [Error Codes](#markdown-header-error-codes)
-	3. [Handling Errors](#markdown-header-handling-errors)
+* [PAPI Error Handling](#markdown-header-papi-error-handling)
+	* [Error Codes](#markdown-header-error-codes)
+	* [Handling Errors](#markdown-header-handling-errors)
 
 ***
 # PAPI Error Handling
