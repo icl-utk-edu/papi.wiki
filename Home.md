@@ -1,6 +1,6 @@
 * [Overview](#markdown-header-overview)
 * [How to Download and Install PAPI](Downloading-and-Installing-PAPI.md)
-* [How to Use PAPI](Using-PAPI.md) (under construction)
+* [How to Use PAPI](Using-PAPI.md)
 * [Supported Architectures](Supported-Architectures.md)
 * [PAPI Releases](PAPI-Releases.md)
 * [PAPI Papers and Presentations](https://www.icl.utk.edu/view/biblio/project/papi?items_per_page=All)
