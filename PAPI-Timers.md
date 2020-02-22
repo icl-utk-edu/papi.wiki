@@ -50,7 +50,7 @@ In the following code example, **PAPI\_get\_real\_cyc** and **PAPI\_get\_real\_u
 		end_usec = PAPI_get_real_usec();
 			
 		printf("Wall clock cycles: %lld\n", end_cycles - start_cycles);
-		prinf(“Wall clock time in microseconds: %lld\n”, end_usec - start_usec); 
+		prinf("Wall clock time in microseconds: %lld\n", end_usec - start_usec); 
 	}
  
 ### Possible Output
@@ -102,11 +102,10 @@ In the following code example, **PAPI\_get\_virt\_cyc** and **PAPI\_get\_virt\_u
 		end_usec = PAPI_get_virt_usec();
 			
 		printf("Virtual clock cycles: %lld\n", end_cycles - start_cycles);
-		prinf(“Virtual clock time in microseconds: %lld\n”, end_usec - start_usec); 
+		prinf("Virtual clock time in microseconds: %lld\n", end_usec - start_usec); 
 	}
  
 ### Possible Output
  
 	Virtual clock cycles: 715408
 	Virtual clock time in microseconds: 976
- 
