@@ -62,14 +62,14 @@ The following is a code example of using PAPI\_library\_init to initialize the P
 	}
 	
 	if (retval < 0) {
-	  fprintf(stderr, “Initialization error!\n”);
+	  fprintf(stderr, "Initialization error!\n");
 	  exit(1);
 	}
 	
-	fprintf(stdout, “PAPI Version Number\n”);
-	fprintf(stdout, “MAJOR:    %d\n”, PAPI_MAJOR(retval));
-	fprintf(stdout, “MINOR:    %d\n”, PAPI_MINOR(retval));
-	fprintf(stdout, “REVISION: %d\n”, PAPI_REVISION(retval));
+	fprintf(stdout, "PAPI Version Number\n");
+	fprintf(stdout, "MAJOR:    %d\n", PAPI_MAJOR(retval));
+	fprintf(stdout, "MINOR:    %d\n", PAPI_MINOR(retval));
+	fprintf(stdout, "REVISION: %d\n", PAPI_REVISION(retval));
 	}
  
 ### Output for PAPI Version 5.7.0
