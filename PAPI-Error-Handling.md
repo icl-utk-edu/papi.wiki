@@ -93,7 +93,7 @@ In the following code example, PAPI\_perror is used to convert error codes to er
 	}
 	
 	/* Add illegal PRESET event */
-	retval = PAPI_event_name_to_code(“PAPI_L4_DCM”, &event);
+	retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
 	if ((retval = PAPI_add_event(&EventSet, event)) != PAPI_OK) {
 	     /* Dump error string directly to stderr. */
 	      PAPI_perror(retval,NULL,NULL);
