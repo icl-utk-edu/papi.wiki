@@ -10,7 +10,7 @@
 ***
 # High Level API
 
-**Note:** The legacy high-level API (**A**pplication **P**rogramming **I**nterface) ([final release: 5.7.0](http://icl.utk.edu/papi/software/view.html?id=261)) has been redesigned (first release: 6.0.0).
+**Note:** The legacy high-level API (**A**pplication **P**rogramming **I**nterface) ([final release: 5.7.0](https://bitbucket.org/icl/papi/wiki/PAPI-Releases.md#markdown-header-papi-570-release)) has been redesigned (first release: 6.0.0).
 Detailed information can be found in the [White Paper](https://www.icl.utk.edu/files/publications/2020/icl-utk-1322-2020.pdf).
 
 The high-level API (**A**pplication **P**rogramming **I**nterface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is intended for users who want to perform simple event measurements in a very convenient way as they only have to mark code sections.
