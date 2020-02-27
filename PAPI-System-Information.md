@@ -53,7 +53,7 @@ In the following code example, **PAPI\_get\_executable\_info** is used to acquir
 		printf("End of user program is at %p\n",prginfo->text_end);
 	}
  
-###Possible Output
+### Possible Output
  
 	Start of user program is at 0x4000000000000f20
 	End of user program is at 0x4000000000034e00
