@@ -28,7 +28,7 @@ The four functions of the high-level API are listed in the table below. They all
 
 Function Name                                          | Description
 ------------------------------------------------------ | ----------------------------------------------
-[**PAPI\_hl\_region_begin**]() (const char \*region)   | Read performance events at the beginning of a region (the first call also starts counting  the events)
+[**PAPI\_hl\_region_begin**](http://icl.cs.utk.edu/papi/docs/d7/d90/classPAPI__hl__region__begin.html) (const char \*region)   | Read performance events at the beginning of a region (the first call also starts counting  the events)
 [**PAPI\_hl\_read**]() (const char \*region)           | Read performance events inside of a region and store the difference to the corresponding beginning of the region
 [**PAPI\_hl\_region_end**]() (const char \*region)     | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
 [**PAPI\_hl\_stop**]() ()           | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
