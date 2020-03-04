@@ -162,7 +162,7 @@ A collection of simple utility commands is available in the src/utils directory.
 
 |Utility Name|	Description|
 |---|---|
-|[papi\_avail]()|	provides availability and detail information for PAPI preset events
+|[papi\_avail](http://icl.cs.utk.edu/papi/docs/d1/d28/papi_avail.html)|	provides availability and detail information for PAPI preset events
 |[papi\_clockres]()|	provides availability and detail information for PAPI preset events
 |[papi\_cost]()|	provides availability and detail information for PAPI preset events
 |[papi\_command_line]()|	executes PAPI preset or native events from the command line
