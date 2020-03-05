@@ -163,10 +163,10 @@ A collection of simple utility commands is available in the src/utils directory.
 |Utility Name|	Description|
 |---|---|
 |[papi\_avail](http://icl.cs.utk.edu/papi/docs/d1/d28/papi_avail.html)|	provides availability and detail information for PAPI preset events
-|[papi\_clockres]()|	provides availability and detail information for PAPI preset events
-|[papi\_cost]()|	provides availability and detail information for PAPI preset events
-|[papi\_command_line]()|	executes PAPI preset or native events from the command line
-|[papi\_decode]()|	decodes PAPI preset events into a csv format suitable for PAPI\_encode\_events
-|[papi\_event\_chooser]()|	given a list of named events, lists other events that can be counted with them
-|[papi\_mem\_info]()|	provides information on the memory architecture of the current processor
-|[papi\_native\_avail]()|	provides detailed information for PAPI native events
+|[papi\_clockres](http://icl.cs.utk.edu/papi/docs/d7/d6e/papi_clockres.html)|	provides availability and detail information for PAPI preset events
+|[papi\_cost](http://icl.cs.utk.edu/papi/docs/d1/d2b/papi_cost.html)|	provides availability and detail information for PAPI preset events
+|[papi\_command_line](http://icl.cs.utk.edu/papi/docs/d5/dab/papi_command_line.html)|	executes PAPI preset or native events from the command line
+|[papi\_decode](http://icl.cs.utk.edu/papi/docs/df/dba/papi_decode.html)|	decodes PAPI preset events into a csv format suitable for PAPI\_encode\_events
+|[papi\_event\_chooser](http://icl.cs.utk.edu/papi/docs/d3/db8/papi_event_chooser.html)|	given a list of named events, lists other events that can be counted with them
+|[papi\_mem\_info](http://icl.cs.utk.edu/papi/docs/d5/d2d/papi_mem_info.html)|	provides information on the memory architecture of the current processor
+|[papi\_native\_avail](http://icl.cs.utk.edu/papi/docs/d5/dfb/papi_native_avail.html)|	provides detailed information for PAPI native events
