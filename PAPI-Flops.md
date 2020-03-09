@@ -55,7 +55,7 @@ In order to develop a feel for counting floating point events on the Sandy and I
 ## Counting Basic Arithmetic
 |SandyBridge Native Event	|single	|double |single |double
 |---|---|---|---|---|
-| Iterations of c += a\*b (should produce {2000000} operations) | 1000000 | 1000000 | |
+| Iterations of c += a\*b (should produce `2000000` operations) | 1000000 | 1000000 | |
 | 2(n)^3; n = 100 (should produce 2000000 operations) | | | 2000000 | 2000000
 | FP\_COMP\_OPS\_EXE:SSE\_FP\_SCALAR\_SINGLE | 2696310(***) | 0 | 2075676(*) | 0
 | FP\_COMP\_OPS\_EXE:SSE\_PACKED\_SINGLE | 0 | 0 | 0 | 0
