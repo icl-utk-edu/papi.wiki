@@ -1,5 +1,5 @@
-* [Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge](#markdown-header-)
-	* [Counters](#markdown-header-counting-floating-point-operations-on-intel-sandy bridge)
+* [Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge](#markdown-header-counting-floating-point-operations-on-intel-sandy-bridge)
+	* [Counters](#markdown-header)
 	* [Floating Point Flavors](#markdown-header-)
 	* [Sandy Bridge Floating Point Events](#markdown-header-)
 	* [Sandy Bridge and AVX](#markdown-header-)
