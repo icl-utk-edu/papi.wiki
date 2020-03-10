@@ -1,16 +1,16 @@
 * [Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge](#markdown-header-counting-floating-point-operations-on-intel-sandy-bridge-and-ivy-bridge)
-	* [Counters](#markdown-header)
-	* [Floating Point Flavors](#markdown-header-)
-	* [Sandy Bridge Floating Point Events](#markdown-header-)
-	* [Sandy Bridge and AVX](#markdown-header-)
-	* [Ivy Bridge Floating Point Events](#markdown-header-)
-	* [Counting Floating Point Events on Sandy and Ivy Bridge](#markdown-header-)
-	* [Counting Basic Arithmetic](#markdown-header-)
-	* [Counting Optimized GEMMs on Sandy Bridge](#markdown-header-)
-	* [PAPI Preset Definitions](#markdown-header-)
-	* [AVX and Cache](#markdown-header-)
-	* [Summing Up](#markdown-header-)
-* [Counting Floating Point Operations on Intel Haswell](#markdown-header-)
+	* [Counters](#markdown-header-Counters)
+	* [Floating Point Flavors](#markdown-header-floating-point-flavors)
+	* [Sandy Bridge Floating Point Events](#markdown-header-sandy-bridge-floating-point-events)
+	* [Sandy Bridge and AVX](#markdown-header-sandy-bridge-and-avx)
+	* [Ivy Bridge Floating Point Events](#markdown-header-ivy-bridge-floating-point-events)
+	* [Counting Floating Point Events on Sandy and Ivy Bridge](#markdown-header-counting-floating-point-events-on-sandy-and-ivy-bridge)
+	* [Counting Basic Arithmetic](#markdown-header-counting-basic-arithmetic)
+	* [Counting Optimized GEMMs on Sandy Bridge](#markdown-header-counting-optimized-gemms-on-sandy-bridge)
+	* [PAPI Preset Definitions](#markdown-header-papi-preset-definitions)
+	* [AVX and Cache](#markdown-header-avx-and-cache)
+	* [Summing Up](#markdown-header-summing-up)
+* [Counting Floating Point Operations on Intel Haswell](#markdown-header-counting-floating-point-operations-on-intel-haswell)
 
 ***
 # Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge
@@ -50,44 +50,15 @@ The above discussion also does not mention MMX. There are no events available to
 Neither the FP\_COMP\_OPS\_EXE nor the SIMD\_FP\_256 were originally documented on Ivy Bridge. Although rumor was that these events still existed, they were not exposed through the documentation. Due to user demand (thank you) as of late 2013 Intel has now exposed these events in their documentation. We support these events beginning with PAPI version 5.3, released December 2013. All experimentation for this white paper was done on Sandy Bridge. We expect similar results to hold for Ivy Bridge as well.
 
 ## Counting Floating Point Events on Sandy and Ivy Bridge
-In order to develop a feel for counting floating point events on the Sandy and Ivy Bridge architectures, we present a series of tables below that collect a number of different events from several different computational kernels, including a multiply-add, a simple matrix multiply, and optimized GEMMs for both single and double precision. We also show results from several events with multiple attributes. Results with an error of < 5% are marked with (\*); errors < 15% with (\*\*); errors > 15% with (\*\*\*). Results that look suspiciously similar to PAPI\_TOT\_CYC are shown in bold. All these results were collected on Sandy Bridge; similar results should be expected on Ivy Bridge.
+In order to develop a feel for counting floating point events on the Sandy and Ivy Bridge architectures, we present a series of tables below that collect a number of different events from several different computational kernels, including a multiply-add, a simple matrix multiply, and optimized GEMMs for both single and double precision. We also show results from several events with multiple attributes. Results with an error of < 5% are shown in green; errors < 15% are in orange; errors > 15% are red. Results that look suspiciously similar to PAPI\_TOT\_CYC are shown in blue. All these results were collected on Sandy Bridge; similar results should be expected on Ivy Bridge.
 
 ## Counting Basic Arithmetic
-|SandyBridge Native Event	|single	|double |single |double
-|---|---|---|---|---|
-| Iterations of c += a\*b (should produce `2000000` operations) | 1000000 | 1000000 | |
-| 2(n)^3; n = 100 (should produce 2000000 operations) | | | 2000000 | 2000000
-| FP\_COMP\_OPS\_EXE:SSE\_FP\_SCALAR\_SINGLE | 2696310(***) | 0 | 2075676(*) | 0
-| FP\_COMP\_OPS\_EXE:SSE\_PACKED\_SINGLE | 0 | 0 | 0 | 0
-| FP\_COMP\_OPS\_EXE:SSE\_FP\_SCALAR\_SINGLE:SSE\_PACKED\_SINGLE | **9208463** | **9413445**| **17797481** | **17507618**
-| FP\_COMP\_OPS\_EXE:SSE\_SCALAR\_DOUBLE | 0 | 2263614(**) | 0 | 2266045(**)
-| FP\_COMP\_OPS\_EXE:SSE\_FP\_PACKED\_DOUBLE | 0 | 0 | 0 | 0
-| FP\_COMP\_OPS\_EXE:SSE\_SCALAR\_DOUBLE:SSE\_FP\_PACKED\_DOUBLE | **9239106** | **9385100**| **17715967** | **17411885**
-| FP\_COMP\_OPS\_EXE:X87 | 0 | 0 | 0 | 0
-| SIMD\_FP\_256:PACKED\_SINGLE | 0 | 0 | 0 | 0
-| SIMD\_FP\_256:PACKED\_DOUBLE | 0 | 0 | 0 | 0
-| SIMD\_FP\_256:PACKED\_SINGLE:PACKED\_DOUBLE | **9205620** | **9417067** | **17809940** | **17409846**
-
 ![](PAPI-Flops-Basic-Arithmetic.png)
 
 The table above illustrates unoptimized arithmetic operations. There is apparently no use of packed SSE instructions, and no evidence of x87 or AVX instructions. All the operations counted here are scalar. The double precision counts are within 15% of the theoretically expected value, while one single precision count deviates by almost 35% and the other is high by about 3.5%. All attempts at combining more than one unit mask, or attribute, resulted in counts that look surprisingly similar to cycle counts. This was also true for unreported attribute combinations, suggesting that attribute bits cannot be combined.
 
 ## Counting Optimized GEMMs on Sandy Bridge
-
-|SandyBridge Native Event	|DGEMM (SSE)	|SGEMM (SSE) |DGEMM (AVX) |SGEMM (AVX)
-|---|---|---|---|---|
-| 2(n)^3; n = 100 (should produce 2000000 operations) | 2000000 | 2000000 | 2000000 | 2000000
-| FP\_COMP\_OPS\_EXE:SSE\_FP\_SCALAR\_SINGLE | 0 | 0 | 0 | 4179
-| FP\_COMP\_OPS\_EXE:SSE\_PACKED\_SINGLE | 0 | 505096 | 0 | 4616
-| FP\_COMP\_OPS\_EXE:SSE\_FP\_SCALAR\_SINGLE:SSE\_PACKED\_SINGLE | 569342 | 285453 | 337105 |200464
-| FP\_COMP\_OPS\_EXE:SSE\_SCALAR\_DOUBLE | 0 | 0 | 0 | 0
-| FP\_COMP\_OPS\_EXE:SSE\_FP\_PACKED\_DOUBLE | 1014991 | 0 | 0 | 0
-| FP\_COMP\_OPS\_EXE:SSE\_SCALAR\_DOUBLE:SSE\_FP\_PACKED\_DOUBLE | 569020 |284256|334380|202028
-| FP\_COMP\_OPS\_EXE:X87 | 43	|36	|46|	62
-| SIMD\_FP\_256:PACKED\_SINGLE | 0 | 0 | 0 | 251104
-| SIMD\_FP\_256:PACKED\_DOUBLE | 0 | 0 | 505830 | 0
-| SIMD\_FP\_256:PACKED\_SINGLE:PACKED\_DOUBLE |569112|285963|333429|200616
-
+![](PAPI-Flops-GEMMS.png)
 
 This table shows a pattern similar to the one in the table above. Packed single and double precision counts show up in the right places and quantities for both the SSE optimized and AVX optimized GEMMs. There are a small number of scalar and packed SSE operations that show up in the SGEMM case, possibly a result of incomplete AVX packing. There are also a very small number of x87 instructions that are counted in each case. Since these are negligible, they are ignored. As in the previous table, events with multiple attributes produce counts that are surprisingly similar to the equivalent cycle count.
 
@@ -107,25 +78,7 @@ From the observations in the previous two tables, it becomes clear that no singl
 
 The table below shows measurements taken on a Sandy Bridge processor. Similar results should be expected on Ivy Bridge. In all cases where values are reported, the numbers have positive deviations from theoretical of varying magnitudes. The majority of counts are high by < 15%, which could be attributable to speculative execution. The deviations between measured FP\_INS and FP\_OPS offer an indication of run-to-run variability in a range from 0.2% to 8 or 9%. Highly optimized operations, such as the GEMMs actually show the best accuracy for both SSE and AVX versions, with deviation from theoretical on the order of 1 to 2%.
 
-|PRESET Event	|single	|double	|single|double|DGEMM|SGEMM
-|---|---|---|---|---|---|---|
-|**SSE Only**|
-|PAPI\_FP\_INS	|2261986	|2000135	|2257735|2258084|0|0|
-|PAPI\_FP\_OPS	|2433941	|2261266	|2271744|2254170|0|0
-|PAPI\_SP\_OPS	|2261309	|0	|2258701	|0|0|2020312
-|PAPI\_DP\_OPS	|0	|2668139	|0	|2259404|	2030176|	0
-|PAPI\_VEC\_SP	|0	|0	|0	|0	|0	|2020408
-|PAPI\_VEC\_DP	|0	|0	|0	|0	|2030180	|0
-|PAPI\_TOT\_CYC	|9256476	|9504398	|16462338|15271566|567725|285832
-|**SSE and AVX** |
-|PAPI\_FP\_INS	|2239110	|2130978|	2257627|2256830|0|4143
-|PAPI\_FP\_OPS	|2261253|	2132367	|2271805|2258158|0|4108
-|PAPI\_SP\_OPS	|2757764|	0	|2258695|	0|0|2031857
-|PAPI\_DP\_OPS	|0	|2261838|	0	|2259436|2023100|0
-|PAPI\_VEC\_SP	|0	|0	|0	|0	|0	|2028112
-|PAPI\_VEC\_DP	|0	|0	|0	|0	|2023332	|0
-|PAPI\_TOT\_CYC	|9284436	|9398770	|16460486|15287080|332749|198933
-
+![](PAPI-Flops-Sandy.png)
 
 ## AVX and Cache
 John McCalpin at TACC has observed that in general Intel performance counters increment at instruction issue unless the event name specifies "retired". This can lead to overcounting if an instruction is reissued, for example, while waiting for a cache miss to be satisfied. Further experiments appear to verify this hypothesis, with overcount rates directly correlated to cache miss rates in ratios for the STREAM benchmark of anywhere fro 2.8 to 6.5 x the theoretical flop count and operation measured. Specifically in the case of AVX floating point instructions, it appears that overcounts can be explained by this instruction re-issue phenomenon. John has done some tests with the STREAM benchmark suggesting a strong correlation between overcounting and average cache latency. This also suggests an explanation for the relatively small error in AVX DGEMM and SGEMM results, since these algorithms have been optimized to minimize cache misses, and thus retries. Once again the user caveat is that while flop counts and rates for Sandy and Ivy Bridge may be valuable as a relative proxy for code and cache efficiency, they should not be assumed to be an absolute measure of the amount of work done.
