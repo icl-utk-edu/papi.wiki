@@ -68,6 +68,7 @@ In order to develop a feel for counting floating point events on the Sandy and I
 | SIMD\_FP\_256:PACKED\_DOUBLE | 0 | 0 | 0 | 0
 | SIMD\_FP\_256:PACKED\_SINGLE:PACKED\_DOUBLE | **9205620** | **9417067** | **17809940** | **17409846**
 
+![](PAPI-Flops-Basic-Arithmetic.png)
 
 The table above illustrates unoptimized arithmetic operations. There is apparently no use of packed SSE instructions, and no evidence of x87 or AVX instructions. All the operations counted here are scalar. The double precision counts are within 15% of the theoretically expected value, while one single precision count deviates by almost 35% and the other is high by about 3.5%. All attempts at combining more than one unit mask, or attribute, resulted in counts that look surprisingly similar to cycle counts. This was also true for unreported attribute combinations, suggesting that attribute bits cannot be combined.
 
