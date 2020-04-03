@@ -1,9 +1,24 @@
 # PAPI Releases
 
+* [PAPI 6.0.0.1 Bug Fix Release](#markdown-header-papi-6001-bug-fix-release) April 3, 2020
 * [PAPI 6.0.0 Release](#markdown-header-papi-600-release) March 4, 2020
 * [PAPI 5.7.0 Release](#markdown-header-papi-570-release) March 4, 2019
 * [PAPI 5.6.0 Release](#markdown-header-papi-560-release) December 20, 2017
 * [PAPI 5.5.1 Release](#markdown-header-papi-551-release) November 18, 2016
+
+***
+# PAPI 6.0.0.1 Bug Fix Release 
+***
+
+PAPI 6.0.0.1 was released April 3, 2020. This release fixes a bug for static builds that caused an undefined reference to "pthread_self". Furthermore, a bug with "make -j" (parallel make) has been fixed.
+
+## [Download papi-6.0.0.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-6.0.0.1.tar.gz)
+
+
+To verify the integrity of the download, check the MD5 hash 'md5sum papi-6.0.0.1.tar.gz':
+
+    34c536f3c4a6ad4b5615de23018503ad
+
 
 
 ***
