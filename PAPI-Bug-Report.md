@@ -1,11 +1,9 @@
 # Bug Report Guidelines
 
-
-## Basic information
 If you encounter a PAPI problem during compilation or at runtime, such as segmentation faults, please follow the instructions below and send an email to <ptools-perfapi@icl.utk.edu>.
 
 ***
-### If PAPI cannot be installed:
+## If PAPI cannot be installed:
 
 We assume that you have tried to install the [lastest PAPI release](PAPI-Releases.md). Make sure you are not dealing with an older PAPI version!
 
@@ -26,7 +24,7 @@ We assume that you have tried to install the [lastest PAPI release](PAPI-Release
 		$ make |& tee make.log
 
 ***
-### If PAPI was installed successfully:
+## If PAPI was installed successfully:
 
 1. What version of PAPI are you using?
 
