@@ -25,14 +25,17 @@ To install PAPI on your system:
 * Run the test suite when you are finished to verify that everything went ok. NOTE: Although we make every attempt to get all tests to PASS or SKIP on all platforms, there are occasional instances of FAILures due to excessively tight compliance thresholds or platform idiosyncrasies. Don't panic if one or two tests FAIL. Contact us with complete output and we'll see what we can do.
 
 ***
-## Example for the Installation and Usage of PAPI on a Linux System 
+## Example: 
 
 1. Remove any current papi files and installation
 
-		git clone https://bitbucket.org/icl/papi.git
-		cd papi/src
-		./configure --prefix=$PWD/install
-		make && make install
+```
+#!bash
+git clone https://bitbucket.org/icl/papi.git
+cd papi/src
+./configure --prefix=$PWD/install
+make && make install
+```
 
 2. Run "papi\_component\_avail"
 
