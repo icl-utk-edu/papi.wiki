@@ -4,6 +4,7 @@
 * [Counting Floating Point Operations on Intel Sandy Bridge, Ivy Bridge and Haswell](PAPI-Flops.md)
 * [Supported Architectures](Supported-Architectures.md)
 * [PAPI Releases](PAPI-Releases.md)
+* [How to Report a PAPI Bug](PAPI-Bug-Report.md)
 * [PAPI Papers and Presentations](https://www.icl.utk.edu/view/biblio/project/papi?items_per_page=All)
 
 ***
