@@ -7,7 +7,7 @@ If you encounter a PAPI problem during compilation or at runtime, such as segmen
 
 We assume that you have tried to install the [lastest PAPI release](PAPI-Releases.md). Make sure you are not dealing with an older PAPI version!
 
-1. What is the architecture of your machine?
+1. What is the system and architecture of your machine?
 
 		$ uname -a
 
