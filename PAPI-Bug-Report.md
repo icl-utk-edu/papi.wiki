@@ -41,7 +41,7 @@ We assume that you have tried to install the [lastest PAPI release](PAPI-Release
 
 4. Do you run your program directly on your system, or do you use a batch system (like SLURM, with srun)?
 
-5. In case of a compilation or linking error send us the output as an attachment using "tee", see above.
+5. In case of a compilation or linking error send us your compile and linking commands as well as the output as an attachment using "tee", see above.
 
 6. In case of a runtime error such as a segmentation fault, please build your program with debugging enabled by adding the flag "-g" to the compilation and then run it with gdb:
 
