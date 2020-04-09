@@ -35,12 +35,12 @@ cd papi/src
 make && make install
 ```
 
-2) Run "papi\_component\_avail"
+2) Run 'papi\_avail'
 
 ```
 #!bash
 cd install/bin
-./papi_component_avail
+./papi_avail
 ```
 
 3) If 2. works, run some tests under papi/src/ctests, for example:
