@@ -9,7 +9,7 @@ We assume that you have tried to install the [lastest PAPI release](PAPI-Release
 
 1. What is the architecture of your machine?
 
-		$ arch
+		$ uname -a
 
 2. What CPU architecture are you using?
 
