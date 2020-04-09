@@ -27,7 +27,7 @@ To install PAPI on your system:
 ***
 ## Example: 
 
-1) Remove any current PAPI files and installation
+1) Install latest PAPI from the repo
 
 ```
 #!bash
@@ -63,7 +63,9 @@ export LD_LIBRARY_PATH=<you location where PAPI is installed>/papi/src/install/l
 
 5) Instrument your code with PAPI, see [PAPI Counter Interfaces](PAPI-Overview.md#markdown-header-papi-counter-interfaces).
 
-6) Compile and run your own code. (Don't forget to give it the correct path to the PAPI header and PAPI lib in your Makefile). Example:
+6) Compile and run your own code. (Don't forget to give it the correct path to the PAPI header and PAPI lib in your Makefile).
+
+Example:
 
 ```
 #!bash
