@@ -1,1 +1,1 @@
-# ROCM Component (Advanced Micro Devices GPU Support #
+# ROCM Component (Advanced Micro Devices GPU Support)
