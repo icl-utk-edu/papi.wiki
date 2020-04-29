@@ -1,13 +1,42 @@
 # ROCM Component (Advanced Micro Devices GPU Support)
 
-The ROCM component exposes numerous performance events on AMD GPUs.
+The ROCM component exposes numerous performance events on AMD GPUs.The component is an adapter to the ROCm profiling library (RPL, 'ROC-profiler') which is included in standard ROCM release.
 
 On this page:
 
 * [Enabling the ROCM Component](#markdown-header-enabling-the-rocm-component)
+* [Environment Variables](#markdown-header-environment-variables)
 
 # Enabling the ROCM Component #
 
 To enable reading ROCM events the user needs to link against a PAPI library that was configured with the ROCM component enabled. As an example the following command: `./configure --with-components="rocm"` is sufficient to enable the component.
 
 Typically, the utility "papi_components_avail" (available in `papi/src/utils/papi_components_avail`) will display the components available to the user, and whether they are disabled,and when they are disabled why.
+
+# Environment Variables #
+
+For ROCM, PAPI requires one environment variable: `PAPI_ROCM_ROOT`.
+
+Typically in Linux one would export these (examples are show below) but some systems have software to manage environment variables (such as `modules` or `spack`), so consult with your sysadmin if you have such management software.
+
+Besides the `PAPI_ROCM_ROOT` environment variable, four more environment variables are required at runtime. The component is just an interface to an AMD utility called `rocprofiler` and these are used by `rocprofiler` in it's operation.
+
+These added environment variables are typically set as follows, after `PAPI_ROCM_ROOT` has been exported. An example is provided below, setting `PAPI_ROCM_ROOT` to a typical standard value:
+
+* `export PAPI_ROCM_ROOT=/opt/rocm`
+* `export ROCP_METRICS=$PAPI_ROCM_ROOT/rocprofiler/lib/metrics.xml `
+* `export ROCPROFILER_LOG=1`
+* `export HSA_VEN_AMD_AQLPROFILE_LOG=1`
+* `export AQLPROFILE_READ_API=1`
+
+The first of these, ROCP_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three above are fixed settings.
+
+For a standard installed system, these are the only environment variables that need to be set, for both compile and runtime.
+
+Within PAPI_ROCM_ROOT, we expect the following standard directories:
+
+* PAPI_ROCM_ROOT/include
+* PAPI_ROCM_ROOT/include/hsa
+* PAPI_ROCM_ROOT/lib
+* PAPI_ROCM_ROOT/rocprofiler/lib
+* PAPI_ROCM_ROOT/rocprofiler/include
