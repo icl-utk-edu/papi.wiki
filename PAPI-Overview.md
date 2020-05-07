@@ -61,7 +61,7 @@ Subroutines accepting **C\_STRING** as an argument are on most implementations c
 ***
 # [Components](PAPI-Components.md)
 
-PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU component is enabled by default all other components have to be specified during the installation process. Click [here](PAPI-Components.mds), or on the title above for more information on components and their use.
+PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU component is enabled by default all other components have to be specified during the installation process. Click [here](PAPI-Components.md), or on the title above for more information on components and their use.
 
 
 ***
