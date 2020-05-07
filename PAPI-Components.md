@@ -68,8 +68,8 @@ Component Name | Description
  | Component Name | Description
 :---| :--- | :---
 **CPU**| |
-| |[perf_event]() (default)| under construction
-| |[perf_event_uncore]() (default)| under construction
+| |[perf_event]()| under construction
+| |[perf_event_uncore]()| under construction
 | |[perfctr]() | under construction
 | |[perfctr_ppc]() | under construction
 | |[perfmon_ia64]() | under construction
@@ -106,6 +106,3 @@ Component Name | Description
 | |[sensors_ppc]() | under construction
 | |[stealtime]() | under construction
 | |[vmware]() | under construction
-
-
-
