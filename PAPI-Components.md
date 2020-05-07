@@ -10,11 +10,11 @@ If multiple components are to be installed, they must be specified as a comma se
 
 Example:
 
-	./configure --with-components="COMP1,COMP2,...,COMPN"
+	./configure --with-components="appio,coretemp,cuda"
 	
 The following table list all available components.
-**The name of the components in the table is given as it must be used in configure.** Several components need more specifications such as a root directory of the component's library. **Before installing a component, please 
-read further instructions by clicking on the desired component.**
+**The name of the components in the table is given as it must be used in configure.
+Before installing a component, please read further instructions by clicking on the desired component.**
 
 Component Name | Description
 --- | ---
