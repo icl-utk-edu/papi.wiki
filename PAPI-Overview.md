@@ -1,7 +1,10 @@
 This page provides a general overview of the PAPI library with a discussion of all major features and functionality.
 
 1. [Intended Audience](#markdown-header-intended-audience)
-2. [C and Fortran Calling Interfaces](#markdown-header-c-and-fortran-calling-interfaces)
+2. [C and Fortran Calling Interfaces]
+(#markdown-header-c-and-fortran-calling-interfaces)
+2. [Components]
+(#markdown-header-components)
 3. [Example Code](#markdown-header-example-code)
 4. [Events](#markdown-header-events)
 	5. [Native Events](#markdown-header-native-events)
@@ -55,6 +58,13 @@ For most architectures, the following relation holds between the pseudo-types li
 Array arguments must be of sufficient size to hold the input/output from/to the subroutine for predictable behavior. The array length is indicated either by the accompanying argument or by internal PAPI definitions.
 
 Subroutines accepting **C\_STRING** as an argument are on most implementations capable of reading the character string length as provided by Fortran. In these implementations, the string is truncated or space padded as necessary. For other implementations, the length of the character array is assumed to be of sufficient size. No character string longer than **PAPI\_MAX\_STR\_LEN** is returned by the PAPIF interface.
+
+
+***
+# [Components](PAPI-Components.md)
+
+PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU component is enabled by default all other components have to be specified during the installation process. Click [here](PAPI-Components.mds), or on the title above for more information on components and their use.
+
 
 ***
 # Example Code

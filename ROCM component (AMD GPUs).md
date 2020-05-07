@@ -23,11 +23,11 @@ Besides the `PAPI_ROCM_ROOT` environment variable, four more environment variabl
 
 These added environment variables are typically set as follows, after `PAPI_ROCM_ROOT` has been exported. An example is provided below, setting `PAPI_ROCM_ROOT` to a typical standard value:
 
-* `export PAPI_ROCM_ROOT=/opt/rocm`
-* `export ROCP_METRICS=$PAPI_ROCM_ROOT/rocprofiler/lib/metrics.xml `
-* `export ROCPROFILER_LOG=1`
-* `export HSA_VEN_AMD_AQLPROFILE_LOG=1`
-* `export AQLPROFILE_READ_API=1`
+	export PAPI_ROCM_ROOT=/opt/rocm
+	export ROCP_METRICS=$PAPI_ROCM_ROOT/rocprofiler/lib/metrics.xml
+	export ROCPROFILER_LOG=1
+	export HSA_VEN_AMD_AQLPROFILE_LOG=1
+	export AQLPROFILE_READ_API=1
 
 The first of these, ROCP_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three above are fixed settings.
 
