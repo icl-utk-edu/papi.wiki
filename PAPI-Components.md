@@ -17,8 +17,10 @@ Example:
 ## Component Overview
 
 The following table list all available components.
-**The name of the components in the table is given as it must be used in configure.
-Before installing a component, please read further instructions by clicking on the desired component.**
+
+**Note:** The name of the components in the table is given as it must be used in configure.
+
+**Before installing a component, please read further instructions by clicking on the desired component.**
 
 Component Name | Description
 --- | ---
