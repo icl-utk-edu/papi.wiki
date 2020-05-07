@@ -59,10 +59,71 @@ Subroutines accepting **C\_STRING** as an argument are on most implementations c
 
 
 ***
-# [Components](PAPI-Components.md)
+# Components
 
-PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU component is enabled by default all other components have to be specified during the installation process. Click [here](PAPI-Components.md), or on the title above for more information on components and their use.
+PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU components **perf\_event** and **perf\_event\_uncore** are enabled by default, all other components have to be specified during the installation process.
 
+## Installation of Components
+
+To install PAPI with additional components, you have to specify them during configure.
+
+For example, to install PAPI with the CUDA component enabled:
+
+	./configure --with-components="cuda"
+	
+If you want to install multiple components, you must specify them as a comma separated list.
+
+Example:
+
+	./configure --with-components="appio,coretemp,cuda"
+	
+## List of Components (Under Construction)
+The following table list all available components.
+
+**Note:** The name of the components in the table is given as it must be used in configure.
+**Before installing a component, please read further instructions by clicking on the desired component name.**
+
+|   | Component Name | Description
+|---|:---| :--- | :---
+**CPU**| |
+| |[perf_event]()| under construction
+| |[perf_event_uncore]()| under construction
+| |[perfctr]() | under construction
+| |[perfctr_ppc]() | under construction
+| |[perfmon_ia64]() | under construction
+| |[perfmon2]() | under construction
+**GPU** | |
+| |[cuda]() | under construction
+| |[nvml]() | under construction
+| |[rocm](PAPI-Component-ROCM) | exposes numerous performance events on AMD GPUs
+**Power** | |
+| |[libmsr](../src/master/src/components/libmsr/README.md) | supports measuring and capping power usage on recent Intel architectures using the RAPL interface
+| |[powercap]() | under construction
+| |[powercap_ppc]() | under construction
+| |[rapl]() | under construction
+| |[rocm_smi]() | under construction
+**Network** | | 
+| |[infiniband]() | under construction
+| |[net]() | under construction
+**IO**| | 
+| |[appio](../src/master/src/components/appio/README) | determines I/O by intercepting I/O system calls on Linux
+| |[io]() | under construction
+| |[lustre]() | under construction
+**Other** | |
+| |[bgpm]() | under construction
+| |[coretemp]() | under construction
+| |[coretemp_freebsd]() | under construction
+| |[emon]() | under construction
+| |[example]() | under construction
+| |[host_micpower]() | under construction
+| |[lmsensors]() | under construction
+| |[micpower]() | under construction
+| |[mx]() | under construction
+| |[pcp]() | under construction
+| |[sde]() | under construction
+| |[sensors_ppc]() | under construction
+| |[stealtime]() | under construction
+| |[vmware]() | under construction
 
 ***
 # Example Code
