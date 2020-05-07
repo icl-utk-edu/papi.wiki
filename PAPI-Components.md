@@ -17,7 +17,7 @@ read further instructions by clicking on the desired component.**
 
 Component Name | Description
 --- | ---
-[appio]() | under construction
+[appio]() | determines I/O used by the application by intercepting I/O system calls on Linux
 [bgpm]() | under construction
 [coretemp]() | under construction
 [coretemp_freebsd]() | under construction
