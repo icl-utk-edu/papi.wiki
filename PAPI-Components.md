@@ -28,7 +28,7 @@ The following table list all available components.
 
 Component Name | Description
 --- | ---
-[appio]() | determines I/O used by the application by intercepting I/O system calls on Linux
+[appio](../../src/master/src/components/appio/README) | determines I/O by intercepting I/O system calls on Linux
 [bgpm]() | under construction
 [coretemp]() | under construction
 [coretemp_freebsd]() | under construction
