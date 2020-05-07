@@ -38,7 +38,7 @@ Component Name | Description
 [host_micpower]() | under construction
 [infiniband]() | under construction
 [io]() | under construction
-[libmsr](../src/master/src/components/libmsr/README.md) | supports measuring and capping power usage on recent Intel architectures using the RAPL interface exposed through MSRs (model-specific registers)
+[libmsr](../src/master/src/components/libmsr/README.md) | supports measuring and capping power usage on recent Intel architectures using the RAPL interface
 [lmsensors]() | under construction
 [lustre]() | under construction
 [micpower]() | under construction
