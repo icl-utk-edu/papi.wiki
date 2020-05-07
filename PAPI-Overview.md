@@ -86,8 +86,8 @@ The following table list all available components.
 |   | Component Name | Description
 |---|:---| :--- | :---
 **CPU**| |
-| |[perf_event]()| under construction
-| |[perf_event_uncore]()| under construction
+| |[perf_event]()| Linux perf_event CPU counters (default)
+| |[perf_event_uncore]()| Linux perf_event CPU uncore and northbridge (default)
 | |[perfctr]() | under construction
 | |[perfctr_ppc]() | under construction
 | |[perfmon_ia64]() | under construction
@@ -120,7 +120,7 @@ The following table list all available components.
 | |[micpower]() | under construction
 | |[mx]() | under construction
 | |[pcp]() | under construction
-| |[sde]() | under construction
+| |[sde]() | software defined events
 | |[sensors_ppc]() | under construction
 | |[stealtime]() | under construction
 | |[vmware]() | under construction
