@@ -14,6 +14,7 @@ Example:
 
 	./configure --with-components="appio,coretemp,cuda"
 	
+***
 ## Component Overview
 
 The following table list all available components.
