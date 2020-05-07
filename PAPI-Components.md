@@ -56,7 +56,7 @@ Component Name | Description
 [powercap]() | under construction
 [powercap_ppc]() | under construction
 [rapl]() | under construction
-[rocm]() | under construction
+[rocm](PAPI-Component-ROCM) | exposes numerous performance events on AMD GPUs
 [rocm_smi]() | under construction
 [sde]() | under construction
 [sensors_ppc]() | under construction
@@ -89,7 +89,7 @@ Component Name | Description
 **Graphics Accelerator** | |
 | |[cuda]() | under construction
 | |[nvml]() | under construction
-| |[rocm]() | under construction
+| |[rocm](PAPI-Component-ROCM) | exposes numerous performance events on AMD GPUs
 | |[rocm_smi]() | under construction
 **Other** | |
 | |[bgpm]() | under construction
