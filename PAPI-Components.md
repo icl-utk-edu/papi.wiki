@@ -1,8 +1,7 @@
 # Components (under construction)
 
-PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more.
-
-For example, to install PAPI with the CUDA component enabled, one has to use the following configure option:
+To install PAPI with additional components on has to specify them during configure.
+For example, to install PAPI with the CUDA component enabled:
 
 	./configure --with-components="cuda"
 	
@@ -13,8 +12,7 @@ Example:
 	./configure --with-components="COMP1,COMP2,...,COMPN"
 	
 The following table list all available components.
-
-**Note:** The name of the components in the table is given as it must be used in configure. Also, several components need more specifications such as a root directory of the component's library. **Before installing a component, please 
+**The name of the components in the table is given as it must be used in configure.** Several components need more specifications such as a root directory of the component's library. **Before installing a component, please 
 read further instructions by clicking on the desired component.**
 
 Component Name | Description
