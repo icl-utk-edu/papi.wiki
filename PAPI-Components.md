@@ -14,6 +14,9 @@ Example:
 	
 The following table list all available components.
 
+**Note:** The name of the components in the table is given as it must be used in configure. Also, several components need more specifications such as a root directory of the component's library. **Before installing a component, please 
+read further instructions by clicking on the desired component.**
+
 Component Name | Description
 --- | ---
 [appio]() | under construction
@@ -49,8 +52,3 @@ Component Name | Description
 [sensors_ppc]() | under construction
 [stealtime]() | under construction
 [vmware]() | under construction
-
-
-**Note:** The name of the components in the table is given as it must be used in configure. Also, several components need more specifications such as a root directory of the component's library. **Before installing a component, please 
-read further instructions by clicking on the desired component.**
-	
