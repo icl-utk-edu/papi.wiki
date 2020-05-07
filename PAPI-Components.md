@@ -6,7 +6,7 @@
 ***
 ## Installation
 
-To install PAPI with additional components on has to specify them during configure.
+To install PAPI with additional components one has to specify them during configure.
 
 For example, to install PAPI with the CUDA component enabled:
 
