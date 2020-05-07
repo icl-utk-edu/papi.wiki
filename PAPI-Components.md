@@ -1,5 +1,7 @@
 # Components (under construction)
 
+## General Installation Instructions
+
 To install PAPI with additional components on has to specify them during configure.
 
 For example, to install PAPI with the CUDA component enabled:
@@ -12,6 +14,8 @@ Example:
 
 	./configure --with-components="appio,coretemp,cuda"
 	
+## Component Overview
+
 The following table list all available components.
 **The name of the components in the table is given as it must be used in configure.
 Before installing a component, please read further instructions by clicking on the desired component.**
