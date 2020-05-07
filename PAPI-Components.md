@@ -1,6 +1,7 @@
 # Components (under construction)
 
 To install PAPI with additional components on has to specify them during configure.
+
 For example, to install PAPI with the CUDA component enabled:
 
 	./configure --with-components="cuda"
