@@ -65,8 +65,8 @@ Component Name | Description
 
 ***
 
- | Component Name | Description
-:---| :--- | :---
+|   | Component Name | Description
+|---|:---| :--- | :---
 **CPU**| |
 | |[perf_event]()| under construction
 | |[perf_event_uncore]()| under construction
