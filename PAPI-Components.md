@@ -27,9 +27,9 @@ The following table list all available components.
 **Before installing a component, please read further instructions by clicking on the desired component.**
 
 Component Name | Description
----------------------- | ---
+---| ---
 [appio](../src/master/src/components/appio/README) | determines I/O by intercepting I/O system calls on Linux
-[bgpm]() | under construction
+[bgpm              ]() | under construction
 [coretemp]() | under construction
 [coretemp_freebsd]() | under construction
 [cuda]() | under construction
