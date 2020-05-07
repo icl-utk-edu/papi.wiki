@@ -90,27 +90,29 @@ The following table list all available components.
 **CPU**| |
 | |[perf_event]()| Linux perf_event CPU counters (default)
 | |[perf_event_uncore]()| Linux perf_event CPU uncore and northbridge (default)
-| |[perfctr]() | under construction
-| |[perfctr_ppc]() | under construction
-| |[perfmon_ia64]() | under construction
-| |[perfmon2]() | under construction
+| |[perfctr]() | Linux perfctr CPU counters
+| |[perfctr_ppc]() | Linux perfctr CPU counters for IBM PowerPC (9) architecture
+| |[perfmon_ia64]() | Linux perfmon2 CPU counters for Itanium architecture
+| |[perfmon2]() | Linux perfmon2 CPU counters
 **GPU** | |
-| |[cuda]() | under construction
-| |[nvml]() | under construction
-| |[rocm](PAPI-Component-ROCM) | exposes numerous performance events on AMD GPUs
+| |[cuda]() | CUDA events and metrics via NVIDIA CuPTI interfaces
+| |[nvml]() | NVIDIA hardware counters (usage, temperature, fan speed, etc)
+| |[rocm](PAPI-Component-ROCM) | GPU events and metrics via AMD ROCm-PL API
+| |[rocm_smi]() | AMD GPU System Management Interface via rocm\_smi\_lib
 **Power** | |
-| |[libmsr](../src/master/src/components/libmsr/README.md) | supports measuring and capping power usage on recent Intel architectures using the RAPL interface
-| |[powercap]() | under construction
-| |[powercap_ppc]() | under construction
-| |[rapl]() | under construction
-| |[rocm_smi]() | under construction
+| |[libmsr](../src/master/src/components/libmsr/README.md) | measuring and capping power usage on recent Intel architectures using the RAPL interface
+| |[nvml]() | NVIDIA GPU: power usage
+| |[powercap]() | Linux powercap energy measurements
+| |[powercap_ppc]() | Linux powercap energy measurements for IBM PowerPC (9) architecture
+| |[rapl]() | Linux RAPL energy measurements
+| |[rocm_smi]() | AMD GPU: power usage
 **Network** | | 
-| |[infiniband]() | under construction
-| |[net]() | under construction
-**IO**| | 
-| |[appio](../src/master/src/components/appio/README) | determines I/O by intercepting I/O system calls on Linux
-| |[io]() | under construction
-| |[lustre]() | under construction
+| |[infiniband]() | Linux Infiniband statistics using the sysfs interface
+| |[net]() | Linux network driver statistics
+**I/O**| | 
+| |[appio](../src/master/src/components/appio/README) | Linux I/O system calls 
+| |[io]() | Linux I/O statistics from /proc/self/io
+| |[lustre]() | Lustre filesystem statistics
 **Other** | |
 | |[bgpm]() | under construction
 | |[coretemp]() | under construction
