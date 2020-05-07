@@ -1,5 +1,9 @@
 # Components (under construction)
 
+* [Installation](#markdown-header-installation)
+* [Overview](#markdown-header-overview)
+
+***
 ## Installation
 
 To install PAPI with additional components on has to specify them during configure.
@@ -15,7 +19,7 @@ Example:
 	./configure --with-components="appio,coretemp,cuda"
 	
 ***
-## Component Overview
+## Overview
 
 The following table list all available components.
 
