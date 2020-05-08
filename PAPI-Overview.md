@@ -98,14 +98,17 @@ The following table list all available components.
 | |[cuda]() | CUDA events and metrics via NVIDIA CuPTI interfaces
 | |[nvml]() | NVIDIA hardware counters (usage, temperature, fan speed, etc)
 | |[rocm](PAPI-Component-ROCM) | GPU events and metrics via AMD ROCm-PL API
-| |[rocm_smi]() | AMD GPU System Management Interface via rocm\_smi\_lib
+| |[rocm_smi]() | AMD GPU hardware counters (usage, temperature, fan speed, etc)
 **Power** | |
-| |[libmsr](../src/master/src/components/libmsr/README.md) | measuring and capping power usage on recent Intel architectures using the RAPL interface
-| |[nvml]() | NVIDIA GPU: power usage
+| |[host_micpower]() | Host-side power usage on MIC guest cards
+| |[libmsr](../src/master/src/components/libmsr/README.md) | Measuring and capping power usage on recent Intel architectures using the RAPL interface
+| |[micpower]() | Power usage on Intel Xeon Phi (MIC)
+| |[nvml]() | Power usage for NVIDIA GPU
 | |[powercap]() | Linux powercap energy measurements
 | |[powercap_ppc]() | Linux powercap energy measurements for IBM PowerPC (9) architecture
 | |[rapl]() | Linux RAPL energy measurements
-| |[rocm_smi]() | AMD GPU: power usage
+| |[rocm_smi]() | Power usage for AMD GPU
+| |[sensors_ppc]() | Linux sensors_ppc energy measurements
 **Network** | | 
 | |[infiniband]() | Linux Infiniband statistics using the sysfs interface
 | |[net]() | Linux network driver statistics
@@ -113,21 +116,18 @@ The following table list all available components.
 | |[appio](../src/master/src/components/appio/README) | Linux I/O system calls 
 | |[io]() | Linux I/O statistics from /proc/self/io
 | |[lustre]() | Lustre filesystem statistics
+| |[stealtime]() | Stealtime filesystem statistics
 **Other** | |
-| |[bgpm]() | under construction
-| |[coretemp]() | under construction
-| |[coretemp_freebsd]() | under construction
-| |[emon]() | under construction
-| |[example]() | under construction
-| |[host_micpower]() | under construction
-| |[lmsensors]() | under construction
-| |[micpower]() | under construction
-| |[mx]() | under construction
-| |[pcp]() | under construction
-| |[sde]() | software defined events
-| |[sensors_ppc]() | under construction
-| |[stealtime]() | under construction
-| |[vmware]() | under construction
+| |[bgpm]() | Hardware counters for Blue Gene/Q
+| |[coretemp]() | Linux hwmon temperature and other info
+| |[coretemp_freebsd]() | FreeBSD hwmon temperature and other info
+| |[emon]() | EMON counters for Blue Gene/Q
+| |[example]() | Simple example component
+| |[lmsensors]() | Linux LMsensor statistics
+| |[mx]() | Myricom MX (Myrinet Express) statistics
+| |[pcp]() | Performance Co-Pilot
+| |[sde]() | Software defined events
+| |[vmware]() | Support for VMware (vmguest and pseudo counters)
 
 ***
 # Example Code
