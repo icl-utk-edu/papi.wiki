@@ -82,7 +82,7 @@ The following table list all available components.
 
 **Before installing a component, please read further instructions by clicking on the desired component name.**
 
-**Note:** The name of the components in the table is given as it must be used in configure.
+**Note:** The name of the components in the table is shown as it must be used in configure.
 
 
 |   | Component Name | Description
