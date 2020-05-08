@@ -173,7 +173,7 @@ Several low-level functions can be called to learn more about preset or native e
 
 **PAPI\_query\_event** returns a **TRUE** or **FALSE** to indicate if a given event is implemented on a given platform;
 
-**PAPI\_get_\event\_info** returns a structure containing information about a specific event; and
+**PAPI\_get\_event\_info** returns a structure containing information about a specific event; and
 
 **PAPI\_enum\_event** returns the next event in a sequence given the event code of a specific event. This function is useful for enumerating over a list of events.
 
