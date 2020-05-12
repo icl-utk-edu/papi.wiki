@@ -57,8 +57,9 @@ But be careful to repeat the path so far (the `$LD_LIBRARY_PATH` part) because i
 
 Known problems and limitations:                                                         
 
-* If creation/destruction of EventSets is repeated dozens of times, the AMD portion of the software refuses further creation. 
-    Perhaps a limit is reached, or we are not performing some necessary housekeeping.  
+* If creation/destruction of EventSets is repeated dozens of times, the AMD portion of the software refuses further creation.
+ 
+Perhaps a limit is reached, or we are not performing some necessary housekeeping.  
 
 * Only sets of metrics and events that can be gathered in a single pass are supported.
 
