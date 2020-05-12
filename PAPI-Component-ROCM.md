@@ -7,6 +7,7 @@ The component is an adapter to the ROCm profiling library (ROC-profiler) which i
 * [Enabling the ROCM Component](#markdown-header-enabling-the-rocm-component)
 * [Environment Variables](#markdown-header-environment-variables)
 * [Unusual Installations](#markdown-header-unusual-installations)
+* [Errata, Known Issues](#markdown-header-errata)
 
 ***
 ## Enabling the ROCM Component
@@ -51,3 +52,19 @@ The system will search the directories listed in `LD_LIBRARY_PATH`, separated by
 	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/WhereALibraryCanBeFound
 	
 But be careful to repeat the path so far (the `$LD_LIBRARY_PATH` part) because it may contain paths needed by other packages. The current path can be viewed with `echo $LD_LIBRARY_PATH`.
+
+## Errata
+
+Known problems and limitations:                                                         
+
+* If creation/destruction of EventSets is repeated dozens of times,                     
+  the AMD portion of the software refuses further creation. Perhaps                     
+  a limit is reached, or we are not performing some necessary 
+  housekeeping.  
+   
+* Only sets of metrics and events that can be gathered in a single                      
+  pass are supported.
+                                                                                        
+* Although AMD metrics may be floating point, all values are recast and 
+  returned as long long integers. Users may have to recast as `double` for
+  display purposes.
