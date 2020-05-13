@@ -33,7 +33,6 @@ Within PAPI\_ROCM\_ROOT, we expect the following standard directories:
 	PAPI_ROCM_ROOT/rocprofiler/lib
 	PAPI_ROCM_ROOT/rocprofiler/include
 
-### Runtime
 Besides the PAPI\_ROCM\_ROOT environment variable, four more environment variables are required at runtime.
 
 These added environment variables are typically set as follows, after PAPI\_ROCM\_ROOT has been exported. An example is provided below, setting PAPI\_ROCM\_ROOT to a typical standard value:
