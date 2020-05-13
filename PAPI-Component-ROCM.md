@@ -47,11 +47,10 @@ Within PAPI\_ROCM\_ROOT, we expect the following standard directories:
 ## Unusual installations
 For the ROCM component to be operational, it must find the dynamic libraries `libhsa-runtime64.so` and `librocprofiler64.so`. These are normally found in the above standard directories, or one of the Linux default directories listed by `/etc/ld.so.conf`, usually `/usr/lib64`, `/lib64`, `/usr/lib` and `/lib`. If these libraries are not found (or are not functional) then the component will be listed as "disabled" with a reason explaining the problem. If libraries were not found, then they are not in the expected places. 
 
-The system will search the directories listed in LD\_LIBRARY\_PATH, separated by colons ":". This can be set using export; e.g. 
+The system will search the directories listed in **LD\_LIBRARY\_PATH**". You can add a path by a colon `:` e.g. 
 
 	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/WhereALibraryCanBeFound
 	
-But be careful to repeat the path so far (the `$LD_LIBRARY_PATH` part) because it may contain paths needed by other packages. The current path can be viewed with `echo $LD_LIBRARY_PATH`.
 
 ## Known Limitations
 
