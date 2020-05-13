@@ -18,8 +18,9 @@ Typically, the utility `papi_components_avail` (available in `papi/src/utils/pap
 
 ## Environment Variables
 
-For ROCM, PAPI requires one environment variable: **PAPI\_ROCM\_ROOT**. This is
-required for both compiling, and at runtime. 
+For ROCM, PAPI requires one environment variable: **PAPI\_ROCM\_ROOT**.
+
+This is required for both compiling, and at runtime. 
 
 Example:
 
