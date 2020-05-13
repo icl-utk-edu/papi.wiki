@@ -77,7 +77,7 @@ Example:
 
 	./configure --with-components="appio,coretemp,cuda"
 	
-## List of Components (Under Construction)
+## List of Components
 The following table list all available components.
 
 **Before installing a component, please read further instructions by clicking on the desired component name.**
