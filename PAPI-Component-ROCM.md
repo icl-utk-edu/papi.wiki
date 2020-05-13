@@ -18,13 +18,13 @@ Typically, the utility `papi_components_avail` (available in `papi/src/utils/pap
 
 ## Environment Variables
 
-For ROCM, PAPI requires one environment variable: `PAPI_ROCM_ROOT`.
+For ROCM, PAPI requires one environment variable: **PAPI\_ROCM\_ROOT**.
 
 Typically in Linux one would export these (examples are show below) but some systems have software to manage environment variables (such as `modules` or `spack`), so consult with your sysadmin if you have such management software.
 
-Besides the `PAPI_ROCM_ROOT` environment variable, four more environment variables are required at runtime. The component is just an interface to an AMD utility called `rocprofiler` and these are used by `rocprofiler` in it's operation.
+Besides the PAPI\_ROCM\_ROOT environment variable, four more environment variables are required at runtime. The component is just an interface to an AMD utility called `rocprofiler` and these are used by `rocprofiler` in it's operation.
 
-These added environment variables are typically set as follows, after `PAPI_ROCM_ROOT` has been exported. An example is provided below, setting `PAPI_ROCM_ROOT` to a typical standard value:
+These added environment variables are typically set as follows, after PAPI\_ROCM\_ROOT has been exported. An example is provided below, setting PAPI\_ROCM\_ROOT to a typical standard value:
 
 	export PAPI_ROCM_ROOT=/opt/rocm
 	export ROCP_METRICS=$PAPI_ROCM_ROOT/rocprofiler/lib/metrics.xml
@@ -32,11 +32,11 @@ These added environment variables are typically set as follows, after `PAPI_ROCM
 	export HSA_VEN_AMD_AQLPROFILE_LOG=1
 	export AQLPROFILE_READ_API=1
 
-The first of these, ROCP_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three above are fixed settings.
+The first of these, ROCP\_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three above are fixed settings.
 
 For a standard installed system, these are the only environment variables that need to be set, for both compile and runtime.
 
-Within PAPI_ROCM_ROOT, we expect the following standard directories:
+Within PAPI\_ROCM\_ROOT, we expect the following standard directories:
 
 	PAPI_ROCM_ROOT/include
 	PAPI_ROCM_ROOT/include/hsa
@@ -47,7 +47,7 @@ Within PAPI_ROCM_ROOT, we expect the following standard directories:
 ## Unusual installations
 For the ROCM component to be operational, it must find the dynamic libraries `libhsa-runtime64.so` and `librocprofiler64.so`. These are normally found in the above standard directories, or one of the Linux default directories listed by `/etc/ld.so.conf`, usually `/usr/lib64`, `/lib64`, `/usr/lib` and `/lib`. If these libraries are not found (or are not functional) then the component will be listed as "disabled" with a reason explaining the problem. If libraries were not found, then they are not in the expected places. 
 
-The system will search the directories listed in `LD_LIBRARY_PATH`, separated by colons `:`. This can be set using export; e.g. 
+The system will search the directories listed in LD\_LIBRARY\_PATH, separated by colons ":". This can be set using export; e.g. 
 
 	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/WhereALibraryCanBeFound
 	
