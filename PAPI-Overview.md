@@ -96,18 +96,18 @@ The following table list all available components.
 | |[perfmon2](../src/master/src/components/perfmon2/README.md) | Linux perfmon2 CPU counters
 **GPU** | |
 | |[cuda](../src/master/src/components/cuda/README.md) | CUDA events and metrics via NVIDIA CuPTI interfaces
-| |[nvml](../src/master/src/components/nvml/README.md) | NVIDIA hardware counters (usage, temperature, fan speed, etc)
+| |[nvml](../src/master/src/components/nvml/README.md) | NVIDIA hardware counters (usage, power, temperature, fan speed, etc)
 | |[rocm](../src/master/src/components/rocm/README.md) | GPU events and metrics via AMD ROCm-PL API
-| |[rocm_smi](../src/master/src/components/rocm_smi/README.md) | AMD GPU hardware counters (usage, temperature, fan speed, etc)
+| |[rocm_smi](../src/master/src/components/rocm_smi/README.md) | AMD GPU hardware counters (usage, power, temperature, fan speed, etc)
 **Power** | |
 | |[host_micpower](../src/master/src/components/host_micpower/README.md) | Host-side power usage on MIC guest cards
 | |[libmsr](../src/master/src/components/libmsr/README.md) | Measuring and capping power usage on recent Intel architectures using the RAPL interface
 | |[micpower](../src/master/src/components/micpower/README.md) | Power usage on Intel Xeon Phi (MIC)
-| |[nvml](../src/master/src/components/nvml/README.md) | Power usage for NVIDIA GPU
+| |[nvml](../src/master/src/components/nvml/README.md) | NVIDIA hardware counters (usage, power, temperature, fan speed, etc)
 | |[powercap](../src/master/src/components/powercap/README.md) | Linux powercap energy measurements
 | |[powercap_ppc](../src/master/src/components/powercap_ppc/README.md) | Linux powercap energy measurements for IBM PowerPC (9) architecture
 | |[rapl](../src/master/src/components/rapl/README.md) | Linux RAPL energy measurements
-| |[rocm_smi](../src/master/src/components/rocm_smi/README.md) | Power usage for AMD GPU
+| |[rocm_smi](../src/master/src/components/rocm_smi/README.md) | AMD GPU hardware counters (usage, power, temperature, fan speed, etc)
 | |[sensors_ppc](../src/master/src/components/sensors_ppc/README.md) | Linux sensors_ppc energy measurements
 **Network** | | 
 | |[infiniband](../src/master/src/components/infiniband/README.md) | Linux Infiniband statistics using the sysfs interface
