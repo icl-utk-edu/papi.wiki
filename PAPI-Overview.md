@@ -88,46 +88,46 @@ The following table list all available components.
 |   | Component Name | Description
 |---|:---| :--- | :---
 **CPU**| |
-| |[perf_event]()| Linux perf_event CPU counters (default)
-| |[perf_event_uncore]()| Linux perf_event CPU uncore and northbridge (default)
-| |[perfctr]() | Linux perfctr CPU counters
-| |[perfctr_ppc]() | Linux perfctr CPU counters for IBM PowerPC (9) architecture
-| |[perfmon_ia64]() | Linux perfmon2 CPU counters for Itanium architecture
-| |[perfmon2]() | Linux perfmon2 CPU counters
+| |[perf_event](../src/master/src/components/libmsr/README.md)| Linux perf_event CPU counters (default)
+| |[perf_event_uncore](../src/master/src/components/libmsr/README.md)| Linux perf_event CPU uncore and northbridge (default)
+| |[perfctr](../src/master/src/components/libmsr/README.md) | Linux perfctr CPU counters
+| |[perfctr_ppc](../src/master/src/components/libmsr/README.md) | Linux perfctr CPU counters for IBM PowerPC (9) architecture
+| |[perfmon_ia64](../src/master/src/components/libmsr/README.md) | Linux perfmon2 CPU counters for Itanium architecture
+| |[perfmon2](../src/master/src/components/libmsr/README.md) | Linux perfmon2 CPU counters
 **GPU** | |
-| |[cuda]() | CUDA events and metrics via NVIDIA CuPTI interfaces
-| |[nvml]() | NVIDIA hardware counters (usage, temperature, fan speed, etc)
+| |[cuda](../src/master/src/components/libmsr/README.md) | CUDA events and metrics via NVIDIA CuPTI interfaces
+| |[nvml](../src/master/src/components/libmsr/README.md) | NVIDIA hardware counters (usage, temperature, fan speed, etc)
 | |[rocm](PAPI-Component-ROCM) | GPU events and metrics via AMD ROCm-PL API
-| |[rocm_smi]() | AMD GPU hardware counters (usage, temperature, fan speed, etc)
+| |[rocm_smi](../src/master/src/components/libmsr/README.md) | AMD GPU hardware counters (usage, temperature, fan speed, etc)
 **Power** | |
-| |[host_micpower]() | Host-side power usage on MIC guest cards
+| |[host_micpower](../src/master/src/components/libmsr/README.md) | Host-side power usage on MIC guest cards
 | |[libmsr](../src/master/src/components/libmsr/README.md) | Measuring and capping power usage on recent Intel architectures using the RAPL interface
-| |[micpower]() | Power usage on Intel Xeon Phi (MIC)
-| |[nvml]() | Power usage for NVIDIA GPU
-| |[powercap]() | Linux powercap energy measurements
-| |[powercap_ppc]() | Linux powercap energy measurements for IBM PowerPC (9) architecture
-| |[rapl]() | Linux RAPL energy measurements
-| |[rocm_smi]() | Power usage for AMD GPU
-| |[sensors_ppc]() | Linux sensors_ppc energy measurements
+| |[micpower](../src/master/src/components/libmsr/README.md) | Power usage on Intel Xeon Phi (MIC)
+| |[nvml](../src/master/src/components/libmsr/README.md) | Power usage for NVIDIA GPU
+| |[powercap](../src/master/src/components/libmsr/README.md) | Linux powercap energy measurements
+| |[powercap_ppc](../src/master/src/components/libmsr/README.md) | Linux powercap energy measurements for IBM PowerPC (9) architecture
+| |[rapl](../src/master/src/components/libmsr/README.md) | Linux RAPL energy measurements
+| |[rocm_smi](../src/master/src/components/libmsr/README.md) | Power usage for AMD GPU
+| |[sensors_ppc](../src/master/src/components/libmsr/README.md) | Linux sensors_ppc energy measurements
 **Network** | | 
-| |[infiniband]() | Linux Infiniband statistics using the sysfs interface
-| |[net]() | Linux network driver statistics
+| |[infiniband](../src/master/src/components/libmsr/README.md) | Linux Infiniband statistics using the sysfs interface
+| |[net](../src/master/src/components/libmsr/README.md) | Linux network driver statistics
 **I/O**| | 
-| |[appio](../src/master/src/components/appio/README) | Linux I/O system calls 
-| |[io]() | Linux I/O statistics from /proc/self/io
-| |[lustre]() | Lustre filesystem statistics
-| |[stealtime]() | Stealtime filesystem statistics
+| |[appio](../src/master/src/components/appio/README.md) | Linux I/O system calls 
+| |[io](../src/master/src/components/libmsr/README.md) | Linux I/O statistics from /proc/self/io
+| |[lustre](../src/master/src/components/libmsr/README.md) | Lustre filesystem statistics
+| |[stealtime](../src/master/src/components/libmsr/README.md) | Stealtime filesystem statistics
 **Other** | |
-| |[bgpm]() | Hardware counters for Blue Gene/Q
-| |[coretemp]() | Linux hwmon temperature and other info
-| |[coretemp_freebsd]() | FreeBSD hwmon temperature and other info
-| |[emon]() | EMON counters for Blue Gene/Q
-| |[example]() | Simple example component
-| |[lmsensors]() | Linux LMsensor statistics
-| |[mx]() | Myricom MX (Myrinet Express) statistics
-| |[pcp]() | Performance Co-Pilot
-| |[sde]() | Software defined events
-| |[vmware]() | Support for VMware (vmguest and pseudo counters)
+| |[bgpm](../src/master/src/components/libmsr/README.md) | Hardware counters for Blue Gene/Q
+| |[coretemp](../src/master/src/components/libmsr/README.md) | Linux hwmon temperature and other info
+| |[coretemp_freebsd](../src/master/src/components/libmsr/README.md) | FreeBSD hwmon temperature and other info
+| |[emon](../src/master/src/components/libmsr/README.md) | EMON counters for Blue Gene/Q
+| |[example](../src/master/src/components/libmsr/README.md) | Simple example component
+| |[lmsensors](../src/master/src/components/libmsr/README.md) | Linux LMsensor statistics
+| |[mx](../src/master/src/components/libmsr/README.md) | Myricom MX (Myrinet Express) statistics
+| |[pcp](../src/master/src/components/libmsr/README.md) | Performance Co-Pilot
+| |[sde](../src/master/src/components/libmsr/README.md) | Software defined events
+| |[vmware](../src/master/src/components/libmsr/README.md) | Support for VMware (vmguest and pseudo counters)
 
 ***
 # Example Code
