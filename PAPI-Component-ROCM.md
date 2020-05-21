@@ -6,9 +6,8 @@ The component is an adapter to the ROCm profiling library (ROC-profiler) which i
 
 * [Enabling the ROCM Component](#markdown-header-enabling-the-rocm-component)
 * [Environment Variables](#markdown-header-environment-variables)
-* [Unusual Installations](#markdown-header-unusual-installations)
 * [Known Limitations](#markdown-header-known-limitations)
-
+* [FAQ](#markdown-header-unusual-installations)
 ***
 ## Enabling the ROCM Component
 
