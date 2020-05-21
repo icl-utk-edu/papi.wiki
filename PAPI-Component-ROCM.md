@@ -56,6 +56,7 @@ The first of these, ROCP\_METRICS, must point at a file containing the descripti
 ***
 ## FAQ
 
+1. [Unusual installations](#markdown-header-unusual-installations)
 
 ## Unusual installations
 For the ROCM component to be operational, it must find the dynamic libraries `libhsa-runtime64.so` and `librocprofiler64.so`. These are normally found in the above standard directories, or one of the Linux default directories listed by `/etc/ld.so.conf`, usually `/usr/lib64`, `/lib64`, `/usr/lib` and `/lib`. If these libraries are not found (or are not functional) then the component will be listed as "disabled" with a reason explaining the problem. If libraries were not found, then they are not in the expected places. 
