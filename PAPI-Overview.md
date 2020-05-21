@@ -97,7 +97,7 @@ The following table list all available components.
 **GPU** | |
 | |[cuda](../src/master/src/components/cuda/README.md) | CUDA events and metrics via NVIDIA CuPTI interfaces
 | |[nvml](../src/master/src/components/nvml/README.md) | NVIDIA hardware counters (usage, temperature, fan speed, etc)
-| |[rocm](PAPI-Component-ROCM) | GPU events and metrics via AMD ROCm-PL API
+| |[rocm](../src/master/src/components/rocm/README.md) | GPU events and metrics via AMD ROCm-PL API
 | |[rocm_smi](../src/master/src/components/rocm_smi/README.md) | AMD GPU hardware counters (usage, temperature, fan speed, etc)
 **Power** | |
 | |[host_micpower](../src/master/src/components/host_micpower/README.md) | Host-side power usage on MIC guest cards
