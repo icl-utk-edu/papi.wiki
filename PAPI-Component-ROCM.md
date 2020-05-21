@@ -7,7 +7,7 @@ The component is an adapter to the ROCm profiling library (ROC-profiler) which i
 * [Enabling the ROCM Component](#markdown-header-enabling-the-rocm-component)
 * [Environment Variables](#markdown-header-environment-variables)
 * [Known Limitations](#markdown-header-known-limitations)
-* [FAQ](#markdown-header-unusual-installations)
+* [FAQ](#markdown-header-faq)
 ***
 ## Enabling the ROCM Component
 
@@ -37,22 +37,12 @@ Besides the PAPI\_ROCM\_ROOT environment variable, four more environment variabl
 
 These added environment variables are typically set as follows, after PAPI\_ROCM\_ROOT has been exported. An example is provided below, setting PAPI\_ROCM\_ROOT to a typical standard value:
 
-	export PAPI_ROCM_ROOT=/opt/rocm
 	export ROCP_METRICS=$PAPI_ROCM_ROOT/rocprofiler/lib/metrics.xml
 	export ROCPROFILER_LOG=1
 	export HSA_VEN_AMD_AQLPROFILE_LOG=1
 	export AQLPROFILE_READ_API=1
 
 The first of these, ROCP\_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three above are fixed settings.
-
-
-
-## Unusual installations
-For the ROCM component to be operational, it must find the dynamic libraries `libhsa-runtime64.so` and `librocprofiler64.so`. These are normally found in the above standard directories, or one of the Linux default directories listed by `/etc/ld.so.conf`, usually `/usr/lib64`, `/lib64`, `/usr/lib` and `/lib`. If these libraries are not found (or are not functional) then the component will be listed as "disabled" with a reason explaining the problem. If libraries were not found, then they are not in the expected places. 
-
-The system will search the directories listed in **LD\_LIBRARY\_PATH**. You can add an additional path with a colon e.g. 
-
-	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/WhereALibraryCanBeFound
 	
 
 ## Known Limitations
@@ -62,3 +52,14 @@ The system will search the directories listed in **LD\_LIBRARY\_PATH**. You can 
 * Although AMD metrics may be floating point, all values are recast and returned as long long integers.
 
     The binary image of a `double` is intact; but users must recast to `double` for display purposes.
+
+***
+## FAQ
+
+
+## Unusual installations
+For the ROCM component to be operational, it must find the dynamic libraries `libhsa-runtime64.so` and `librocprofiler64.so`. These are normally found in the above standard directories, or one of the Linux default directories listed by `/etc/ld.so.conf`, usually `/usr/lib64`, `/lib64`, `/usr/lib` and `/lib`. If these libraries are not found (or are not functional) then the component will be listed as "disabled" with a reason explaining the problem. If libraries were not found, then they are not in the expected places. 
+
+The system will search the directories listed in **LD\_LIBRARY\_PATH**. You can add an additional path with a colon e.g. 
+
+	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/WhereALibraryCanBeFound
