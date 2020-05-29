@@ -90,10 +90,10 @@ The following table list all available components.
 **CPU**| |
 | |[perf_event](../src/master/src/components/perf_event/README.md)| Linux perf_event CPU counters (default)
 | |[perf_event_uncore](../src/master/src/components/perf_event_uncore/README.md)| Linux perf_event CPU uncore and northbridge (default)
-| |[perfctr](../src/master/src/components/perfctr/README.md) | Linux perfctr CPU counters
-| |[perfctr_ppc](../src/master/src/components/perfctr_ppc/README.md) | Linux perfctr CPU counters for IBM PowerPC (9) architecture
-| |[perfmon_ia64](../src/master/src/components/perfmon_ia64/README.md) | Linux perfmon2 CPU counters for Itanium architecture
-| |[perfmon2](../src/master/src/components/perfmon2/README.md) | Linux perfmon2 CPU counters
+| |perfctr | Linux perfctr CPU counters (OLD, only used for Linux before 2.6.31.)
+| |perfctr_ppc | Linux perfctr CPU counters for IBM PowerPC (9) architecture (OLD, only used for Linux before 2.6.31.)
+| |perfmon_ia64 | Linux perfmon2 CPU counters for Itanium architecture (OLD, only used for Linux before 2.6.31.)
+| |perfmon2 | Linux perfmon2 CPU counters (OLD, only used for Linux before 2.6.31.)
 **GPU** | |
 | |[cuda](../src/master/src/components/cuda/README.md) | CUDA events and metrics via NVIDIA CuPTI interfaces
 | |[nvml](../src/master/src/components/nvml/README.md) | NVIDIA hardware counters (usage, power, temperature, fan speed, etc)
