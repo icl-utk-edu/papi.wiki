@@ -71,11 +71,11 @@ For example, to install PAPI with the CUDA component enabled:
 
 	./configure --with-components="cuda"
 	
-If you want to install multiple components, you must specify them as a comma separated list.
+If you want to install multiple components, you must specify them as a list separated by spaces.
 
 Example:
 
-	./configure --with-components="appio,coretemp,cuda"
+	./configure --with-components="appio coretemp cuda nvml"
 	
 ## List of Components
 The following table list all available components.
