@@ -159,7 +159,7 @@ The generated measurement output (see example above) can be converted in a bette
 Example to generate an enhanced output:
 
 ```
-papi_hl_output_writer.py --type=accumulate
+papi_hl_output_writer.py --notation=derived --type=summary
 {
     "computation": {
         "Region count": 1,
@@ -168,13 +168,10 @@ papi_hl_output_writer.py --type=accumulate
         "IPC": 1.41,
         "MFLIPS/s": 386.28,
         "MFLOPS/s": 386.28,
-        "Number of ranks": 1,
-        "Number of threads": 1,
-        "Number of processes": 1
     }
 }
 ```
-**Note:** The output example above has been generated with the type option "accumulate" which summarizes performance events over all threads and MPI ranks. Use "**papi\_hl\_output\_writer.py --help**" to see all available options.
+**Note:** The output example above has been generated with the type option "summary" which summarizes performance events over all threads and MPI ranks in case of a parallel application. Use "**papi\_hl\_output\_writer.py --help**" to see all available options.
 
 #### Multiplexing Support:
 
