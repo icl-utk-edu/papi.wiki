@@ -120,9 +120,16 @@ export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
 Example of an output file for a serial application:
 
 ```
-cat papi/rank_Y8wOaM 
+cat papi_hl_output/rank_Y8wOaM 
 {
-  "cpu in mhz":"1995",
+  "max_cpu_rate_mhz":"1995",
+  "event_definitions":{
+    "perf::TASK-CLOCK":"delta",
+    "PAPI_TOT_INS":"delta",
+    "PAPI_TOT_CYC":"delta",
+    "PAPI_FP_INS":"delta",
+    "PAPI_FP_OPS":"delta"
+  },
   "threads":[
     {
       "id":"0",
