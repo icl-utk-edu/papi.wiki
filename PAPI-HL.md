@@ -137,12 +137,13 @@ cat papi_hl_output/rank_Y8wOaM
         {
           "computation":{
             "region_count":"1",
-            "cycles":"2080863768",
-            "perf::TASK-CLOCK":"1042308865",
-            "PAPI_TOT_INS":"2917520595",
-            "PAPI_TOT_CYC":"2064112930",
-            "PAPI_FP_INS":"375785927",
-            "PAPI_FP_OPS":"375787554"
+            "cycles":"15203439856",
+            "real_time_nsec":"7621148457",
+            "perf::TASK-CLOCK":"7620391188",
+            "PAPI_TOT_INS":"33007018668",
+            "PAPI_TOT_CYC":"15153736288",
+            "PAPI_FP_INS":"2004068009",
+            "PAPI_FP_OPS":"2004072311"
           }
         }
       ]
@@ -163,11 +164,11 @@ papi_hl_output_writer.py --notation=derived --type=summary
 {
     "computation": {
         "Region count": 1,
-        "Real time in s": 0.97,
-        "CPU time in s": 0.98,
-        "IPC": 1.41,
-        "MFLIPS/s": 386.28,
-        "MFLOPS/s": 386.28,
+        "Real time in s": 7.62,
+        "CPU time in s": 7.62,
+        "IPC": 2.18,
+        "MFLIPS/s": 263.0,
+        "MFLOPS/s": 263.0
     }
 }
 ```
