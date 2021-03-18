@@ -120,36 +120,53 @@ export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
 Example of an output file for a serial application:
 
 ```
-cat papi_hl_output/rank_Y8wOaM 
+cat papi_hl_output/rank_720050.json
 {
+  "papi_version":"6.0.0.1",
+  "cpu_info":"Intel(R) Xeon(R) CPU X7550 @ 2.00GHz",
   "max_cpu_rate_mhz":"1995",
+  "min_cpu_rate_mhz":"1995",
   "event_definitions":{
-    "perf::TASK-CLOCK":"delta",
-    "PAPI_TOT_INS":"delta",
-    "PAPI_TOT_CYC":"delta",
-    "PAPI_FP_INS":"delta",
-    "PAPI_FP_OPS":"delta"
-  },
-  "threads":[
-    {
-      "id":"0",
-      "regions":[
-        {
-          "computation":{
-            "region_count":"1",
-            "cycles":"15203439856",
-            "real_time_nsec":"7621148457",
-            "perf::TASK-CLOCK":"7620391188",
-            "PAPI_TOT_INS":"33007018668",
-            "PAPI_TOT_CYC":"15153736288",
-            "PAPI_FP_INS":"2004068009",
-            "PAPI_FP_OPS":"2004072311"
-          }
-        }
-      ]
+    "perf::TASK-CLOCK":{
+      "component":"perf_event",
+      "type":"delta"
+    },
+    "PAPI_TOT_INS":{
+      "component":"perf_event",
+      "type":"delta"
+    },
+    "PAPI_TOT_CYC":{
+      "component":"perf_event",
+      "type":"delta"
+    },
+    "PAPI_FP_INS":{
+      "component":"perf_event",
+      "type":"delta"
+    },
+    "PAPI_FP_OPS":{
+      "component":"perf_event",
+      "type":"delta"
     }
-  ]
+  },
+  "threads":{
+    "0":{
+      "regions":{
+        "0":{
+          "name":"computation",
+          "parent_region_id":"-1",
+          "cycles":"17729530032",
+          "real_time_nsec":"8887417521",
+          "perf::TASK-CLOCK":"8886388468",
+          "PAPI_TOT_INS":"33007026164",
+          "PAPI_TOT_CYC":"17624197693",
+          "PAPI_FP_INS":"2003166805",
+          "PAPI_FP_OPS":"2003166841"
+        }
+      }
+    }
+  }
 }
+
 ```
 **Note:** The output example above shows performance events for the region "computation" in JSON format. As it is a serial application there is only one thread containing performance events. In case of a thread parallel application there would be JSON objects for each thread. MPI applications would be saved in multiple files, one per MPI rank. In case more measurements are performed, the high-level library will not overwrite or delete old measurement directories. Instead, a timestamp is added to the old directory. For more convenience, the output can also be printed to stdout by setting **PAPI_REPORT=1**. This is not recommended for MPI applications as each MPI rank tries to print the output concurrently.
 
