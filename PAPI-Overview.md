@@ -86,7 +86,7 @@ The following table list all available components.
 
 
 |   | Component Name | Description
-|---|:---| :--- | :---
+|---|:---| :---
 **CPU**| |
 | |[perf_event](../src/master/src/components/perf_event/README.md)| Linux perf_event CPU counters (default)
 | |[perf_event_uncore](../src/master/src/components/perf_event_uncore/README.md)| Linux perf_event CPU uncore and northbridge (default)
