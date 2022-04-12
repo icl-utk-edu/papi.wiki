@@ -93,7 +93,7 @@ PAPI adopts the git merge model. This means that new features get integrated int
 *   2cac08381 Merge pull request #xyz ...
 ```
 
-The above history is the result of rebasing feature branches onto PAPI master before merging. To rebase a feature branch onto PAPI master users can do the following:
+The above history is the result of rebasing feature branches onto PAPI master before merging. To rebase a feature branch onto PAPI master contributors can do the following:
 
 1. Add a remote for PAPI master into their local: `git remote add upstream https://www.bitbucket.org/icl/papi.git`
 
