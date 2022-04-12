@@ -64,12 +64,52 @@ you will need to do the following:
 
 2. Clone it.
 
-3. Make your changes and push them.
+3. Create a feature branch for every feature, no matter how small (`git checkout -b feature_branch`).
 
-4. Click "create pull request" from your repo (not the PAPI repo).
+4. Make your changes and push them (`git push -u origin feature_branch`).
+
+5. Click "create pull request" from your repo (not the PAPI repo).
+
+6. Optionally, rebase the feature branch onto PAPI master before merging (see below).
 
 ***
 
+**Git merge model**
+
+PAPI adopts the git merge model. This means that new features get integrated into the history through merge commits. A clean history would look something as follows:
+
+```
+*   185dcb38b Merge pull request #xxx from neo/rocm_feature_branch
+|\
+| * efdcf6512 rocm: add tests for introduced changes
+| * 55ebf1416 rocm: make changes to rocm component
+|/
+*   b2b142317 Merge pull request #yyy from morpheus/cuda_feature_branch
+|\
+| * 2e7a0bbe4 cuda: add matrix multiplication test
+|/
+*   220b0f28e Merge pull request #zzz from trinity/libpfm4_udpate_branch
+|\
+| * 42df8d271 libpfm4: update to latest master
+|/
+*   2cac08381 Merge pull request #xyz ...
+```
+
+The above history is the result of rebasing feature branches onto PAPI master before merging. To rebase a feature branch onto PAPI master users can do the following:
+
+1. Add a remote for PAPI master into their local: `git remote add upstream https://www.bitbucket.org/icl/papi.git`
+
+2. From the local master branch do: `git fetch upstream master && git reset --hard FETCH_HEAD`
+
+3. Switch to the feature branch and do: `git rebase master`
+
+4. Optionally, if conflicts are detected during rebase, resolve them, add changes to the staging area and continue rebasing (`git add -u` and `git rebase --continue`)
+
+5. Finally, push the rebased feature branch to the remote: `git push -f origin feature_branch`
+
+**Avoid using Bitbucket Sync mechanism at all costs.** This results into loopy histories that are hard to read and backtrack.
+
+***
 
 # Resources
 
