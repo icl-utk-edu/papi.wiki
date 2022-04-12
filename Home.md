@@ -72,8 +72,6 @@ you will need to do the following:
 
 6. Optionally, rebase the feature branch onto PAPI master before merging (see below).
 
-***
-
 **Git merge model**
 
 PAPI adopts the git merge model. This means that new features get integrated into the history through merge commits. A clean history would look something as follows:
