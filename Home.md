@@ -103,7 +103,7 @@ The above history is the result of rebasing feature branches onto PAPI master be
 
 3. Switch to the feature branch and do: `git rebase master`
 
-4. Optionally, if conflicts are detected during rebase, resolve them, add changes to the staging area and continue rebasing (`git add -u` and `git rebase --continue`)
+4. Optionally, if conflicts are detected during rebase, resolve them, add changes to the staging area and continue rebasing: `git add -u && git rebase --continue`
 
 5. Finally, push the rebased feature branch to the remote: `git push -f origin feature_branch`
 
