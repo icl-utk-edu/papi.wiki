@@ -214,5 +214,6 @@ Environment Variable        | Description                                 | Type
 **PAPI\_OUTPUT\_DIRECTORY** | Path of the measurement directory           | Path 
 **PAPI\_HL\_VERBOSE**       | Enables warnings and info                   | -
 **PAPI_DEBUG=HIGHLEVEL**    | Enable debugging of high-level routines     | String
+**PAPI_HL_THREAD_MULTIPLE** | Set to "0" to disable multi-thread monitoring  | String
 
 **Note:** Environment variables without a type are enabled when they are set to any value. The value will not be interpreted. To disable those variables use the command "unset".
