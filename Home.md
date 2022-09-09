@@ -64,11 +64,11 @@ you will need to do the following:
 
 2. Clone it.
 
-3. Create a feature branch for every feature, no matter how small (`git checkout -b feature_branch`).
+3. Create a feature branch for every feature, no matter how small (from branch master `git checkout -b feature_branch`).
 
-4. Make your changes and push them (`git push -u origin feature_branch`).
+4. Make your changes and push them to remote (`git push -u origin feature_branch`).
 
-5. Click "create pull request" from your repo (not the PAPI repo).
+5. Click "create pull request" from your PAPI fork (not the PAPI repo) in bitbucket.
 
 6. Optionally, rebase the feature branch onto PAPI master before merging (see below).
 
