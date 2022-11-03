@@ -15,6 +15,7 @@ All of the functions contained in the PAPI library return standardized error cod
 |-1|	PAPI\_EINVAL	|Invalid argument
 |-2	|PAPI\_ENOMEM	|Insufficient memory
 |-3	|PAPI\_ESYS	|A system or C library call failed, please check errno
+|-4     |PAPI\_ECMP     |Not supported by component
 |-4	|PAPI\_ESBSTR	|Substrate returned an error, usually the result of an unimplemented feature
 |-5	|PAPI\_ECLOST	|Access to the counters was lost or interrupted
 |-6	|PAPI\_EBUG	|Internal error, please send mail to the developers
@@ -36,6 +37,9 @@ All of the functions contained in the PAPI library return standardized error cod
 |-22|	PAPI\_EATTR|	Invalid or missing event attributes
 |-23|	PAPI\_ECOUNT|	Too many events or attributes
 |-24|	PAPI\_ECOMBO|	Bad combination of features
+|-25|   PAPI\_ECMP_DISABLED|   Component containing event is disabled
+|-26|   PAPI\_EDELAY_INIT|   Delayed initialisation component
+|-27|   PAPI\_EMULPASS|   Event exists, but cannot be counted due to multiple passes required by hardware
 
 ## Converting Error Codes to Error Messages
 Error codes can be converted to error messages by calling the following low-level functions:
