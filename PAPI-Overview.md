@@ -61,8 +61,19 @@ Subroutines accepting **C\_STRING** as an argument are on most implementations c
 ***
 # Components
 
-PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU components **perf\_event** and **perf\_event\_uncore** are enabled by default, all other components have to be specified during the installation process.
+PAPI provides several components that allow to monitor system information of CPUs, network cards, graphics accelerator cards, parallel file systems and more. While the CPU components, **perf\_event** and **perf\_event\_uncore**, and the **sysdetect** component are enabled by default, all other components have to be specified during the installation process. 
 
+## Components Types
+
+In PAPI there are two types of components: 
+
+* *Standard*: fully initialised after a call to **PAPI\_library\_init** (e.g. **perf\_event** and **perf\_event\_uncore**);
+* *Delay Init*: fully initialized after a call to any of the PAPI functions that access the component, like **PAPI\_enum\_cmp\_event** or **PAPI\_add\_event** (e.g. **cuda** and **rocm**).
+
+After calling **PAPI_library_init**, *Delay Init* components are in an intermediate initialization state. This is conveyed to the user by setting the *disabled* flag of the component info structure to **PAPI_EDELAY_INIT**. If the user does not need to access the component info structure, the user does not need to be concerned with delayed initialization. *Delay Init* components initialization is completed by, e.g., a call to **PAPI_enum_cmp_event**. If the call returns **PAPI_OK** the component *disabled* flag is updated from **PAPI_EDELAY_INIT** to **PAPI_OK**.
+
+The reason PAPI has *Delay Init* components is to minimize overhead. Some components, like GPU components, may have hundreds of thousands of events that require several minutes to be accessed. If a component with hundreds of thousands of events is configured in PAPI but the user does not need it, it would be unreasonable for the user to wait several minutes for the component to be initialized.
+ 
 ## Installation of Components
 
 To install PAPI with additional components, you have to specify them during configure.
