@@ -1,7 +1,7 @@
 * [Low Level API](#markdown-header-low-level-api)
 * [Initializing the Low Level API](#markdown-header-initializing-the-low-level-api)
 * [Low Level Code Example](#markdown-header-low-level-code-example)
-* [System Detection Low Level API](#markdown-header-system-detection-low-evel-api)
+* [System Detection Low Level API](#markdown-header-system-detection-low-level-api)
 
 ***
 # Low Level API
