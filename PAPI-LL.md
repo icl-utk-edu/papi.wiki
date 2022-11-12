@@ -1,6 +1,7 @@
 * [Low Level API](#markdown-header-low-level-api)
 * [Initializing the Low Level API](#markdown-header-initializing-the-low-level-api)
 * [Low Level Code Example](#markdown-header-low-level-code-example)
+* [System Detection Low Level API](#markdown-header-system-detection-low-evel-api)
 
 ***
 # Low Level API
@@ -149,3 +150,66 @@ The following is a simple code example that applies the same technique as the Hi
 	After stopping the counters: 443913
  
 Notice that in order to get the desired results (the second line approximately twice as large as the first line), PAPI_reset was called to reset the counters, since PAPI_read did not reset the counters.
+
+***
+# System Detection Low Level API
+The sysdetect component comes with three additional functions that allow users to access system information.
+
+### Enumeration of device types present in the system:
+```c
+PAPI_enum_dev_type(modifier, handle)
+```
+### Device type attribute query:
+```c
+PAPI_get_dev_type_attr(handle, attribute, value)
+```
+### Device attribute query:
+```c
+PAPI_get_dev_attr(handle, dev_id, attribute, value)
+```
+### Code Example
+
+```c
+   
+#include <papi.h>
+
+int main()
+{
+    int retval = PAPI_library_init(PAPI_CUR_VER);
+    /* check retval for errors */
+
+    /* sysdetect device type opaque handle */
+    void *handle;
+
+    /* sysdetect device type id */
+    int id;
+
+    /* device type count */
+    int count;
+
+    /* sysdetect enum modifier (filter devices by type) */
+    int enum_modifier = PAPI_DEV_TYPE_ENUM__CPU | PAPI_DEV_TYPE_ENUM__CUDA;
+
+    /* scan through device types available in the system */
+    while (PAPI_OK == PAPI_enum_dev_type(enum_modifier, &handle)) {
+        retval = PAPI_get_dev_type_attr(handle, PAPI_DEV_TYPE_ATTR__INT_PAPI_ID, &id);
+        /* check retval for errors */
+
+        retval = PAPI_get_dev_type_attr(handle, PAPI_DEV_TYPE_ATTR__INT_COUNT, &count);
+        /* check retval for errors */
+
+        if (PAPI_DEV_TYPE_ID__CUDA == id) {
+            for (int i = 0; i < count; ++i) {
+                unsigned int cc_major, cc_minor;
+                retval = PAPI_get_dev_attr(handle, i, PAPI_DEV_ATTR__CUDA_UINT_COMP_CAP_MAJOR, &cc_major);
+                /* check retval for errors */
+                retval = PAPI_get_dev_attr(handle, i, PAPI_DEV_ATTR__CUDA_UINT_COMP_CAP_MINOR, &cc_minor);
+                /* check retval for errors */
+            }
+        }
+    }
+
+    PAPI_shutdown();
+    return EXIT_SUCCESS;
+}
+```
