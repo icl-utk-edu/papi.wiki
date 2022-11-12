@@ -139,6 +139,7 @@ The following table list all available components.
 | |[pcp](../src/master/src/components/pcp/README.md) | Performance Co-Pilot
 | |[sde](../src/master/src/components/sde/README.md) | Software defined events
 | |[vmware](../src/master/src/components/vmware/README.md) | Support for VMware (vmguest and pseudo counters)
+| |[sysdetect](../src/master/src/components/sysdetect/README.md) | Support for system detection information
 
 ***
 # Example Code
