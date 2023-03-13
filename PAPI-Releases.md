@@ -1,5 +1,6 @@
 # PAPI Releases
 
+* [PAPI 7.0.1 Release](#markdown-header-papi-701-release) March 13, 2023
 * [PAPI 7.0.0 Release](#markdown-header-papi-700-release) November 15, 2022
 * [PAPI 6.0.0.1 Bug Fix Release](#markdown-header-papi-6001-bug-fix-release) April 3, 2020
 * [PAPI 6.0.0 Release](#markdown-header-papi-600-release) March 4, 2020
