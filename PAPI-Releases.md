@@ -9,6 +9,36 @@
 
 
 ***
+# PAPI 7.0.1 Release 
+***
+
+PAPI 7.0.1 has been shipped. This is a minor release of PAPI introducing the following changes:
+
+* Support for AMD Zen4 CPUs in libpfm4
+
+* Support for ARM Neoverse V1 and V2 in libpfm4
+
+* Fix a build error encountered when building the library with gcc 10 and later
+
+* Resolve build warnings across different components
+
+* Fix bug in the ROCm component when monitoring multiple GPUs in sampling mode
+
+* Refactor ROCm component to simplify code and prepare it for rocmtools support
+
+* Refactor ROCm SMI component and support XGMI events
+
+
+## [Download papi-7.0.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-7.0.1.tar.gz)
+
+
+To verify the integrity of the download, check the MD5 hash 'md5sum papi-7.0.1.tar.gz':
+
+    14bb2b09dab28232911f929ef4e4b98b
+
+
+
+***
 # PAPI 7.0.0 Release 
 ***
 
