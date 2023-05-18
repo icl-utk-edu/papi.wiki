@@ -1,7 +1,7 @@
 # Using PAPI
 
 * [Overview of PAPI](PAPI-Overview.md)
-* [PAPI Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/papi/docs/)
+* [PAPI Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/projectsdev/papi/docs/)
 * [Software Defined Events](Software_Defined_Events.md)
 
 To use PAPI in your own programs:
