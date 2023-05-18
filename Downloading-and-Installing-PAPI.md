@@ -60,7 +60,7 @@ export PATH=${PAPI_DIR}/bin:$PATH
 export LD_LIBRARY_PATH=${PAPI_DIR}/lib:$LD_LIBRARY_PATH
 ```
 
-5) Instrument your code with PAPI, see [PAPI Counter Interfaces](PAPI-Overview.md#markdown-header-papi-counter-interfaces).
+5) Instrument your code with PAPI, see [PAPI Counter Interfaces](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#papi-counter-interfaces).
 
 6) Compile and run your own code. Don't forget to give it the correct path to the PAPI header and PAPI lib in your Makefile.
 
