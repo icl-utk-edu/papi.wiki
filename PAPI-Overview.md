@@ -167,20 +167,20 @@ To compile a test program under the same conditions, use a command line like:
 If you encounter example code that will not compile and run, please let us know. Keeping our examples up to date is an ongoing process.
 
 ***
-# [Events](PAPI-Events.md)
-PAPI counts events that occur on a cpu or other subsystem. There are usually more events to be measured than counter registers to count them in, so PAPI also provides the means to map events to counters. To learn more about events, click [here](PAPI-Events.md), or on the title above.
+# [Events](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events)
+PAPI counts events that occur on a cpu or other subsystem. There are usually more events to be measured than counter registers to count them in, so PAPI also provides the means to map events to counters. To learn more about events, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events), or on the title above.
 
 In addition to the events that are native to each component, PAPI defines a set of preset events that are standardized across all cpu components. To facilitate the discovery of supported events, PAPI provides query functions to inquire about the availability of specified events. Events are often referred to by name, but internally PAPI uses an opaque code to specify an event. Translation functions are provided to convert between names and codes. For convenience, event codes for a specific component can be collected into event sets. A variety of functions are available to manage event sets. Additionally, a number of options can be set, either for the behavior of the whole library, or for an individual event set.
 
 All of these features are described in greater detail below.
 
-## [Native Events](PAPI-Events.md#markdown-header-native-events)
-Native events comprise the set of all events that are available for a specific component. For cpus, there are generally far more native events available than can be mapped onto PAPI preset events. For other components, native events are generally the only option available. Click [here](PAPI-Events.md#markdown-header-native-events), or on the title above for more information on native events and examples of their use.
+## [Native Events](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#native-events)
+Native events comprise the set of all events that are available for a specific component. For cpus, there are generally far more native events available than can be mapped onto PAPI preset events. For other components, native events are generally the only option available. Click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#native-events), or on the title above for more information on native events and examples of their use.
 
-## [Preset Events](PAPI-Events.md#markdown-header-preset-events)
-Preset events, also known as predefined events, are a common set of cpu events deemed relevant and useful for application performance tuning. PAPI defines a set of about 100 preset events for cpus, which can be found here. A given cpu will implement a subset of those, often no more than several dozen. Although the names and calling semantics of preset events are standardized across platforms, the exact definitions are determined by the underlying hardware. Caveat emptor. For more details on preset events and examples of their use, click [here](PAPI-Events.md#markdown-header-preset-events), or on the title above.
+## [Preset Events](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#preset-events)
+Preset events, also known as predefined events, are a common set of cpu events deemed relevant and useful for application performance tuning. PAPI defines a set of about 100 preset events for cpus, which can be found here. A given cpu will implement a subset of those, often no more than several dozen. Although the names and calling semantics of preset events are standardized across platforms, the exact definitions are determined by the underlying hardware. Caveat emptor. For more details on preset events and examples of their use, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#preset-events), or on the title above.
 
-## [Event Query](PAPI-Events.md#markdown-header-event-query)
+## [Event Query](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-query)
 Several low-level functions can be called to learn more about preset or native events.
 
 **PAPI\_query\_event** returns a **TRUE** or **FALSE** to indicate if a given event is implemented on a given platform;
@@ -189,57 +189,57 @@ Several low-level functions can be called to learn more about preset or native e
 
 **PAPI\_enum\_event** returns the next event in a sequence given the event code of a specific event. This function is useful for enumerating over a list of events.
 
-For more details on these functions and examples of their use, click [here](PAPI-Events.md#markdown-header-event-query), or on the title above.
+For more details on these functions and examples of their use, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-query), or on the title above.
 
-## [Event Translation](PAPI-Events.md#markdown-header-event-translation)
+## [Event Translation](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-translation)
 A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats. They are discussed with usage examples [here](PAPI-Events.md#markdown-header-event-translation) or by clicking on the title above.
 
-## [Event Sets](PAPI-EventSets.md)
-Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here](PAPI-EventSets.md) or on the title above.
+## [Event Sets](https://github.com/icl-utk-edu/papi/wiki/PAPI-EventSets)
+Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-EventSets) or on the title above.
 
-## [Getting and Setting Options](PAPI-Options.md)
-There are a number of options that can globally affect the operation of the entire PAPI library or locally affect a specific event set. These options can be reviewed and set by calling a pair of low-level functions, as described in more detail [here](PAPI-Options.md) and via the title above.
+## [Getting and Setting Options](https://github.com/icl-utk-edu/papi/wiki/PAPI-Options)
+There are a number of options that can globally affect the operation of the entire PAPI library or locally affect a specific event set. These options can be reviewed and set by calling a pair of low-level functions, as described in more detail [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Options) and via the title above.
 
 ***
 # PAPI Counter Interfaces
-## [High Level API](PAPI-HL.md)
-The high-level API (Application Programming Interface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is designed for simplicity, not flexibility. For more details click [here](PAPI-HL.md) or on the title above.
+## [High Level API](https://github.com/icl-utk-edu/papi/wiki/PAPI-HL)
+The high-level API (Application Programming Interface) provides the ability to record performance events inside instrumented regions of serial, multi-processing (MPI, SHMEM) and thread (OpenMP, Pthreads) parallel applications. It is designed for simplicity, not flexibility. For more details click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-HL) or on the title above.
 
-## [Simplified Rate Functions](PAPI-Rates.md)
-PAPI provides four simplified functions to get **Mflops/s** (floating point operation rate), **Mflips/s** (floating point instruction rate), **IPC** (instructions per cycle), and **EPC** (arbitrary events per cycle). For more details click [here](PAPI-Rates.md) or on the title above.
+## [Simplified Rate Functions](https://github.com/icl-utk-edu/papi/wiki/PAPI-Rates)
+PAPI provides four simplified functions to get **Mflops/s** (floating point operation rate), **Mflips/s** (floating point instruction rate), **IPC** (instructions per cycle), and **EPC** (arbitrary events per cycle). For more details click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Rates) or on the title above.
 
-## [Low Level API](PAPI-LL.md)
-The low-level API (Application Programming Interface) manages hardware events in user-defined groups called Event Sets. It is meant for experienced application programmers and tool developers wanting fine-grained measurement and control of the PAPI interface. It provides access to both PAPI preset and native events, and supports all installed components. For more details on the Low Level API, [click](PAPI-LL.md) here or on the title above.
-
-***
-# [PAPI Timers](PAPI-Timers.md)
-PAPI provides four functions to measure time in microseconds or cycles for either real (wall clock) time or virtual (process) time. These timers use the most accurate timers available on the platform in use. More information on these routines can be found [here](PAPI-Timers.md) or by clicking the title above.
+## [Low Level API](https://github.com/icl-utk-edu/papi/wiki/PAPI-LL)
+The low-level API (Application Programming Interface) manages hardware events in user-defined groups called Event Sets. It is meant for experienced application programmers and tool developers wanting fine-grained measurement and control of the PAPI interface. It provides access to both PAPI preset and native events, and supports all installed components. For more details on the Low Level API, [click](https://github.com/icl-utk-edu/papi/wiki/PAPI-LL) here or on the title above.
 
 ***
-# [PAPI System Information](PAPI-System-Information.md)
+# [PAPI Timers](https://github.com/icl-utk-edu/papi/wiki/PAPI-Timers)
+PAPI provides four functions to measure time in microseconds or cycles for either real (wall clock) time or virtual (process) time. These timers use the most accurate timers available on the platform in use. More information on these routines can be found [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Timers) or by clicking the title above.
+
+***
+# [PAPI System Information](https://github.com/icl-utk-edu/papi/wiki/PAPI-System-Information)
 This section explains the PAPI functions associated with obtaining hardware and executable information. Code examples along with the corresponding output are included as well.
 
 ***
 # Advanced PAPI Features
 PAPI supports a number of advanced features beyond simple event counting. You can learn more about these advanced topics by following the title links below.
 
-## [Multiplexing](PAPI-Multiplexing.md)
-Hardware Performance Counters are generally a scare resource. There are often many more events of interest than counters to count them on. Multiplexing is one way around this dilemma. It doesn't come without trade-offs. Click [here](PAPI-Multiplexing.md) or the title above to learn more.
+## [Multiplexing](https://github.com/icl-utk-edu/papi/wiki/PAPI-Multiplexing)
+Hardware Performance Counters are generally a scare resource. There are often many more events of interest than counters to count them on. Multiplexing is one way around this dilemma. It doesn't come without trade-offs. Click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Multiplexing) or the title above to learn more.
 
-## [Parallel Programming](PAPI-Parallel-Programs.md)
-PAPI can be used with parallel as well as serial programs. For a discussion of issues that come up in threaded or multiprocess environments, click [here](PAPI-Parallel-Programs.md) or the title above.
+## [Parallel Programming](https://github.com/icl-utk-edu/papi/wiki/PAPI-Parallel-Programs)
+PAPI can be used with parallel as well as serial programs. For a discussion of issues that come up in threaded or multiprocess environments, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Parallel-Programs) or the title above.
 
-## [Overflow](PAPI-Overflow.md)
-Most processors can generate an interrupt when a performance counter exceeds a threshold value. PAPI allows you to attach an interrupt handler to that occurrence so you can perform periodic activities where the period is determined by an event other than time. Learn more by clicking [here](PAPI-Overflow.md) or the title above.
+## [Overflow](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overflow)
+Most processors can generate an interrupt when a performance counter exceeds a threshold value. PAPI allows you to attach an interrupt handler to that occurrence so you can perform periodic activities where the period is determined by an event other than time. Learn more by clicking [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overflow) or the title above.
 
-## [Statistical Profiling](PAPI-Statistical-Profiling.md)
-By using the overflow capabilities of PAPI, it is possible to create profiles of the distribution of various performance events across a selected address space. Learn more by clicking [here](PAPI-Statistical-Profiling.md) or on the title above.
+## [Statistical Profiling](https://github.com/icl-utk-edu/papi/wiki/PAPI-Statistical-Profiling)
+By using the overflow capabilities of PAPI, it is possible to create profiles of the distribution of various performance events across a selected address space. Learn more by clicking [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Statistical-Profiling) or on the title above.
 
 ***
-# [PAPI Error Handling](PAPI-Error-Handling.md)
-Sometimes things don't go as planned. Most PAPI routines will tell you when that happens. It's always a good idea to check if things worked and let someone know if they didn't. To learn more about the return codes that PAPI provides, and how to turn them into meaningful messages, click [here](PAPI-Error-Handling.md) or the title above.
+# [PAPI Error Handling](https://github.com/icl-utk-edu/papi/wiki/PAPI-Error-Handling)
+Sometimes things don't go as planned. Most PAPI routines will tell you when that happens. It's always a good idea to check if things worked and let someone know if they didn't. To learn more about the return codes that PAPI provides, and how to turn them into meaningful messages, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Error-Handling) or the title above.
 
-Many of the code snippets in this Overview and in the PAPI man pages refer to a routine called handle_error. One possible implementation of this routine is shown [here](#markdown-header-example-code).
+Many of the code snippets in this Overview and in the PAPI man pages refer to a routine called handle_error. One possible implementation of this routine is shown [here](#example-code).
 
 ***
 # PAPI Utilities
@@ -247,11 +247,11 @@ A collection of simple utility commands is available in the src/utils directory.
 
 |Utility Name|	Description|
 |---|---|
-|[papi\_avail](http://icl.cs.utk.edu/papi/docs/d1/d28/papi_avail.html)|	provides availability and detail information for PAPI preset events
-|[papi\_clockres](http://icl.cs.utk.edu/papi/docs/d7/d6e/papi_clockres.html)|	prints clock latency and resolution
-|[papi\_cost](http://icl.cs.utk.edu/papi/docs/d1/d2b/papi_cost.html)|	provides costs of execution for PAPI start/stop, read and accum
-|[papi\_command_line](http://icl.cs.utk.edu/papi/docs/d5/dab/papi_command_line.html)|	executes PAPI preset or native events from the command line
-|[papi\_decode](http://icl.cs.utk.edu/papi/docs/df/dba/papi_decode.html)|	decodes PAPI preset events into a csv format suitable for PAPI\_encode\_events
-|[papi\_event\_chooser](http://icl.cs.utk.edu/papi/docs/d3/db8/papi_event_chooser.html)|	given a list of named events, lists other events that can be counted with them
-|[papi\_mem\_info](http://icl.cs.utk.edu/papi/docs/d5/d2d/papi_mem_info.html)|	provides information on the memory architecture of the current processor
-|[papi\_native\_avail](http://icl.cs.utk.edu/papi/docs/d5/dfb/papi_native_avail.html)|	provides detailed information for PAPI native events
+|[papi\_avail](http://icl.cs.utk.edu/projectsdev/papi/docs/d1/d28/papi_avail.html)|	provides availability and detail information for PAPI preset events
+|[papi\_clockres](http://icl.cs.utk.edu/projectsdev/papi/docs/d7/d6e/papi_clockres.html)|	prints clock latency and resolution
+|[papi\_cost](http://icl.cs.utk.edu/projectsdev/papi/docs/d1/d2b/papi_cost.html)|	provides costs of execution for PAPI start/stop, read and accum
+|[papi\_command_line](http://icl.cs.utk.edu/projectsdev/papi/docs/d5/dab/papi_command_line.html)|	executes PAPI preset or native events from the command line
+|[papi\_decode](http://icl.cs.utk.edu/projectsdev/papi/docs/df/dba/papi_decode.html)|	decodes PAPI preset events into a csv format suitable for PAPI\_encode\_events
+|[papi\_event\_chooser](http://icl.cs.utk.edu/projectsdev/papi/docs/d3/db8/papi_event_chooser.html)|	given a list of named events, lists other events that can be counted with them
+|[papi\_mem\_info](http://icl.cs.utk.edu/projectsdev/papi/docs/d5/d2d/papi_mem_info.html)|	provides information on the memory architecture of the current processor
+|[papi\_native\_avail](http://icl.cs.utk.edu/projectsdev/papi/docs/d5/dfb/papi_native_avail.html)|	provides detailed information for PAPI native events
