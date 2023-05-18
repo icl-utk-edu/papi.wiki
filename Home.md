@@ -1,4 +1,4 @@
-* [Overview](#markdown-header-overview)
+* [Overview](#overview)
 * [How to Download and Install PAPI](Downloading-and-Installing-PAPI)
 * [How to Use PAPI](Using-PAPI)
 * [Counting Floating Point Operations on Intel Sandy Bridge, Ivy Bridge and Haswell](PAPI-Flops)
