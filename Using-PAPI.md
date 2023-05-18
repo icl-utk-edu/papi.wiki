@@ -1,12 +1,12 @@
 # Using PAPI
 
-* [Overview of PAPI](PAPI-Overview.md)
+* [Overview of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview)
 * [PAPI Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/projectsdev/papi/docs/)
 * [Software Defined Events](Software_Defined_Events.md)
 
 To use PAPI in your own programs:
 
-* Read the [Overview of PAPI](PAPI-Overview.md).
+* Read the [Overview of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview).
 * Try out the utility programs in /utils to see what's in your system.
 * Try a test program. Source for a number of tests in both C and FORTRAN is
   available in the src/tests/ and src/ftests/ directories. Find a program
