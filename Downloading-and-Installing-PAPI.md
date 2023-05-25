@@ -4,7 +4,7 @@
 Clone the PAPI repository the first time with the following command:
 ```
 #!bash
-git clone https://bitbucket.org/icl/papi.git
+git clone https://github.com/icl-utk-edu/papi.git
 ```
 
 This creates a complete copy of the papi git repository in a folder called 'papi'.
@@ -14,7 +14,7 @@ To make sure your copy is up to date with the repository:
 ```
 #!bash
 cd papi
-git pull https://bitbucket.org/icl/papi.git
+git pull https://github.com/icl-utk-edu/papi.git
 ```
 
 
