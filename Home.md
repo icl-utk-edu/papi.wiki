@@ -50,7 +50,7 @@ The objective is to enable monitoring of both types of performance events---hard
 # Contributing
 
 The PAPI project welcomes contributions from new developers. Contributions can
-be offered through the standard Bitbucket pull request model. We strongly
+be offered through the standard GitHub pull request model. We strongly
 encourage you to coordinate large contributions with the PAPI development team
 early in the process.
 
@@ -68,7 +68,7 @@ you will need to do the following:
 
 4. Make your changes and push them to remote (`git push -u origin feature_branch`).
 
-5. Click "create pull request" from your PAPI fork (not the PAPI repo) in bitbucket.
+5. Click "create pull request" from your PAPI fork (not the PAPI repo) in GitHub.
 
 6. Optionally, rebase the feature branch onto PAPI master before merging (see below).
 
@@ -105,7 +105,7 @@ The above history is the result of rebasing feature branches onto PAPI master be
 
 5. Finally, push the rebased feature branch to the remote: `git push -f origin feature_branch`
 
-**Avoid using Bitbucket Sync mechanism at all costs.** This results into loopy histories that are hard to read and backtrack.
+**Avoid using GitHub Sync mechanism at all costs.** This results into loopy histories that are hard to read and backtrack.
 
 ***
 
