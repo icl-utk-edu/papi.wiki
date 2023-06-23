@@ -105,8 +105,13 @@ The above history is the result of rebasing feature branches onto PAPI master be
 
 5. Finally, push the rebased feature branch to the remote: `git push -f origin feature_branch`
 
-**Avoid using GitHub Sync mechanism at all costs.** This results into loopy histories that are hard to read and backtrack.
+**Authors PR Checklist**
 
+PRs, and code within them, should follow a certain format, made available to the users through a checklist. A checklist example is following reported:
+
+<img width="850" alt="image" src="https://github.com/icl-utk-edu/papi/assets/851634/2913b4b7-e1e8-4a8f-8434-38874fdc7515">
+
+The same list will be available to newly opened PRs.
 ***
 
 # Resources
