@@ -1,5 +1,5 @@
 # Supported Architectures
- fgf
+
 
 | Vendor | Hardware counter (core, uncore) | Additional Support |
 |--------|--------------|--------------------|
