@@ -1,5 +1,6 @@
 # PAPI Releases
 
+* [PAPI 7.1.0 Release](#markdown-header-papi-710-release) December 20, 2023
 * [PAPI 7.0.1 Release](#markdown-header-papi-701-release) March 13, 2023
 * [PAPI 7.0.0 Release](#markdown-header-papi-700-release) November 15, 2022
 * [PAPI 6.0.0.1 Bug Fix Release](#markdown-header-papi-6001-bug-fix-release) April 3, 2020
@@ -7,6 +8,44 @@
 * [PAPI 5.7.0 Release](#markdown-header-papi-570-release) March 4, 2019
 * [PAPI 5.6.0 Release](#markdown-header-papi-560-release) December 20, 2017
 * [PAPI 5.5.1 Release](#markdown-header-papi-551-release) November 18, 2016
+
+
+***
+# PAPI 7.1.0 Release
+***
+
+PAPI 7.1.0 is now available. This release includes support for Intel Sapphire
+Rapids and AMD Zen4 preset events. The release also includes general
+improvements to the PAPI code in terms of design and functionality. Furthermore,
+the Counter Analysis Toolkit (CAT) and the Software-Defined Events (SDE) library
+have also been updated.
+
+Major Changes:
+
+* Support for Intel Sapphire Rapids native and preset events
+
+* Support for AMD Zen4 native and preset events
+
+* Support for event qualifiers in the ROCm component
+
+* New 'template' compomenent
+
+* Integration into Spack package manager
+
+* Integration into the Extreme-Scale Scientific Software Stack (E4S)
+
+* Refactored cuda component with multi-thread and multi-gpu support
+
+* Support for ARM Neoverse V1 and V2
+
+
+## [Download papi-7.1.0.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-7.1.0.tar.gz)
+
+
+
+To verify the integrity of the download, check the MD5 hash 'md5sum papi-7.1.0.tar.gz':
+
+    d07d6e03b66bfe40922c09e3cea0628a
 
 
 ***
