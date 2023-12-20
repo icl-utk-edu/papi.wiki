@@ -38,6 +38,10 @@ Major Changes:
 
 * Support for ARM Neoverse V1 and V2
 
+## Acknowledgments:
+
+This release is the result of efforts from many people. The PAPI team would like to express special Thanks to Vince Weaver, Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Peinan Zhang, Rashawn Knapp, John Rodgers, John Linford,  Bert Wesarg, Josh Minor, Kamil Iskra, Florian Weimer, Lukas Alt, William Y.  Phan, Aurelian Melinte, and Phil Mucci.
+
 
 ## [Download papi-7.1.0.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-7.1.0.tar.gz)
 
