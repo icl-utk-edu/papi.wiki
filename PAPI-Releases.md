@@ -28,7 +28,7 @@ Major Changes:
 
 * Support for event qualifiers in the ROCm component
 
-* New 'template' compomenent
+* New 'template' component
 
 * Integration into Spack package manager
 
