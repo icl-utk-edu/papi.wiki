@@ -13,11 +13,11 @@ Event Sets are user-defined groups of hardware events (preset or native), which 
 
 
 ## Creating an Event Set
-An event set can be created by calling the following the low-level function:
+An event set can be created by calling the following low-level function:
 
 ### C:
  
-	PAPI_create_eventset (*EventSet)
+	PAPI_create_eventset(*EventSet)
 
 
 ### Fortran:
@@ -39,7 +39,7 @@ For a code example using this function, see the next section.
 
 ## Adding Events to an Event Set
 
-Hardware events can be added to an event set by calling the following the low-level functions:
+Hardware events can be added to an event set by calling the following low-level functions:
 
 ### C:
 
@@ -72,8 +72,15 @@ In the following code example, the preset event, PAPI\_TOT\_INS is added to an e
  
 	#include <papi.h>
 	#include <stdio.h>
+	#include <stdlib.h>
+
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+	void handle_error(int retval);
 	
-	main()
+	int main()
 	{
 	int EventSet = PAPI_NULL;
 	int retval;
@@ -141,8 +148,15 @@ The following is a code example of using PAPI\_start to start the counting of ev
  
 	#include <papi.h>
 	#include <stdio.h>
+	#include <stdlib.h>
+
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+	void handle_error(int retval);
 	    
-	main()
+	int main()
 	{
 	int retval, EventSet = PAPI_NULL;
 	long_long values[1];
@@ -244,7 +258,15 @@ In the following code example, PAPI\_remove\_event is used to remove the event, 
  
 	#include <papi.h>
 	#include <stdio.h>
-	main()
+	#include <stdlib.h>
+
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+	void handle_error(int retval);
+
+	int main()
 	{
 	int retval, EventSet = PAPI_NULL;
 	
@@ -296,13 +318,20 @@ All the events in an event set can be emptied and destroyed by calling the follo
 
 Note that the event set must be empty in order to use PAPI\_destroy\_eventset.
 
-In the following code example, PAPI\_cleanup\_eventset is used to empty all the events from an event set and PAPI\_remove\_eventset is used to deallocate the memory associated with the empty event set:
+In the following code example, PAPI\_cleanup\_eventset is used to empty all the events from an event set and PAPI\_destroy\_eventset is used to deallocate the memory associated with the empty event set:
 
  
 	#include <papi.h>
 	#include <stdio.h>
+	#include <stdlib.h>
+
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+	void handle_error(int retval);
 	   
-	main()
+	int main()
 	{
 	int retval, EventSet = PAPI_NULL;
 	
@@ -319,11 +348,11 @@ In the following code example, PAPI\_cleanup\_eventset is used to empty all the 
 	    handle_error(1);
 	
 	/* Add Total Instructions Executed to our EventSet */
-	if (PAPI_add_event(&EventSet, PAPI_TOT_INS) != PAPI_OK)
+	if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
 	    handle_error(1);
 	
 	/* Remove all events in the eventset */
-	if (PAPI_cleanup_eventset(&EventSet) != PAPI_OK)
+	if (PAPI_cleanup_eventset(EventSet) != PAPI_OK)
 	  handle_error(1);
 	
 	/* Free all memory and data structures, EventSet must be empty. */
@@ -371,8 +400,15 @@ In the following code example, PAPI\_state is used to return the counting state 
  
 	#include <papi.h>
 	#include <stdio.h>
+	#include <stdlib.h>
+
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+	void handle_error(int retval);
 	
-	main ()
+	int main ()
 	{
 	int retval, status = 0, EventSet = PAPI_NULL;
 	
@@ -389,7 +425,7 @@ In the following code example, PAPI\_state is used to return the counting state 
 	  handle_error(1);
 	
 	/* Add Total Instructions Executed to our EventSet */
-	if (PAPI_add_event(&EventSet, PAPI_TOT_INS) != PAPI_OK)
+	if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
 	  handle_error(1);
 	
 	/* Start counting */
