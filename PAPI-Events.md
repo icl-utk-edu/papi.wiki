@@ -189,8 +189,9 @@ Using PAPI\_event\_code\_to\_name in conjunction with PAPI\_enum\_event is a goo
  
 	#include <papi.h>
 	#include <stdio.h>
-	
-	main()
+	#include <stdlib.h>
+
+	int main()
 	{
 		int EventCode, retval;
 		char EventCodeStr[PAPI_MAX_STR_LEN];
@@ -203,7 +204,7 @@ Using PAPI\_event\_code\_to\_name in conjunction with PAPI\_enum\_event is a goo
 		  exit(1); 
 		 }
 		
-		EventCode = 0 | NATIVE_MASK;
+		EventCode = 0 | PAPI_NATIVE_MASK;
 		do {
 		   /* Translate the integer code to a string */
 		   if (PAPI_event_code_to_name(EventCode, EventCodeStr) == PAPI_OK)
