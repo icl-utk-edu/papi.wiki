@@ -15,12 +15,18 @@ Native events comprise the set of all events that are available on the CPU. Ther
 
 Native events are specified as arguments to the low-level function, PAPI_add_event in a manner similar to adding PAPI preset events. In the following code example, a native event name is converted to an event code and added to an eventset by using PAPI_add_event:
 
- 
-	#include <stdlib.h>
+ 	#include <papi.h>
 	#include <stdio.h>
-	#include <papi.h>
+	#include <stdlib.h>
+
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+
+	void handle_error(int retval);
 	
-	main()
+	int main()
 	{
 	    int retval, EventSet = PAPI_NULL;
 	    unsigned int native = 0x0;
@@ -93,12 +99,20 @@ The following low-level functions can be called to query about the existence of 
 **PAPI\_enum\_event** asks the PAPI library to return an event code for the next sequential event based on the current event code and the modifier. This function can be used to enumerate all preset or native events on any platform. See util/papi_avail.c or util/papi_native_avail.c for details.
 
 ### Example
- 
-	#include <stdlib.h>
-	#include <stdio.h>
+
 	#include <papi.h>
+	#include <stdio.h>
+	#include <stdlib.h>
+	#include <string.h>
+        
+	/* If error: undefined reference to `handle_error`
+	occurs, please see PAPI Overview, specifically the 
+	section titled Example Code. 
+	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
+
+	void handle_error(int retval);
 	
-	main()
+	int main()
 	{
 	    int EventSet = PAPI_NULL;
 	    unsigned int native = 0x0;
