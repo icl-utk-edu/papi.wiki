@@ -45,21 +45,18 @@ All of the functions contained in the PAPI library return standardized error cod
 Error codes can be converted to error messages by calling the following low-level functions:
 
 ### C:
- 
-	PAPI_perror(code, destination, length)
-	PAPI_strerror(code)
+ 	PAPI_strerror(code)
+	PAPI_perror(message)
  
 ### Fortan:
  
-	PAPIF_perror(code, destination, check)
+	PAPIF_perror(message)
  
 ### Arguments
+* **message* -- the error message string
 * *code*	-- the error code to interpret
-* **destination* -- NULL or the error message string
-* *length* -- NULL or strlen(destination)
 
-
-**PAPI\_perror** fills the string, *destination*, with the error message corresponding to the error code (code). The function copies *length* worth of the error description string corresponding to *code* into *destination*. The resulting string is always null terminated. If either *destination* or *length* is 0, then the string is printed to stderr.
+**PAPI\_perror** produces a message on the standard error output, describing the last error encountered during a call to PAPI. If message is not NULL, message is printed, followed by a colon and a space. Then the error message and a new-line are printed. 
 
 **PAPI\_strerror** returns a pointer to the error message corresponding to the error code (*code*). If the call fails, the function returns a NULL pointer. Otherwise, a non-NULL pointer is returned. **Note that this function is not implemented in Fortran.**
 
@@ -98,16 +95,16 @@ In the following code example, PAPI\_perror is used to convert error codes to er
 	
 	    /* Add Total Instructions Executed to our EventSet */
 	    if ((retval = PAPI_add_event(EventSet, PAPI_TOT_INS)) != PAPI_OK) {
-	        PAPI_perror(retval,error_str,PAPI_MAX_STR_LEN);
+	        PAPI_perror(PAPI_strerror(retval));
 	        fprintf(stderr,"PAPI_error %d: %s\n",retval,error_str);
-	         exit(1);
+	        exit(1);
 	    }
 	
 	    /* Add illegal PRESET event */
 	    retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
 	    if ((retval = PAPI_add_event(EventSet, event)) != PAPI_OK) {
 	        /* Dump error string directly to stderr. */
-	        PAPI_perror(retval,NULL,NULL);
+	        PAPI_perror(PAPI_strerror(retval));
 	        exit(1);
 	    }
 	
