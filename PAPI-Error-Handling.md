@@ -69,44 +69,51 @@ In the following code example, PAPI\_perror is used to convert error codes to er
  
 	#include <papi.h>
 	#include <stdio.h>
-	
-	main()
+	#include <stdlib.h>
+
+	void handle_error (int retval)
 	{
-	int EventSet = PAPI_NULL;
-	int event = 0x0;
-	char error_str[PAPI_MAX_STR_LEN];
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
+	
+	int main()
+	{
+	    int retval, EventSet = PAPI_NULL;
+	    int event = 0x0;
+	    char error_str[PAPI_MAX_STR_LEN];
 	        
-	/* Initialize the PAPI library */
-	retval = PAPI_library_init(PAPI_VER_CURRENT);
+	    /* Initialize the PAPI library */
+	    retval = PAPI_library_init(PAPI_VER_CURRENT);
 	 
-	if (retval != PAPI_VER_CURRENT && retval > 0) {
-	  fprintf(stderr,"PAPI library version mismatch!\n");
-	  exit(1);
-	}
+	    if (retval != PAPI_VER_CURRENT && retval > 0) {
+	        fprintf(stderr,"PAPI library version mismatch!\n");
+	        exit(1);
+	    }
 	
-	if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK) {
-	     fprintf(stderr, "PAPI error %d: %s\n",retval,PAPI_strerror(retval));
-	     exit(1);
-	}     
+	    if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK) {
+	        fprintf(stderr, "PAPI error %d: %s\n",retval,PAPI_strerror(retval));
+	        exit(1);
+	    }     
 	
-	/* Add Total Instructions Executed to our EventSet */
-	if ((retval = PAPI_add_event(&EventSet, PAPI_TOT_INS)) != PAPI_OK) {
-	     PAPI_perror(retval,error_str,PAPI_MAX_STR_LEN);
-	     fprintf(stderr,"PAPI_error %d: %s\n",retval,error_str);
-	     exit(1);
-	}
+	    /* Add Total Instructions Executed to our EventSet */
+	    if ((retval = PAPI_add_event(EventSet, PAPI_TOT_INS)) != PAPI_OK) {
+	        PAPI_perror(retval,error_str,PAPI_MAX_STR_LEN);
+	        fprintf(stderr,"PAPI_error %d: %s\n",retval,error_str);
+	         exit(1);
+	    }
 	
-	/* Add illegal PRESET event */
-	retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
-	if ((retval = PAPI_add_event(&EventSet, event)) != PAPI_OK) {
-	     /* Dump error string directly to stderr. */
-	      PAPI_perror(retval,NULL,NULL);
-	     exit(1);
-	}
+	    /* Add illegal PRESET event */
+	    retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
+	    if ((retval = PAPI_add_event(EventSet, event)) != PAPI_OK) {
+	        /* Dump error string directly to stderr. */
+	        PAPI_perror(retval,NULL,NULL);
+	        exit(1);
+	    }
 	
-	/* Start counting */
-	if ((retval = PAPI_start(EventSet)) != PAPI_OK)
-	  handle_error(retval);
+	    /* Start counting */
+	    if ((retval = PAPI_start(EventSet)) != PAPI_OK)
+	        handle_error(retval);
 	}
  
 ### Output
