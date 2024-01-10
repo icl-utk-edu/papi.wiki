@@ -33,10 +33,8 @@ Native events are specified as arguments to the low-level function, PAPI_add_eve
 		 
 	    /* Initialize the library */
 	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT) {
-	        printf("PAPI library init error!\n");
-	        exit(1);
-	    }
+	    if (retval != PAPI_VER_CURRENT)
+	        handle_error(retval);
 	
 	    /* Create an EventSet */
 	    retval = PAPI_create_eventset(&EventSet);
@@ -87,9 +85,10 @@ The following low-level functions can be called to query about the existence of 
 * *longDescr* -- a descriptive string for the event of length less than PAPI\_MAX\_STR\_LEN.
 * *shortDescr* -- a short descriptive string for the event of length less than 18 characters.
 * *count* -- zero if the event CANNOT be counted.
-* *note* -- additional text information about an event (if available).
+* *event_note* -- additional text information about an event (if available).
 * *flags* -- provides additional information about an event, e.g., PAPI\_DERIVED for an event derived from 2 or more other events.
 * *modifier* -- modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
+* *info* -- structure with event information.
 
 **PAPI\_query\_event** asks the PAPI library if the preset or native event exists on this architecture. If the event DOES exist, the function returns PAPI\_OK. If the event DOES NOT exist, the function returns an error code.
 
@@ -120,11 +119,8 @@ The following low-level functions can be called to query about the existence of 
 	    
 	    /* Initialize the library */
 	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    
-	    if (retval != PAPI_VER_CURRENT) {
-	        fprintf(stderr,"PAPI library init error!\n");
-	        exit(1);
-	    }
+	    if (retval != PAPI_VER_CURRENT)
+	        handle_error(retval);
 	    
 	    /* Check to see if the preset, PAPI_TOT_INS, exists */
 	    retval = PAPI_query_event( PAPI_TOT_INS );
