@@ -74,11 +74,11 @@ In the following code example, the preset event, PAPI\_TOT\_INS is added to an e
 	#include <stdio.h>
 	#include <stdlib.h>
 
-	/* If error: undefined reference to `handle_error`
-	occurs, please see PAPI Overview, specifically the 
-	section titled Example Code. 
-	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
-	void handle_error(int retval);
+	void handle_error (int retval)
+	{
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
 	
 	int main()
 	{
@@ -150,11 +150,11 @@ The following is a code example of using PAPI\_start to start the counting of ev
 	#include <stdio.h>
 	#include <stdlib.h>
 
-	/* If error: undefined reference to `handle_error`
-	occurs, please see PAPI Overview, specifically the 
-	section titled Example Code. 
-	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
-	void handle_error(int retval);
+	void handle_error (int retval)
+	{
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
 	    
 	int main()
 	{
@@ -260,11 +260,11 @@ In the following code example, PAPI\_remove\_event is used to remove the event, 
 	#include <stdio.h>
 	#include <stdlib.h>
 
-	/* If error: undefined reference to `handle_error`
-	occurs, please see PAPI Overview, specifically the 
-	section titled Example Code. 
-	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
-	void handle_error(int retval);
+	void handle_error (int retval)
+	{
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
 
 	int main()
 	{
@@ -325,11 +325,11 @@ In the following code example, PAPI\_cleanup\_eventset is used to empty all the 
 	#include <stdio.h>
 	#include <stdlib.h>
 
-	/* If error: undefined reference to `handle_error`
-	occurs, please see PAPI Overview, specifically the 
-	section titled Example Code. 
-	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
-	void handle_error(int retval);
+	void handle_error (int retval)
+	{
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
 	   
 	int main()
 	{
@@ -402,11 +402,11 @@ In the following code example, PAPI\_state is used to return the counting state 
 	#include <stdio.h>
 	#include <stdlib.h>
 
-	/* If error: undefined reference to `handle_error`
-	occurs, please see PAPI Overview, specifically the 
-	section titled Example Code. 
-	https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview#example-code */
-	void handle_error(int retval);
+	void handle_error (int retval)
+	{
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
 	
 	int main ()
 	{
