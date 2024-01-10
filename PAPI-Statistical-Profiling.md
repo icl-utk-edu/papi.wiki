@@ -1,21 +1,20 @@
 # Statistical Profiling
-Statistical Profiling involves periodically interrupting a running program and examining the program counter at the time of the interrupt. If this is done for a reasonable number of interrupting intervals, the resulting program counter distribution will be statistically representative of the execution profile of the program with respect to the interrupting event. Performance tools like UNIX prof sample the program address with respect to time and hash the value into a histogram. At program completion, the histogram is analyzed and associated with symbolic information contained in the executable. GNU prof in conjunction with the –p option of the GCC compiler performs exactly this analysis using the process time as the interrupting trigger. PAPI aims to generalize this functionality so that a histogram can be generated using any countable hardware event as the basis for the interrupt signal.
+Statistical Profiling involves periodically interrupting a running program and examining the program counter at the time of the interruption. If this is done for a reasonable number of interrupting intervals, the resulting program counter distribution will be statistically representative of the execution profile of the program with respect to the interrupting event. Performance tools like UNIX prof, sample the program address with respect to time and hash the value into a histogram. At program completion, the histogram is analyzed and associated with symbolic information contained in the executable. GNU prof in conjunction with the –p option of the GCC compiler performs exactly this analysis using the process time as the interrupting trigger. PAPI aims to generalize this functionality so that a histogram can be generated using any countable hardware event as the basis for the interrupt signal.
 
 ## Generating A PC Histogram
 A PC histogram can be generated on any countable event by calling either of the following low-level functions:
 
-###C: 
+### C: 
 	PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags)
 	PAPI_sprofil(prof, profcnt, EventSet, EventCode, threshold, flags)
 
-### Fortran:
-	PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags, check)
+**Note: The profiling routines have no Fortran interface.**
 
-### Agruments
+### Arguments
 
 * *buf* -- pointer to profile buffer array.
-* *bufsiz* -- number of entries in *buf.
-* *offset* -- starting value of lowest memory address to profile.
+* *bufsiz* -- the size of the histogram buffer in bytes.
+* *offset* -- the start address of the region to be profiled.
 * *scale* -- scaling factor for bin values.
 * *EventSet* -- The PAPI EventSet to profile when it is started.
 * *EventCode* -- code of the Event in the EventSet to profile.
@@ -46,49 +45,56 @@ In the following code example, PAPI\_profil is used to generate a PC histogram:
 
 	#include <papi.h>
 	#include <stdio.h>
-	main()
+	#include <stdlib.h>
+	#include <string.h>
+
+	void handle_error (int retval)
 	{
-		int retval;
-		int EventSet = PAPI_NULL;
-		unsigned long start, end, length;
-		PAPI_exe_info_t *prginfo;
-		unsigned short *profbuf;
+	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+	    exit(1);
+	}
+
+	int main()
+	{
+	    int retval;
+	    int EventSet = PAPI_NULL;
+	    unsigned long start, end, length;
+	    const PAPI_exe_info_t *prginfo = NULL;
+	    unsigned short *profbuf;
 		
-		/* Initialize the PAPI library */
-		retval = PAPI_library_init(PAPI_VER_CURRENT);
-		if (retval != PAPI_VER_CURRENT & retval > 0) {
-			fprintf(stderr,"PAPI library version mismatch!0);
-			exit(1);
-		}
+	    /* Initialize the PAPI library */
+	    retval = PAPI_library_init(PAPI_VER_CURRENT);
+	    if (retval != PAPI_VER_CURRENT & retval > 0)
+	        handle_error(retval);
 		
-		if (retval < 0)
-			handle_error(retval);
+	    if (retval < 0)
+	        handle_error(retval);
 		
-		if ((prginfo = PAPI_get_executable_info()) == NULL)
-			handle_error(1);
+	    if ((prginfo = PAPI_get_executable_info()) == NULL)
+	        handle_error(retval);
 		
-		start = (unsigned long)prginfo->text_start;
-		end = (unsigned long)prginfo->text_end;
-		length = end - start;
+	    start = (unsigned long)prginfo->address_info.text_start;
+	    end = (unsigned long)prginfo->address_info.text_end;
+	    length = end - start;
 		
-		profbuf = (unsigned short *)malloc(length*sizeof(unsigned short));
+	    profbuf = (unsigned short *)malloc(length*sizeof(unsigned short));
 		
-		if (profbuf == NULL)
-			handle_error(1);
+	    if (profbuf == NULL)
+	        handle_error(retval);
 		
-		memset(profbuf,0x00,length*sizeof(unsigned short));
+	    memset(profbuf,0x00,length*sizeof(unsigned short));
 		
-		if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-			handle_error(retval);
+	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+	        handle_error(retval);
 		
-		/* Add Total FP Instructions Executed to our EventSet */
-		if (PAPI_add_event(EventSet, PAPI_FP_INS) != PAPI_OK)
-			handle_error(retval);
+	    /* Add Total FP Instructions Executed to our EventSet */
+	    if (PAPI_add_event(EventSet, PAPI_FP_INS) != PAPI_OK)
+	        handle_error(retval);
 		
-		if (PAPI_profil(profbuf, length, start, 65536, EventSet, PAPI_FP_INS, 1000000, PAPI_PROFIL_POSIX | PAPI_PROFIL_BUCKET_16) != PAPI_OK)
-			handle_error(1);
+	    if (PAPI_profil(profbuf, length, &start, 65536, EventSet, PAPI_FP_INS, 1000000, PAPI_PROFIL_POSIX | PAPI_PROFIL_BUCKET_16) != PAPI_OK)
+	        handle_error(retval);
 		
-		/* Start counting */
-		if (PAPI_start(EventSet) != PAPI_OK)
-			handle_error(1);
+	    /* Start counting */
+	    if (PAPI_start(EventSet) != PAPI_OK)
+	        handle_error(retval);
 	}
