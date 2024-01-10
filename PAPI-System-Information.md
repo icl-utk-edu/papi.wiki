@@ -38,19 +38,20 @@ In the following code example, **PAPI\_get\_executable\_info** is used to acquir
  
 	#include <papi.h>
 	#include <stdio.h>
-	
-	main()
+	#include <stdlib.h>
+
+	int main()
 	{
-		const PAPI_exe_info_t *prginfo = NULL;
+	    const PAPI_exe_info_t *prginfo = NULL;
 		    
-		if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-		exit(1);
+	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+	        exit(1);
 		
-		if ((prginfo = PAPI_get_executable_info()) == NULL)
-		exit(1);
+	    if ((prginfo = PAPI_get_executable_info()) == NULL)
+	        exit(1);
 		
-		printf("Start of user program is at %p\n",prginfo->text_start);
-		printf("End of user program is at %p\n",prginfo->text_end);
+	    printf("Start of user program is at %p\n",prginfo->address_info.text_start);
+	    printf("End of user program is at %p\n",prginfo->address_info.text_end);
 	}
  
 ### Possible Output
@@ -98,18 +99,19 @@ In the following code example, **PAPI\_get\_hardware\_info** is used to acquire 
  
 	#include <papi.h>
 	#include <stdio.h>
+	#include <stdlib.h>
 	
-	main()
+	int main()
 	{
-		const PAPI_hw_info_t *hwinfo = NULL;
+	    const PAPI_hw_info_t *hwinfo = NULL;
 		    
-		if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-		exit(1);
+	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+	        exit(1);
 		
-		if ((hwinfo = PAPI_get_hardware_info()) == NULL)
-		exit(1);
+	    if ((hwinfo = PAPI_get_hardware_info()) == NULL)
+	        exit(1);
 		
-		printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
+	    printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
 	}
  
 ### Possible Output
@@ -139,8 +141,9 @@ In the following code example, **PAPI\_get\_substrate\_info** is used to determi
  
 	#include <papi.h>	
 	#include <stdio.h>
+	#include <stdlib.h>
 	
-	main()
+	int main()
 	{
 	    const PAPI_substrate_info_t *subinfo = NULL;
 	        	
