@@ -53,12 +53,12 @@ Error codes can be converted to error messages by calling the following low-leve
 	PAPIF_perror(message)
  
 ### Arguments
-* **message* -- the error message string
 * *code*	-- the error code to interpret
+* **message* -- the error message string
 
 **PAPI\_perror** produces a message on the standard error output, describing the last error encountered during a call to PAPI. If message is not NULL, message is printed, followed by a colon and a space. Then the error message and a new-line are printed. 
 
-**PAPI\_strerror** returns a pointer to the error message corresponding to the error code (*code*). If the call fails, the function returns a NULL pointer. Otherwise, a non-NULL pointer is returned. **Note that this function is not implemented in Fortran.**
+**PAPI\_strerror** returns a pointer to the error message corresponding to the error code, code. If the call fails, the function returns a NULL pointer. Otherwise, a non-NULL pointer is returned. **Note that this function is not implemented in Fortran.**
 
 ### Example
 In the following code example, PAPI\_perror is used to convert error codes to error messages:
@@ -131,6 +131,6 @@ Throughout this Overview, the code snippets often reference a routine called han
 	void handle_error (int retval)
 	{
 	    /* print error to stderr and exit */
-	    PAPI_perror(retval,NULL,NULL);
+	    PAPI_perror(PAPI_strerror(retval));
 	    exit(1);
 	}
