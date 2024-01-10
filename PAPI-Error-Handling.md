@@ -82,21 +82,15 @@ In the following code example, PAPI\_perror is used to convert error codes to er
 	        
 	    /* Initialize the PAPI library */
 	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	 
-	    if (retval != PAPI_VER_CURRENT && retval > 0) {
-	        fprintf(stderr,"PAPI library version mismatch!\n");
-	        exit(1);
-	    }
+	    if (retval != PAPI_VER_CURRENT && retval > 0)
+	        handle_error(retval);
 	
-	    if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK) {
-	        fprintf(stderr, "PAPI error %d: %s\n",retval,PAPI_strerror(retval));
-	        exit(1);
-	    }     
+	    if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK)
+	        handle_error(retval);  
 	
 	    /* Add Total Instructions Executed to our EventSet */
 	    if ((retval = PAPI_add_event(EventSet, PAPI_TOT_INS)) != PAPI_OK) {
 	        PAPI_perror(PAPI_strerror(retval));
-	        fprintf(stderr,"PAPI_error %d: %s\n",retval,error_str);
 	        exit(1);
 	    }
 	
