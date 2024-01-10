@@ -157,6 +157,28 @@ In the following code example, **PAPI\_get\_substrate\_info** is used to determi
 	
 	    printf("num_native_events: %d\n",subinfo->num_native_events);
 	}
+
+<!---
+	#include <papi.h>    
+	#include <stdio.h>
+	#include <stdlib.h>
+
+	int main()
+	{
+	    const PAPI_component_info_t *compinfo = NULL;
+    
+	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+	        exit(1);
+
+	    if ((compinfo = PAPI_get_component_info(0)) == NULL)
+	        exit(1);
+
+	    printf("num_preset_events: %d\n",compinfo->num_preset_events);
+	    printf("num_native_events: %d\n",compinfo->num_native_events);
+	}
+
+--->
+
  
 ## Possible Output
  
