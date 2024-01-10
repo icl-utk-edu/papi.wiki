@@ -118,7 +118,7 @@ In the following code example, PAPI\_perror is used to convert error codes to er
  
 ### Output
  
-	Invalid argument
+	Invalid argument: Invalid argument
  
 
 **Notice that the above output was generated from the last call to PAPI_perror.**
@@ -126,7 +126,10 @@ In the following code example, PAPI\_perror is used to convert error codes to er
 On success, PAPI\_perror returns PAPI\_OK and on error, a non-zero error code is returned.
 
 ## Handling Errors
+Throughout the sections of this overview, a function titled `handle_error(...)` is commonly used. In the above example you can see one implementation of `handle_error(...)` being declared and defined. However, you may implement this function in whatever way makes sense for your circumstances, below is another possible implementation that could be used.
+<!---
 Throughout this Overview, the code snippets often reference a routine called handle\_error. Feel free to implement this routine in whatever way makes sense for your circumstances. One possible implementation, based on the routines discussed above, is shown below.
+-->
 
 	void handle_error (int retval)
 	{
