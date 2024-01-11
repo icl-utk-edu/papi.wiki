@@ -77,12 +77,12 @@ int main()
 ```
  
 ### Output for PAPI Version 7.1.0
-```c
-PAPI Version Number
-MAJOR:    7
-MINOR:    1
-REVISION: 0
-```
+
+    PAPI Version Number
+    MAJOR:    7
+    MINOR:    1
+    REVISION: 0
+
  
 ***
 # Low Level Code Example
@@ -189,46 +189,57 @@ PAPI_get_dev_attr(handle, dev_id, attribute, value)
 ### Code Example
 
 ```c
-   
 #include <papi.h>
+#include <stdio.h>
+#include <stdlib.h> 
+
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 
 int main()
 {
-    int retval = PAPI_library_init(PAPI_CUR_VER);
-    /* check retval for errors */
-
+    /* sysdetect device type count and id */
+    int retval, id, count;
+    /* sysdetect enum modifier (filter devices by type) */
+    int enum_modifier = PAPI_DEV_TYPE_ENUM__CPU | PAPI_DEV_TYPE_ENUM__CUDA;
     /* sysdetect device type opaque handle */
     void *handle;
 
-    /* sysdetect device type id */
-    int id;
-
-    /* device type count */
-    int count;
-
-    /* sysdetect enum modifier (filter devices by type) */
-    int enum_modifier = PAPI_DEV_TYPE_ENUM__CPU | PAPI_DEV_TYPE_ENUM__CUDA;
+    /* Initialize the library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 
     /* scan through device types available in the system */
     while (PAPI_OK == PAPI_enum_dev_type(enum_modifier, &handle)) {
         retval = PAPI_get_dev_type_attr(handle, PAPI_DEV_TYPE_ATTR__INT_PAPI_ID, &id);
         /* check retval for errors */
+        if (retval != PAPI_OK)
+            handle_error(retval);
 
         retval = PAPI_get_dev_type_attr(handle, PAPI_DEV_TYPE_ATTR__INT_COUNT, &count);
         /* check retval for errors */
+        if (retval != PAPI_OK)
+            handle_error(retval);
 
         if (PAPI_DEV_TYPE_ID__CUDA == id) {
             for (int i = 0; i < count; ++i) {
                 unsigned int cc_major, cc_minor;
                 retval = PAPI_get_dev_attr(handle, i, PAPI_DEV_ATTR__CUDA_UINT_COMP_CAP_MAJOR, &cc_major);
                 /* check retval for errors */
+                if (retval != PAPI_OK)
+                    handle_error(retval);
                 retval = PAPI_get_dev_attr(handle, i, PAPI_DEV_ATTR__CUDA_UINT_COMP_CAP_MINOR, &cc_minor);
                 /* check retval for errors */
-            }
-        }
-    }
-
+                if (retval != PAPI_OK)
+                    handle_error(retval);
+            }   
+        }   
+    }   
     PAPI_shutdown();
-    return EXIT_SUCCESS;
+    exit(EXIT_SUCCESS);
 }
 ```
