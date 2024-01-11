@@ -145,7 +145,7 @@ typedef struct _papi_cpu_option {
     unsigned int cpu_num;
 } PAPI_cpu_option_t;
 ```
-For **PAPI\_MULTIPLEX** and **PAPI\_DEF\_MPX\_USEC**:
+For **PAPI\_MULTIPLEX**:
 ```c
 typedef struct _papi_multiplex_option {
     int eventset;
@@ -153,7 +153,7 @@ typedef struct _papi_multiplex_option {
     int flags;
 } PAPI_multiplex_option_t;
 ```
-For **PAPI\_ITIMER:
+For **PAPI\_ITIMER**:
 ```c
 typedef struct _papi_itimer_option {
     int itimer_num;
@@ -208,18 +208,6 @@ typedef struct _papi_program_info {
     PAPI_address_map_t address_info;
 } PAPI_exe_info_t;
 ``` 
-For both **PAPI\_ADDRESS**:
-```c
-typedef struct _papi_address_map {
-    char name[PAPI_HUGE_STR_LEN];
-    vptr_t text_start;       /* Start address of program text segment */
-    vptr_t text_end;         /* End address of program text segment */
-    vptr_t data_start;       /* Start address of program data segment */
-    vptr_t data_end;         /* End address of program data segment */
-    vptr_t bss_start;        /* Start address of program bss segment */
-    vptr_t bss_end;          /* End address of program bss segment */
-} PAPI_address_map_t;
-``` 
 For **PAPI\_COMPONENT**:
 ```c
 typedef struct _papi_component_option {
@@ -266,11 +254,11 @@ For **PAPI\_DATA\_ADDRESS** and **PAPI\_INSTR\_ADDRESS**:
 ```c
 /* address range specification for range restricted counting */
 typedef struct _papi_addr_range_option { /* if both are zero, range disabled */
-	int eventset;           /* eventset to restrict */
-	caddr_t start;          /* user requested start address of address range */
-	caddr_t end;            /* user requested end address of an address range */
-	int start_off;          /* hardware specified offset from start address */
-	int end_off;            /* hardware specified offset from end address */
+	int eventset;           /* Eventset to restrict */
+	vptr_t start;          /* User requested start address of address range */
+	vptr_t end;            /* User requested end address of an address range */
+	int start_off;          /* Hardware specified offset from start address */
+	int end_off;            /* Hardware specified offset from end address */
 } PAPI_addr_range_option_t;
 ```` 
 The file, **papi.h**, contains current definitions for the structures unioned in the PAPI_option_t structure. Users should refer to **papi.h** for specifics on the use of fields in these structures.
