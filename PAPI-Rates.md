@@ -37,7 +37,7 @@ int main()
     exit(1);
   }
 
-  your_slow_code();
+  /* Do some computation here */
 
   
   if ( (retval = PAPI_flops_rate(PAPI_FP_OPS, &real_time, &proc_time, &flpops, &mflops)) < PAPI_OK )
