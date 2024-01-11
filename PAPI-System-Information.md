@@ -121,18 +121,18 @@ In C, on success, this function returns a non-NULL pointer and on error, NULL is
 In Fortran, on success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
 
 ## Substrate Information
-Implementation details about the current hardware dependent substrate can be obtained by using the following low-level function:
+Implementation details about the current component features can be obtained by using the following low-level function:
 
 ### C:
  
-	PAPI_get_substrate_info()
+	PAPI_get_component_info()
  
 ### Fortran:
  
 	This call is not implemented in the Fortran interface.
  
 ### Arguments
-In C, this function returns a pointer to a structure containing implementation details about the substrate currently in use, such as: the number of counters and multiplexed counters supported, the number of preset and native events available, and whether (and how) certain advanced features are supported. For more details, refer to the definition of the PAPI_substrate_info_t structure found in **papi.h**, or see the discussion under getting and setting options. Note: if this function is called before PAPI\_library\_init, its output is undefined.
+In C, this function returns a pointer to a structure containing implementation details about the component features currently in use, such as: name of components being used, the number of preset and native events the component supports, and many more component specific details. For more information, refer to the definition of the PAPI_component_info_t structure found in **papi.h**, or see the discussion under getting and setting options. Note: if this function is called before PAPI\_library\_init, its output is undefined.
 
 In the following code example, **PAPI\_get\_substrate\_info** is used to determine how many preset and native events can be counted for a given substrate:
 ```c
