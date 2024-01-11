@@ -18,13 +18,13 @@ The low-level API is only as powerful as the substrate upon which it is built. T
 The PAPI library must be initialized before it can be used. It can be initialized explicitly by calling the following low-level function:
 
 ### C:
- 
-	PAPI_library_init(''version'')
+
+    PAPI_library_init(''version'')
 
  
 ### Fortran:
- 
-	PAPIF_library_init(check)
+
+    PAPIF_library_init(check)
 
  
 #### Argument version:
@@ -47,108 +47,127 @@ Beginning with PAPI 3.0, there are a number of options for examining the current
 
 The following is a code example of using PAPI\_library\_init to initialize the PAPI library:
 
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+	
+int main()
+{
+    int retval;    
+
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+	
+    if (retval != PAPI_VER_CURRENT && retval > 0) {
+        fprintf(stderr,"PAPI library version mismatch!\n");
+        exit(1);
+    }
+	
+    if (retval < 0) {
+        fprintf(stderr, "Initialization error!\n");
+        exit(1);
+    }
+	
+    fprintf(stdout, "PAPI Version Number\n");
+    fprintf(stdout, "MAJOR:    %d\n", PAPI_VERSION_MAJOR(retval));
+    fprintf(stdout, "MINOR:    %d\n", PAPI_VERSION_MINOR(retval));
+    fprintf(stdout, "REVISION: %d\n", PAPI_VERSION_REVISION(retval));
+}
+```
  
-	#include <papi.h>
-	#include <stdio.h>
-	int retval;
-	
-	main()
-	{
-	/* Initialize the PAPI library */
-	retval = PAPI_library_init(PAPI_VER_CURRENT);
-	
-	if (retval != PAPI_VER_CURRENT && retval > 0) {
-	  fprintf(stderr,"PAPI library version mismatch!\n");
-	  exit(1);
-	}
-	
-	if (retval < 0) {
-	  fprintf(stderr, "Initialization error!\n");
-	  exit(1);
-	}
-	
-	fprintf(stdout, "PAPI Version Number\n");
-	fprintf(stdout, "MAJOR:    %d\n", PAPI_MAJOR(retval));
-	fprintf(stdout, "MINOR:    %d\n", PAPI_MINOR(retval));
-	fprintf(stdout, "REVISION: %d\n", PAPI_REVISION(retval));
-	}
- 
-### Output for PAPI Version 5.7.0
- 
+### Output for PAPI Version 7.1.0
+```c
 PAPI Version Number
-MAJOR:    5
-MINOR:    7
+MAJOR:    7
+MINOR:    1
 REVISION: 0
+```
  
 ***
 # Low Level Code Example
 The following is a simple code example that applies the same technique as the High Level example, except it uses the Low Level API:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	
-	#define NUM_FLOPS 10000
-	
-	main()
-	{
-	int retval, EventSet=PAPI_NULL;
-	long_long values[1];
-	
-	/* Initialize the PAPI library */
-	retval = PAPI_library_init(PAPI_VER_CURRENT);
-	if (retval != PAPI_VER_CURRENT) {
-	  fprintf(stderr, "PAPI library init error!\n");
-	  exit(1);
-	}
-	
-	/* Create the Event Set */
-	if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	    handle_error(1);
-	
-	/* Add Total Instructions Executed to our Event Set */
-	if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	    handle_error(1);
-	
-	/* Start counting events in the Event Set */
-	if (PAPI_start(EventSet) != PAPI_OK)
-	    handle_error(1);
-	
-	/* Defined in tests/do_loops.c in the PAPI source distribution */
-	do_flops(NUM_FLOPS);
-	
-	/* Read the counting events in the Event Set */
-	if (PAPI_read(EventSet, values) != PAPI_OK)
-	    handle_error(1);
-	
-	printf("After reading the counters: %lld\n",values[0]);
-	
-	/* Reset the counting events in the Event Set */
-	if (PAPI_reset(EventSet) != PAPI_OK)
-	  handle_error(1);
-	
-	do_flops(NUM_FLOPS);
-	
-	/* Add the counters in the Event Set */
-	if (PAPI_accum(EventSet, values) != PAPI_OK)
-	   handle_error(1);
-	printf("After adding the counters: %lld\n",values[0]);
-	
-	do_flops(NUM_FLOPS);
-	
-	/* Stop the counting of events in the Event Set */
-	if (PAPI_stop(EventSet, values) != PAPI_OK)
-	    handle_error(1);
-	
-	printf("After stopping the counters: %lld\n",values[0]);
-	}
- 
+```c 
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
+
+void do_flops( int n ) 
+{
+    int i;
+    double a = 0.5, b = 2.2, c = 0.11;
+
+    for ( i = 0; i < n; i++ ) { 
+        c += a * b;
+    }   
+//      dummy( ( void * ) &c );
+}
+
+int main()
+{
+    int retval, EventSet = PAPI_NULL, NUM_FLOPS = 10000;
+    long_long values[1];
+
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
+
+    /* Create the Event Set */
+    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
+
+    /* Add Total Instructions Executed to our Event Set */
+    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
+
+    /* Start counting events in the Event Set */
+    if (PAPI_start(EventSet) != PAPI_OK)
+        handle_error(retval);
+
+    /* Defined in tests/do_loops.c in the PAPI source distribution */
+    do_flops(NUM_FLOPS);
+
+    /* Read the counting events in the Event Set */
+    if (PAPI_read(EventSet, values) != PAPI_OK)
+        handle_error(retval);
+
+    printf("After reading the counters: %lld\n",values[0]);
+
+    /* Reset the counting events in the Event Set */
+    if (PAPI_reset(EventSet) != PAPI_OK)
+        handle_error(retval);
+
+    do_flops(NUM_FLOPS);
+
+    /* Add the counters in the Event Set */
+    if (PAPI_accum(EventSet, values) != PAPI_OK)
+        handle_error(retval);
+
+    printf("After adding the counters: %lld\n",values[0]);
+
+    do_flops(NUM_FLOPS);
+
+    /* Stop the counting of events in the Event Set */
+    if (PAPI_stop(EventSet, values) != PAPI_OK)
+        handle_error(retval);
+
+    printf("After stopping the counters: %lld\n",values[0]);
+}
+```
 ### Possible Output:
- 
-	After reading the counters: 440973
-	After adding the counters: 882256
-	After stopping the counters: 443913
- 
+
+    After reading the counters: 90833
+    After adding the counters: 181619
+    After stopping the counters: 91940
+
 Notice that in order to get the desired results (the second line approximately twice as large as the first line), PAPI_reset was called to reset the counters, since PAPI_read did not reset the counters.
 
 ***
