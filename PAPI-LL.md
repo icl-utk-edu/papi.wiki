@@ -232,6 +232,7 @@ int main()
                 /* check retval for errors */
                 if (retval != PAPI_OK)
                     handle_error(retval);
+
                 retval = PAPI_get_dev_attr(handle, i, PAPI_DEV_ATTR__CUDA_UINT_COMP_CAP_MINOR, &cc_minor);
                 /* check retval for errors */
                 if (retval != PAPI_OK)
