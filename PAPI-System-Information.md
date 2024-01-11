@@ -135,49 +135,36 @@ Implementation details about the current hardware dependent substrate can be obt
 In C, this function returns a pointer to a structure containing implementation details about the substrate currently in use, such as: the number of counters and multiplexed counters supported, the number of preset and native events available, and whether (and how) certain advanced features are supported. For more details, refer to the definition of the PAPI_substrate_info_t structure found in **papi.h**, or see the discussion under getting and setting options. Note: if this function is called before PAPI\_library\_init, its output is undefined.
 
 In the following code example, **PAPI\_get\_substrate\_info** is used to determine how many preset and native events can be counted for a given substrate:
+```c
+#include <papi.h>    
+#include <stdio.h>
+#include <stdlib.h>
 
- 
-	#include <papi.h>	
-	#include <stdio.h>
-	#include <stdlib.h>
-	
-	int main()
-	{
-	    const PAPI_substrate_info_t *subinfo = NULL;
-	        	
-	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	        exit(1);
-	
-	    if ((subinfo = PAPI_get_substrate_info()) == NULL)
-	        exit(1);
-	
-	    printf("num_preset_events: %d\n",subinfo->num_preset_events);
-	
-	    printf("num_native_events: %d\n",subinfo->num_native_events);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 
-<!---
-	#include <papi.h>    
-	#include <stdio.h>
-	#include <stdlib.h>
-
-	int main()
-	{
-	    const PAPI_component_info_t *compinfo = NULL;
+int main()
+{
+    int retval;
+    const PAPI_component_info_t *cmpinfo = NULL;
     
-	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	        exit(1);
+    retval = PAPI_library_init(PAPI_VER_CURRENT);    
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 
-	    if ((compinfo = PAPI_get_component_info(0)) == NULL)
-	        exit(1);
+    /* Must pass component index */
+    cmpinfo = PAPI_get_component_info(0);
+    if (cmpinfo == NULL)
+        handle_error(1);
 
-	    printf("num_preset_events: %d\n",compinfo->num_preset_events);
-	    printf("num_native_events: %d\n",compinfo->num_native_events);
-	}
+    printf("num_preset_events: %d\n",cmpinfo->num_preset_events);
 
---->
-
- 
+    printf("num_native_events: %d\n",cmpinfo->num_native_events);
+}
+```
 ## Possible Output
  
 	num_preset_events: 47
