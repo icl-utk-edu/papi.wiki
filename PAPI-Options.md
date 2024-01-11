@@ -61,7 +61,7 @@ Note that a number of options are available as separate entry points in both C a
 * PAPI_get_hardware_info -- get information about the system hardware.
 * PAPI_get_multiplex -- get the multiplexing status of specified event set.
 * PAPI_get_shared_lib_info -- get information about the shared libraries used by the process.
-* PAPI_get_component_info -- get information about the substrate features.
+* PAPI_get_component_info -- get information about the component features.
 * PAPI_set_debug -- set the current debug level for PAPI.
 * PAPI_set_domain -- set the default execution domain for new event sets.
 * PAPI_set_granularity -- get/Set the default granularity for new event sets.
