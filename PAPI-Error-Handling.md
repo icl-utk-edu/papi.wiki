@@ -63,50 +63,50 @@ Error codes can be converted to error messages by calling the following low-leve
 ### Example
 In the following code example, PAPI\_perror is used to convert error codes to error messages:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c 
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
-	int main()
-	{
-	    int retval, EventSet = PAPI_NULL;
-	    int event = 0x0;
-	    char error_str[PAPI_MAX_STR_LEN];
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
+    int event = 0x0;
+    char error_str[PAPI_MAX_STR_LEN];
 	        
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT && retval > 0)
-	        handle_error(retval);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT && retval > 0)
+        handle_error(retval);
 	
-	    if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK)
-	        handle_error(retval);  
+    if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK)
+        handle_error(retval);  
 	
-	    /* Add Total Instructions Executed to our EventSet */
-	    if ((retval = PAPI_add_event(EventSet, PAPI_TOT_INS)) != PAPI_OK) {
-	        PAPI_perror(PAPI_strerror(retval));
-	        exit(1);
-	    }
+    /* Add Total Instructions Executed to our EventSet */
+    if ((retval = PAPI_add_event(EventSet, PAPI_TOT_INS)) != PAPI_OK) {
+        PAPI_perror(PAPI_strerror(retval));
+        exit(1);
+    }
 	
-	    /* Add illegal PRESET event */
-	    retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
-	    if ((retval = PAPI_add_event(EventSet, event)) != PAPI_OK) {
-	        /* Dump error string directly to stderr. */
-	        PAPI_perror(PAPI_strerror(retval));
-	        exit(1);
-	    }
+    /* Add illegal PRESET event */
+    retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
+    if ((retval = PAPI_add_event(EventSet, event)) != PAPI_OK) {
+        /* Dump error string directly to stderr. */
+        PAPI_perror(PAPI_strerror(retval));
+	exit(1);
+    }
 	
-	    /* Start counting */
-	    if ((retval = PAPI_start(EventSet)) != PAPI_OK)
-	        handle_error(retval);
-	}
- 
+    /* Start counting */
+    if ((retval = PAPI_start(EventSet)) != PAPI_OK)
+        handle_error(retval);
+}
+``` 
 ### Output
  
 	Invalid argument: Invalid argument
@@ -121,10 +121,11 @@ Throughout the sections of this overview, a function titled `handle_error(...)` 
 <!---
 Throughout this Overview, the code snippets often reference a routine called handle\_error. Feel free to implement this routine in whatever way makes sense for your circumstances. One possible implementation, based on the routines discussed above, is shown below.
 -->
-
-	void handle_error (int retval)
-	{
-	    /* print error to stderr and exit */
-	    PAPI_perror(PAPI_strerror(retval));
-	    exit(1);
-	}
+```c
+void handle_error (int retval)
+{
+    /* print error to stderr and exit */
+    PAPI_perror(PAPI_strerror(retval));
+    exit(1);
+}
+```
