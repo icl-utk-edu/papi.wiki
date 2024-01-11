@@ -34,26 +34,25 @@ In C, this function returns a pointer to a structure containing information abou
 In Fortran, the fields of the structure are returned explicitly.
 
 In the following code example, **PAPI\_get\_executable\_info** is used to acquire information about the start and end addresses of the program’s text segment:
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
-
-	int main()
-	{
-	    const PAPI_exe_info_t *prginfo = NULL;
+int main()
+{
+    const PAPI_exe_info_t *prginfo = NULL;
 		    
-	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	        exit(1);
+    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+        exit(1);
 		
-	    if ((prginfo = PAPI_get_executable_info()) == NULL)
-	        exit(1);
+    if ((prginfo = PAPI_get_executable_info()) == NULL)
+        exit(1);
 		
-	    printf("Start of user program is at %p\n",prginfo->address_info.text_start);
-	    printf("End of user program is at %p\n",prginfo->address_info.text_end);
-	}
- 
+    printf("Start of user program is at %p\n",prginfo->address_info.text_start);
+    printf("End of user program is at %p\n",prginfo->address_info.text_end);
+}
+```
 ### Possible Output
  
 	Start of user program is at 0x4000000000000f20
@@ -95,25 +94,24 @@ In Fortran, the fields of the structure are returned explicitly.
 Note that if this function were called before PAPI\_library\_init, it would be undefined.
 
 In the following code example, **PAPI\_get\_hardware\_info** is used to acquire hardware information about the total number of CPUs and the cycle time of the CPU:
-
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 	
-	int main()
-	{
-	    const PAPI_hw_info_t *hwinfo = NULL;
+int main()
+{
+    const PAPI_hw_info_t *hwinfo = NULL;
 		    
-	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	        exit(1);
+    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
+        exit(1);
 		
-	    if ((hwinfo = PAPI_get_hardware_info()) == NULL)
-	        exit(1);
+    if ((hwinfo = PAPI_get_hardware_info()) == NULL)
+        exit(1);
 		
-	    printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
-	}
- 
+    printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
+}
+``` 
 ### Possible Output
  
 	1 CPUs at 733.000000 Mhz.
