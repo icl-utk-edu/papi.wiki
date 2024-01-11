@@ -14,46 +14,46 @@ Native events comprise the set of all events that are available on the CPU. Ther
 **Native event codes and names are platform dependent, so native codes for one platform are not likely to work for any other platform.** To determine the native events for your platform, see the native event lists for the various platforms in the processor architecture manual. On many platforms the meaning of a native event can be modified by a collection of unit masks, or modifiers. These modifiers are typically appended to the end of a base event name with a colon character. More than one modifier can be specified, but in many cases a base event with no modifiers cannot be counted. In such cases PAPI_add_event will fail, even though PAPI_query_event and PAPI_event_info succeed. Every attempt is made to keep native event names used by PAPI as similar as possible to those used in the vendor documentation. This is not always possible. The utility code util/papi_native_avail provides insight into the names of the native events for a specific platform.
 
 Native events are specified as arguments to the low-level function, PAPI_add_event in a manner similar to adding PAPI preset events. In the following code example, a native event name is converted to an event code and added to an eventset by using PAPI_add_event:
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
- 	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
-
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
-	int main()
-	{
-	    int retval, EventSet = PAPI_NULL;
-	    unsigned int native = 0x0;
-	    PAPI_event_info_t info;
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
+    unsigned int native = 0x0;
+    PAPI_event_info_t info;
 		 
-	    /* Initialize the library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    /* Initialize the library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	
-	    /* Create an EventSet */
-	    retval = PAPI_create_eventset(&EventSet);
-	    if (retval != PAPI_OK) handle_error(retval);
+    /* Create an EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK) handle_error(retval);
 	
-	    /* Find the first available native event */
-	    native = PAPI_NATIVE_MASK | 0;
-	    retval = PAPI_enum_event(&native, PAPI_ENUM_FIRST);
-	    if (retval != PAPI_OK) handle_error(retval);
+    /* Find the first available native event */
+    native = PAPI_NATIVE_MASK | 0;
+    retval = PAPI_enum_event(&native, PAPI_ENUM_FIRST);
+    if (retval != PAPI_OK) handle_error(retval);
 	
-	    /* Add it to the eventset */
-	    retval = PAPI_add_event(EventSet, native);
-	    if (retval != PAPI_OK) handle_error(retval);
+    /* Add it to the eventset */
+    retval = PAPI_add_event(EventSet, native);
+    if (retval != PAPI_OK) handle_error(retval);
 	
-	    /* Exit successfully */
-	    printf("Success!\n");
-	    exit(0);
-	}
-
+    /* Exit successfully */
+    printf("Success!\n");
+    exit(0);
+}
+```
 For more code examples using native events, see ctests/native.c and util/native_avail.c in the papi source distribution.
 
 ## Preset Events
@@ -97,62 +97,62 @@ The following low-level functions can be called to query about the existence of 
 **PAPI\_enum\_event** asks the PAPI library to return an event code for the next sequential event based on the current event code and the modifier. This function can be used to enumerate all preset or native events on any platform. See util/papi_avail.c or util/papi_native_avail.c for details.
 
 ### Example
-
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
-	#include <string.h>
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
         
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
-	int main()
-	{
-	    int EventSet = PAPI_NULL;
-	    unsigned int native = 0x0;
-	    int retval, i;
-	    PAPI_event_info_t info;
-	    PAPI_event_info_t *infostructs;
+int main()
+{
+    int EventSet = PAPI_NULL;
+    unsigned int native = 0x0;
+    int retval, i;
+    PAPI_event_info_t info;
+    PAPI_event_info_t *infostructs;
 	    
-	    /* Initialize the library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    /* Initialize the library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	    
-	    /* Check to see if the preset, PAPI_TOT_INS, exists */
-	    retval = PAPI_query_event( PAPI_TOT_INS );
-	    if (retval != PAPI_OK) {
-	        fprintf (stderr,"No instruction counter? How lame.\n");
-	        handle_error( retval );
-	    }
+    /* Check to see if the preset, PAPI_TOT_INS, exists */
+    retval = PAPI_query_event( PAPI_TOT_INS );
+    if (retval != PAPI_OK) {
+        fprintf (stderr,"No instruction counter? How lame.\n");
+        handle_error( retval );
+    }
 	    
-	    /* Get details about the preset, PAPI_TOT_INS */
-	    retval = PAPI_get_event_info( PAPI_TOT_INS, &info );
-	    if ( retval != PAPI_OK ) {
-	        fprintf (stderr,"No event info? How lame.\n");
-	        handle_error( retval );
-	    }
+    /* Get details about the preset, PAPI_TOT_INS */
+    retval = PAPI_get_event_info( PAPI_TOT_INS, &info );
+    if (retval != PAPI_OK) {
+        fprintf (stderr,"No event info? How lame.\n");
+        handle_error( retval );
+    }
 	    
-	    if ( info.count > 0 )
-	        printf ("This event is available on this hardware.\n");
+    if (info.count > 0)
+        printf ("This event is available on this hardware.\n");
 	    
-	    if ( strcmp( info.derived, "NOT_DERIVED" ))
-	        printf ( "This event is a derived event on this hardware.\n" );
+    if (strcmp( info.derived, "NOT_DERIVED" ))
+        printf ( "This event is a derived event on this hardware.\n" );
 	    
-	    /* Count the number of available preset events between 
-	       PAPI_TOT_INS and the end of the preset list */
-	    retval = 0;
-	    i = PAPI_TOT_INS;
-	    
-	    while (PAPI_enum_event(&i, PAPI_ENUM_EVENTS) == PAPI_OK)
-	       retval++;
-	    printf ( "There are %d PRESET events after PAPI_TOT_INS.\n", retval );
-	    exit(0);
-	}
- 
+    /* Count the number of available preset events between 
+    PAPI_TOT_INS and the end of the preset list */
+    retval = 0;
+    i = PAPI_TOT_INS;
+
+    while (PAPI_enum_event(&i, PAPI_ENUM_EVENTS) == PAPI_OK)
+        retval++;
+    printf ( "There are %d PRESET events after PAPI_TOT_INS.\n", retval );
+    exit(0);
+}
+``` 
 ### Output
 
 If PAPI\_TOT\_INS is available on your system you will see something similar to the following:
@@ -194,35 +194,35 @@ Note that the preset does not actually have to be available on a given platform 
 
 Using PAPI\_event\_code\_to\_name in conjunction with PAPI\_enum\_event is a good way to explore the names of native events on a specific platform, as shown in the following code example:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+ ```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	int main()
-	{
-		int EventCode, retval;
-		char EventCodeStr[PAPI_MAX_STR_LEN];
+int main()
+{
+    int EventCode, retval;
+    char EventCodeStr[PAPI_MAX_STR_LEN];
 			
-		/* Initialize the library */
-		retval = PAPI_library_init(PAPI_VER_CURRENT);
+    /* Initialize the library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
 		
-		if  (retval != PAPI_VER_CURRENT) {
-		  fprintf(stderr, "PAPI library init error!\n");
-		  exit(1); 
-		 }
+    if  (retval != PAPI_VER_CURRENT) {
+        fprintf(stderr, "PAPI library init error!\n");
+        exit(1); 
+    }
 		
-		EventCode = 0 | PAPI_NATIVE_MASK;
-		do {
-		   /* Translate the integer code to a string */
-		   if (PAPI_event_code_to_name(EventCode, EventCodeStr) == PAPI_OK)
+    EventCode = 0 | PAPI_NATIVE_MASK;
+    do {
+        /* Translate the integer code to a string */
+        if (PAPI_event_code_to_name(EventCode, EventCodeStr) == PAPI_OK)
 		
-		      /* Print all the native events for this platform */
-		      printf("Name: %s\nCode: %x\n", EventCodeStr, EventCode);
+        /* Print all the native events for this platform */
+        printf("Name: %s\nCode: %x\n", EventCodeStr, EventCode);
 		
-		} while (PAPI_enum_event(&EventCode, 0) == PAPI_OK);
-	}
- 
+    } while (PAPI_enum_event(&EventCode, 0) == PAPI_OK);
+}
+```
 ### Output
  
 	Name: DATA_MEM_REFS
