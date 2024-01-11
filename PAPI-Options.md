@@ -55,7 +55,7 @@ The options of the PAPI library or a specific event set can be obtained and set 
 
 **PAPI\_get\_opt** and **PAPI\_set\_opt** query or change the options of the PAPI library or a specific event set created by **PAPI\_create\_eventset**. In the C interface, these functions pass a pointer to the PAPI\_option_t structure. Not all options require or return information in this structure. The Fortran interface is a series of calls implementing various subsets of the C interface. **Not all options in C are available in Fortran.**
 
-Note that a number of options are available as separate entry points in both C and Fortran. This can make calling sequences simpler. Calls that are simply wrappers to **PAPI\_get\_opt** and **PAPI\_set\_opt** are listed below:
+Note that a number of options are available as separate entry points in both C and Fortran. This can make calling sequences simpler. Some of the calls that are simply wrappers to **PAPI\_get\_opt** and **PAPI\_set\_opt** are listed below:
 
 * PAPI_get_executable_info -- get the executable’s address space information.
 * PAPI_get_hardware_info -- get information about the system hardware.
