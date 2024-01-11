@@ -1,8 +1,8 @@
 # PAPI System Information
 
-* [Executable Information](#markdown-header-executable-information)
-* [Hardware Information](#markdown-header-hardware-information)
-* [Substrate Information](#markdown-header-substrate-information)
+* [Executable Information](#executable-information)
+* [Hardware Information](#hardware-information)
+* [Component Information](#component-information)
 
 
 ## Executable Information
@@ -120,7 +120,7 @@ In C, on success, this function returns a non-NULL pointer and on error, NULL is
 
 In Fortran, on success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
 
-## Substrate Information
+## Component Information
 Implementation details about the current component features can be obtained by using the following low-level function:
 
 ### C:
