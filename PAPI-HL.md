@@ -41,20 +41,29 @@ The following code example shows the use of the high-level API by marking a code
 ### C:
 ```c
 #include "papi.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
 int main()
 {
-	int retval;
+    int retval;
 			
-	retval = PAPI_hl_region_begin("computation");
-	if ( retval != PAPI_OK )
-		handle_error(1);
+    retval = PAPI_hl_region_begin("computation");
+    if ( retval != PAPI_OK )
+        handle_error(1);
 		
-	/* Do some computation here */
+    /* Do some computation here */
 		
-	retval = PAPI_hl_region_end("computation");
-	if ( retval != PAPI_OK )
-		handle_error(1);
+    retval = PAPI_hl_region_end("computation");
+    if ( retval != PAPI_OK )
+        handle_error(1);
 }
 ```    
 
