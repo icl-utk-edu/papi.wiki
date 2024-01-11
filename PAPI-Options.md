@@ -72,17 +72,21 @@ The PAPI\_option\_t structure is actually a union of structures that provide spe
 typedef union {
     PAPI_preload_info_t preload;
     PAPI_debug_option_t debug;
+    PAPI_inherit_option_t inherit;
     PAPI_granularity_option_t granularity;
     PAPI_granularity_option_t defgranularity;
     PAPI_domain_option_t domain;
     PAPI_domain_option_t defdomain;
     PAPI_attach_option_t attach;
+    PAPI_cpu_option_t cpu;
     PAPI_multiplex_option_t multiplex;
+    PAPI_itimer_option_t itimer;
     PAPI_hw_info_t *hw_info;
     PAPI_shlib_info_t *shlib_info;
     PAPI_exe_info_t *exe_info;
-    PAPI_substrate_info_t *sub_info;
+    PAPI_component_info_t *cmp_info;
     PAPI_addr_range_option_t addr;
+    PAPI_user_defined_events_file_t events_file;
 } PAPI_option_t;
 ```
 Each of these individual structures, as defined in **papi.h**, is shown below:
@@ -104,9 +108,17 @@ typedef struct _papi_debug_option {
     PAPI_debug_handler_t handler;
 } PAPI_debug_option_t;
 ```
+For **PAPI\_INHERIT**:
+```c
+typedef struct _papi_inherit_option {
+    int eventset;
+    int inherit;
+} PAPI_inherit_option_t;
+```
 For **PAPI\_DEFGRN** and **PAPI\_GRANUL**:
 ```c
 typedef struct _papi_granularity_option {
+    int def_cidx; /* Requires a component index to set default granularity */
     int eventset;
     int granularity;
 } PAPI_granularity_option_t;
@@ -114,6 +126,7 @@ typedef struct _papi_granularity_option {
 For **PAPI\_DEFDOM** and **PAPI\_DOMAIN**:
 ```c
 typedef struct _papi_domain_option {
+    int def_cidx; /* Requires a component index to set default domains */
     int eventset;
     int domain;
 } PAPI_domain_option_t;
@@ -124,6 +137,13 @@ typedef struct _papi_attach_option {
     int eventset;
     unsigned long tid;
 } PAPI_attach_option_t;
+```
+For **PAPI\_CPU**:
+```c
+typedef struct _papi_cpu_option {
+    int eventset;
+    unsigned int cpu_num;
+} PAPI_cpu_option_t;
 ```
 For **PAPI\_MULTIPLEX** and **PAPI\_DEF\_MPX\_USEC**:
 ```c
