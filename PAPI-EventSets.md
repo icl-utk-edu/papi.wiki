@@ -69,36 +69,36 @@ Hardware events can be added to an event set by calling the following low-level 
 
 In the following code example, the preset event, PAPI\_TOT\_INS is added to an event set:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
-	int main()
-	{
-	    int EventSet = PAPI_NULL;
-	    int retval;
+int main()
+{
+    int EventSet = PAPI_NULL;
+    int retval;
 	
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	
-	    /* Create an EventSet */ 
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Create an EventSet */ 
+    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Add Total Instructions Executed to our EventSet */
-	    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	        handle_error(retval);
-	}
- 
+    /* Add Total Instructions Executed to our EventSet */
+    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
+}
+```
 
 On success, both of these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -142,51 +142,51 @@ Hardware events in an event set can be started, read, added, and stopped by call
 
 The following is a code example of using PAPI\_start to start the counting of events in an event set, PAPI\_read to read the counters of the same event set into the array values, and PAPI\_stop to stop the counting of events in the event set:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c 
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	    
-	int main()
-	{
-	    int retval, EventSet = PAPI_NULL;
-	    long_long values[1];
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
+    long_long values[1];
 	
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
 	
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	
-	    /* Create the Event Set */
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Create the Event Set */
+    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Add Total Instructions Executed to our EventSet */
-	    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	        handle_error(retval);
+    /* Add Total Instructions Executed to our EventSet */
+    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Start counting */
-	    if (PAPI_start(EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Start counting */
+    if (PAPI_start(EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Do some computation here */
+    /* Do some computation here */
 	
-	    if (PAPI_read(EventSet, values) != PAPI_OK)
-	        handle_error(retval);
+    if (PAPI_read(EventSet, values) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Do some computation here */
+    /* Do some computation here */
 	
-	    if (PAPI_stop(EventSet, values) != PAPI_OK)
-	        handle_error(retval);
-	}
- 
+    if (PAPI_stop(EventSet, values) != PAPI_OK)
+        handle_error(retval);
+}
+``` 
 
 On success, these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -250,39 +250,39 @@ A hardware event and an array of hardware events can be removed from an event se
 
 In the following code example, PAPI\_remove\_event is used to remove the event, PAPI\_TOT\_INS, from an event set:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c 
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 
-	int main()
-	{
-	    int retval, EventSet = PAPI_NULL;
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
 	
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	
-	    /* Create an EventSet */ 
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Create an EventSet */ 
+    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Add Total Instructions Executed to our EventSet */
-	    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	        handle_error(retval);
+    /* Add Total Instructions Executed to our EventSet */
+    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Remove event */
-	    if (PAPI_remove_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	        handle_error(retval);
-	}
- 
+    /* Remove event */
+    if (PAPI_remove_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
+}
+```
 
 On success, these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -312,43 +312,43 @@ Note that the event set must be empty in order to use PAPI\_destroy\_eventset.
 
 In the following code example, PAPI\_cleanup\_eventset is used to empty all the events from an event set and PAPI\_destroy\_eventset is used to deallocate the memory associated with the empty event set:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c 
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	   
-	int main()
-	{
-	    int retval, EventSet = PAPI_NULL;
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
 	
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	
-	    /* Create the EventSet */ 
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Create the EventSet */ 
+    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Add Total Instructions Executed to our EventSet */
-	    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	        handle_error(retval);
+    /* Add Total Instructions Executed to our EventSet */
+    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Remove all events in the eventset */
-	    if (PAPI_cleanup_eventset(EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Remove all events in the eventset */
+    if (PAPI_cleanup_eventset(EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Free all memory and data structures, EventSet must be empty. */
-	    if (PAPI_destroy_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
-	}
- 
+    /* Free all memory and data structures, EventSet must be empty. */
+    if (PAPI_destroy_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
+}
+```
 
 On success, these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -386,49 +386,49 @@ The counting state of an Event Set can be obtained by calling the following low-
 
 In the following code example, PAPI\_state is used to return the counting state of an EventSet:
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
-	int main ()
-	{
-	    int retval, status = 0, EventSet = PAPI_NULL;
+int main ()
+{
+    int retval, status = 0, EventSet = PAPI_NULL;
 	
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT)
-	        handle_error(retval);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 	
-	    /* Create the EventSet */
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
+    /* Create the EventSet */
+    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Add Total Instructions Executed to our EventSet */
-	    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	        handle_error(retval);
+    /* Add Total Instructions Executed to our EventSet */
+    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+        handle_error(retval);
 	
-	    /* Start counting */
-	    if (PAPI_state(EventSet, &status) != PAPI_OK)
-	        handle_error(retval);
+    /* Start counting */
+    if (PAPI_state(EventSet, &status) != PAPI_OK)
+        handle_error(retval);
 	
-	    printf("State is now %d\n", status);
+    printf("State is now %d\n", status);
 	
-	    if (PAPI_start(EventSet) != PAPI_OK)
-	        handle_error(retval);
+    if (PAPI_start(EventSet) != PAPI_OK)
+        handle_error(retval);
 	
-	    if (PAPI_state(EventSet, &status) != PAPI_OK)
-	        handle_error(retval);
+    if (PAPI_state(EventSet, &status) != PAPI_OK)
+        handle_error(retval);
 	
-	    printf("State is now %d\n", status);
-	}
- 
+    printf("State is now %d\n", status);
+}
+```
 
 
 ### Output 
