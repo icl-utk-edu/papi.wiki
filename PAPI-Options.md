@@ -248,7 +248,7 @@ typedef struct _papi_component_option {
      unsigned int cpu:1;                   /* Supports specifying cpu number to use with event set */
      unsigned int inherit:1;               /* Supports child processes inheriting parents counters */
      unsigned int reserved_bits:19;
-   } PAPI_component_info_t;
+} PAPI_component_info_t;
 ```
 For **PAPI\_DATA\_ADDRESS** and **PAPI\_INSTR\_ADDRESS**:
 ```c
