@@ -68,190 +68,176 @@ Note that a number of options are available as separate entry points in both C a
 * PAPI_set_multiplex -- convert a standard event set to a multiplexed event set.
 
 The PAPI\_option\_t structure is actually a union of structures that provide specific information for each of the options defined in the table above. This union is defined as shown below:
-
-	 
-	typedef union {
-		PAPI_preload_info_t preload;
-		PAPI_debug_option_t debug;
-		PAPI_granularity_option_t granularity;
-		PAPI_granularity_option_t defgranularity;
-		PAPI_domain_option_t domain;
-		PAPI_domain_option_t defdomain;
-		PAPI_attach_option_t attach;
-		PAPI_multiplex_option_t multiplex;
-		PAPI_hw_info_t *hw_info;
-		PAPI_shlib_info_t *shlib_info;
-		PAPI_exe_info_t *exe_info;
-		PAPI_substrate_info_t *sub_info;
-		PAPI_addr_range_option_t addr;
-	} PAPI_option_t;
- 
+```c
+typedef union {
+    PAPI_preload_info_t preload;
+    PAPI_debug_option_t debug;
+    PAPI_granularity_option_t granularity;
+    PAPI_granularity_option_t defgranularity;
+    PAPI_domain_option_t domain;
+    PAPI_domain_option_t defdomain;
+    PAPI_attach_option_t attach;
+    PAPI_multiplex_option_t multiplex;
+    PAPI_hw_info_t *hw_info;
+    PAPI_shlib_info_t *shlib_info;
+    PAPI_exe_info_t *exe_info;
+    PAPI_substrate_info_t *sub_info;
+    PAPI_addr_range_option_t addr;
+} PAPI_option_t;
+```
 Each of these individual structures, as defined in **papi.h**, is shown below:
 
 For **PAPI\_PRELOAD**:
-
- 
-	typedef struct _papi_preload_option {
-		char lib_preload_env[PAPI_MAX_STR_LEN];   
-		char lib_preload_sep;
-		char lib_dir_env[PAPI_MAX_STR_LEN];
-		char lib_dir_sep;
-	} PAPI_preload_info_t;
- 
+```c
+typedef struct _papi_preload_option {
+    char lib_preload_env[PAPI_MAX_STR_LEN];   
+    char lib_preload_sep;
+    char lib_dir_env[PAPI_MAX_STR_LEN];
+    char lib_dir_sep;
+} PAPI_preload_info_t;
+```
 For **PAPI\_DEBUG**:
-
- 
-	typedef int (*PAPI_debug_handler_t) (int code);
-		
-		typedef struct _papi_debug_option {
-		int level;
-		PAPI_debug_handler_t handler;
-	} PAPI_debug_option_t;
- 
+```c
+typedef int (*PAPI_debug_handler_t) (int code);		
+typedef struct _papi_debug_option {
+    int level;
+    PAPI_debug_handler_t handler;
+} PAPI_debug_option_t;
+```
 For **PAPI\_DEFGRN** and **PAPI\_GRANUL**:
-
- 
-	typedef struct _papi_granularity_option {
-		int eventset;
-		int granularity;
-	} PAPI_granularity_option_t;
- 
+```c
+typedef struct _papi_granularity_option {
+    int eventset;
+    int granularity;
+} PAPI_granularity_option_t;
+``` 
 For **PAPI\_DEFDOM** and **PAPI\_DOMAIN**:
-
- 
-	typedef struct _papi_domain_option {
-		int eventset;
-		int domain;
-	} PAPI_domain_option_t;
- 
+```c
+typedef struct _papi_domain_option {
+    int eventset;
+    int domain;
+} PAPI_domain_option_t;
+``` 
 For **PAPI\_ATTACH** and **PAPI\_DETACH**:
-
- 
-	typedef struct _papi_attach_option {
-		int eventset;
-		unsigned long tid;
-	} PAPI_attach_option_t;
- 
+```c
+typedef struct _papi_attach_option {
+    int eventset;
+    unsigned long tid;
+} PAPI_attach_option_t;
+```
 For **PAPI\_MULTIPLEX** and **PAPI\_DEF\_MPX\_USEC**:
-
- 
-	typedef struct _papi_multiplex_option {
-		int eventset;
-		int us;
-		int flags;
-	} PAPI_multiplex_option_t;
- 
+```c
+typedef struct _papi_multiplex_option {
+    int eventset;
+    int us;
+    int flags;
+} PAPI_multiplex_option_t;
+ ```
 For **PAPI\_HWINFO**:
-
- 
-	typedef struct _papi_hw_info {
-		int ncpu;                 /* Number of CPU's in an SMP Node */
-		int nnodes;               /* Number of Nodes in the entire system */
-		int totalcpus;            /* Total number of CPU's in the entire system */
-		int vendor;               /* Vendor number of CPU */
-		char vendor_string[PAPI_MAX_STR_LEN];     /* Vendor string of CPU */
-		int model;                /* Model number of CPU */
-		char model_string[PAPI_MAX_STR_LEN];      /* Model string of CPU */
-		float revision;           /* Revision of CPU */
-		float mhz;                /* Cycle time of this CPU */
-		PAPI_mh_info_t mem_hierarchy;  /* PAPI memory heirarchy description */
-	} PAPI_hw_info_t;
- 
+```c
+typedef struct _papi_hw_info {
+    int ncpu;                 /* Number of CPU's in an SMP Node */
+    int nnodes;               /* Number of Nodes in the entire system */
+    int totalcpus;            /* Total number of CPU's in the entire system */
+    int vendor;               /* Vendor number of CPU */
+    char vendor_string[PAPI_MAX_STR_LEN];     /* Vendor string of CPU */
+    int model;                /* Model number of CPU */
+    char model_string[PAPI_MAX_STR_LEN];      /* Model string of CPU */
+    float revision;           /* Revision of CPU */
+    float mhz;                /* Cycle time of this CPU */
+    PAPI_mh_info_t mem_hierarchy;  /* PAPI memory heirarchy description */
+} PAPI_hw_info_t;
+```
 For **PAPI\_SHLIBINFO**:
-
- 
-	typedef struct _papi_shared_lib_info {
-		PAPI_address_map_t *map;
-		int count;
-	} PAPI_shlib_info_t;
- 
+```c
+typedef struct _papi_shared_lib_info {
+    PAPI_address_map_t *map;
+    int count;
+} PAPI_shlib_info_t;
+```
 For **PAPI\_EXEINFO**:
-
- 
-	typedef struct _papi_program_info {
-		char fullname[PAPI_HUGE_STR_LEN];  /* path+name */
-		PAPI_address_map_t address_info;
-	} PAPI_exe_info_t;
- 
+```c
+typedef struct _papi_program_info {
+    char fullname[PAPI_HUGE_STR_LEN];  /* path+name */
+    PAPI_address_map_t address_info;
+} PAPI_exe_info_t;
+``` 
 For both **PAPI\_SHLIBINFO** and **PAPI\_EXEINFO**:
-
- 
-	typedef struct _papi_address_map {
-		char name[PAPI_HUGE_STR_LEN];
-		caddr_t text_start;       /* Start address of program text segment */
-		caddr_t text_end;         /* End address of program text segment */
-		caddr_t data_start;       /* Start address of program data segment */
-		caddr_t data_end;         /* End address of program data segment */
-		caddr_t bss_start;        /* Start address of program bss segment */
-		caddr_t bss_end;          /* End address of program bss segment */
-	} PAPI_address_map_t;
- 
+```c
+typedef struct _papi_address_map {
+    char name[PAPI_HUGE_STR_LEN];
+    caddr_t text_start;       /* Start address of program text segment */
+    caddr_t text_end;         /* End address of program text segment */
+    caddr_t data_start;       /* Start address of program data segment */
+    caddr_t data_end;         /* End address of program data segment */
+    caddr_t bss_start;        /* Start address of program bss segment */
+    caddr_t bss_end;          /* End address of program bss segment */
+} PAPI_address_map_t;
+``` 
 For **PAPI\_SUBSTRATEINFO**:
-
- 
-	typedef struct _papi_substrate_option {
-		char name[PAPI_MAX_STR_LEN];    /* Name of the substrate we're using,
-		                                usually CVS RCS Id */
-		char version[PAPI_MIN_STR_LEN]; /* Version of this substrate,
-		                                usually CVS Revision */
-		char support_version[PAPI_MIN_STR_LEN]; /* Version of the support library */
-		char kernel_version[PAPI_MIN_STR_LEN];  /* Version of the kernel PMC
-		                                        support driver */
-		int num_cntrs;          /* Number of hardware counters substrate supports */
-		int num_mpx_cntrs;      /* Number of multiplexed counters the substrate or
-		                        PAPI supports */
-		int num_preset_events;   /* Number of preset events the substrate supports */
-		int num_native_events;   /* Number of native events the substrate supports */
-		int default_domain;      /* The default domain when this substrate is used */
-		int available_domains;   /* Available domains */ 
-		int default_granularity; /* Default granularity when this substrate is used */
-		int available_granularities; /* Available granularities */
-		int multiplex_timer_sig;     /* Signal number used by the multiplex timer,
-		                             0 if not */
-		int multiplex_timer_num;     /* Number of the itimer or POSIX 1 timer used
-		                             by the multiplex timer */
-		int multiplex_timer_us;      /* uS between switching of sets */
-		int hardware_intr_sig;     /* Signal used by hardware to deliver PMC events */
-		int opcode_match_width;    /* Width of opcode matcher if exists, 0 if not */
-		int reserved_ints[4];
-		unsigned int hardware_intr:1; /* hw overflow intr, does not need to be
-		                              emulated in software*/
-		unsigned int precise_intr:1;  /* Performance interrupts happen precisely */
-		unsigned int posix1b_timers:1;  /* Using POSIX 1b interval timers
-		                               (timer_create) instead of setitimer */
-		unsigned int kernel_profile:1;   /* Has kernel profiling support (buffered
-		                                interrupts or sprofil-like) */
-		unsigned int kernel_multiplex:1; /* In kernel multiplexing */
-		unsigned int data_address_range:1; /* Supports data address range limiting */
-		unsigned int instr_address_range:1; /* Supports instruction address range
-		                                    limiting */
-		unsigned int fast_counter_read:1;   /* Supports user level PMC read
-		                                    instruction */
-		unsigned int fast_real_timer:1;     /* Supports a fast real timer */
-		unsigned int fast_virtual_timer:1;  /* Supports a fast virtual timer */
-		unsigned int attach:1;		     /* Supports attach */
-		unsigned int attach_must_ptrace:1;  /* Attach must first ptrace and 
-		                                    stop the thread/process*/
-		unsigned int edge_detect:1;         /* Supports edge detection on events */
-		unsigned int invert:1;              /* Supports invert detection on events */
-		unsigned int profile_ear:1;         /* Supports data/instr/tlb miss
-		                                    address sampling */
-		unsigned int grouped_cntrs:1;   /* Underlying hardware uses counter groups */
-		unsigned int reserved_bits:16;
-	} PAPI_substrate_info_t;
- 
+```c
+typedef struct _papi_substrate_option {
+    char name[PAPI_MAX_STR_LEN];    /* Name of the substrate we're using,
+		                    usually CVS RCS Id */
+    char version[PAPI_MIN_STR_LEN]; /* Version of this substrate,
+		                    usually CVS Revision */
+    char support_version[PAPI_MIN_STR_LEN]; /* Version of the support library */
+    char kernel_version[PAPI_MIN_STR_LEN];  /* Version of the kernel PMC
+		                            support driver */
+    int num_cntrs;          /* Number of hardware counters substrate supports */
+    int num_mpx_cntrs;      /* Number of multiplexed counters the substrate or
+		            PAPI supports */
+    int num_preset_events;   /* Number of preset events the substrate supports */
+    int num_native_events;   /* Number of native events the substrate supports */
+    int default_domain;      /* The default domain when this substrate is used */
+    int available_domains;   /* Available domains */ 
+    int default_granularity; /* Default granularity when this substrate is used */
+    int available_granularities; /* Available granularities */
+    int multiplex_timer_sig;     /* Signal number used by the multiplex timer,
+		                 0 if not */
+    int multiplex_timer_num;     /* Number of the itimer or POSIX 1 timer used
+		                 by the multiplex timer */
+    int multiplex_timer_us;      /* uS between switching of sets */
+    int hardware_intr_sig;     /* Signal used by hardware to deliver PMC events */
+    int opcode_match_width;    /* Width of opcode matcher if exists, 0 if not */
+    int reserved_ints[4];
+    unsigned int hardware_intr:1; /* hw overflow intr, does not need to be
+		                  emulated in software*/
+    unsigned int precise_intr:1;  /* Performance interrupts happen precisely */
+    unsigned int posix1b_timers:1;  /* Using POSIX 1b interval timers
+		                    (timer_create) instead of setitimer */
+    unsigned int kernel_profile:1;   /* Has kernel profiling support (buffered
+		                     interrupts or sprofil-like) */
+    unsigned int kernel_multiplex:1; /* In kernel multiplexing */
+    unsigned int data_address_range:1; /* Supports data address range limiting */
+    unsigned int instr_address_range:1; /* Supports instruction address range
+		                        limiting */
+    unsigned int fast_counter_read:1;   /* Supports user level PMC read
+		                        instruction */
+    unsigned int fast_real_timer:1;     /* Supports a fast real timer */
+    unsigned int fast_virtual_timer:1;  /* Supports a fast virtual timer */
+    unsigned int attach:1;		/* Supports attach */
+    unsigned int attach_must_ptrace:1;  /* Attach must first ptrace and 
+		                        stop the thread/process*/
+    unsigned int edge_detect:1;         /* Supports edge detection on events */
+    unsigned int invert:1;              /* Supports invert detection on events */
+    unsigned int profile_ear:1;         /* Supports data/instr/tlb miss
+		                        address sampling */
+    unsigned int grouped_cntrs:1;   /* Underlying hardware uses counter groups */
+    unsigned int reserved_bits:16;
+} PAPI_substrate_info_t;
+```
 For **PAPI\_DATA\_ADDRESS** and **PAPI\_INSTR\_ADDRESS**:
-
- 
-	/* address range specification for range restricted counting */
-	typedef struct _papi_addr_range_option { /* if both are zero, range disabled */
-		int eventset;           /* eventset to restrict */
-		caddr_t start;          /* user requested start address of address range */
-		caddr_t end;            /* user requested end address of an address range */
-		int start_off;          /* hardware specified offset from start address */
-		int end_off;            /* hardware specified offset from end address */
-	} PAPI_addr_range_option_t;
- 
+```c
+/* address range specification for range restricted counting */
+typedef struct _papi_addr_range_option { /* if both are zero, range disabled */
+	int eventset;           /* eventset to restrict */
+	caddr_t start;          /* user requested start address of address range */
+	caddr_t end;            /* user requested end address of an address range */
+	int start_off;          /* hardware specified offset from start address */
+	int end_off;            /* hardware specified offset from end address */
+} PAPI_addr_range_option_t;
+```` 
 The file, **papi.h**, contains current definitions for the structures unioned in the PAPI_option_t structure. Users should refer to **papi.h** for specifics on the use of fields in these structures.
 
 In the following code example, PAPI\_get\_opt is used to acquire the option, PAPI\_MAX\_HWCTRS, of an event set and PAPI\_set\_opt is used to set the option, PAPI\_DOMAIN, to the same event set:
