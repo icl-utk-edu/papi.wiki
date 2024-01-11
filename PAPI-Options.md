@@ -149,14 +149,27 @@ For **PAPI\_MULTIPLEX** and **PAPI\_DEF\_MPX\_USEC**:
 ```c
 typedef struct _papi_multiplex_option {
     int eventset;
-    int us;
+    int ns;
     int flags;
 } PAPI_multiplex_option_t;
- ```
+```
+For **PAPI\_ITIMER:
+```c
+typedef struct _papi_itimer_option {
+    int itimer_num;
+    itimer_sig;
+    int ns;
+    int flags;
+} PAPI_itimer_option_t;
+```
+
 For **PAPI\_HWINFO**:
 ```c
 typedef struct _papi_hw_info {
     int ncpu;                 /* Number of CPU's in an SMP Node */
+    int threads;              /* Number of hdw threads per core */
+    int cores;                /* Number of cores per socket */
+    int sockets;              /* Number of sockets */
     int nnodes;               /* Number of Nodes in the entire system */
     int totalcpus;            /* Total number of CPU's in the entire system */
     int vendor;               /* Vendor number of CPU */
@@ -164,8 +177,21 @@ typedef struct _papi_hw_info {
     int model;                /* Model number of CPU */
     char model_string[PAPI_MAX_STR_LEN];      /* Model string of CPU */
     float revision;           /* Revision of CPU */
-    float mhz;                /* Cycle time of this CPU */
+    int cpuid_family;         /* cpuid family */
+    int cpuid_model;          /* cpuid_model */
+    int cpuid_stepping;       /*cpuid stepping */
+
+    int cpu_max_mhz;          /* Maximum supported CPU speed */
+    int cpu_min_mhz;          /* Minimum supported CPU speed */
+    
     PAPI_mh_info_t mem_hierarchy;  /* PAPI memory heirarchy description */
+    int virtualized;               /* Running in virtual machine */
+    char virtual_vendor_string[PAPI_MAX_STR_LEN]; 
+                                   /* Vendor for virtual machine */
+    char virtual_vendor_version[PAPI_MAX_STR_LEN];
+                                   /* Version of virtual machine */
+    int reserved[8];
+
 } PAPI_hw_info_t;
 ```
 For **PAPI\_SHLIBINFO**:
@@ -182,70 +208,59 @@ typedef struct _papi_program_info {
     PAPI_address_map_t address_info;
 } PAPI_exe_info_t;
 ``` 
-For both **PAPI\_SHLIBINFO** and **PAPI\_EXEINFO**:
+For both **PAPI\_ADDRESS**:
 ```c
 typedef struct _papi_address_map {
     char name[PAPI_HUGE_STR_LEN];
-    caddr_t text_start;       /* Start address of program text segment */
-    caddr_t text_end;         /* End address of program text segment */
-    caddr_t data_start;       /* Start address of program data segment */
-    caddr_t data_end;         /* End address of program data segment */
-    caddr_t bss_start;        /* Start address of program bss segment */
-    caddr_t bss_end;          /* End address of program bss segment */
+    vptr_t text_start;       /* Start address of program text segment */
+    vptr_t text_end;         /* End address of program text segment */
+    vptr_t data_start;       /* Start address of program data segment */
+    vptr_t data_end;         /* End address of program data segment */
+    vptr_t bss_start;        /* Start address of program bss segment */
+    vptr_t bss_end;          /* End address of program bss segment */
 } PAPI_address_map_t;
 ``` 
-For **PAPI\_SUBSTRATEINFO**:
+For **PAPI\_COMPONENT**:
 ```c
-typedef struct _papi_substrate_option {
-    char name[PAPI_MAX_STR_LEN];    /* Name of the substrate we're using,
-		                    usually CVS RCS Id */
-    char version[PAPI_MIN_STR_LEN]; /* Version of this substrate,
-		                    usually CVS Revision */
-    char support_version[PAPI_MIN_STR_LEN]; /* Version of the support library */
-    char kernel_version[PAPI_MIN_STR_LEN];  /* Version of the kernel PMC
-		                            support driver */
-    int num_cntrs;          /* Number of hardware counters substrate supports */
-    int num_mpx_cntrs;      /* Number of multiplexed counters the substrate or
-		            PAPI supports */
-    int num_preset_events;   /* Number of preset events the substrate supports */
-    int num_native_events;   /* Number of native events the substrate supports */
-    int default_domain;      /* The default domain when this substrate is used */
-    int available_domains;   /* Available domains */ 
-    int default_granularity; /* Default granularity when this substrate is used */
-    int available_granularities; /* Available granularities */
-    int multiplex_timer_sig;     /* Signal number used by the multiplex timer,
-		                 0 if not */
-    int multiplex_timer_num;     /* Number of the itimer or POSIX 1 timer used
-		                 by the multiplex timer */
-    int multiplex_timer_us;      /* uS between switching of sets */
-    int hardware_intr_sig;     /* Signal used by hardware to deliver PMC events */
-    int opcode_match_width;    /* Width of opcode matcher if exists, 0 if not */
-    int reserved_ints[4];
-    unsigned int hardware_intr:1; /* hw overflow intr, does not need to be
-		                  emulated in software*/
-    unsigned int precise_intr:1;  /* Performance interrupts happen precisely */
-    unsigned int posix1b_timers:1;  /* Using POSIX 1b interval timers
-		                    (timer_create) instead of setitimer */
-    unsigned int kernel_profile:1;   /* Has kernel profiling support (buffered
-		                     interrupts or sprofil-like) */
-    unsigned int kernel_multiplex:1; /* In kernel multiplexing */
-    unsigned int data_address_range:1; /* Supports data address range limiting */
-    unsigned int instr_address_range:1; /* Supports instruction address range
-		                        limiting */
-    unsigned int fast_counter_read:1;   /* Supports user level PMC read
-		                        instruction */
-    unsigned int fast_real_timer:1;     /* Supports a fast real timer */
-    unsigned int fast_virtual_timer:1;  /* Supports a fast virtual timer */
-    unsigned int attach:1;		/* Supports attach */
-    unsigned int attach_must_ptrace:1;  /* Attach must first ptrace and 
-		                        stop the thread/process*/
-    unsigned int edge_detect:1;         /* Supports edge detection on events */
-    unsigned int invert:1;              /* Supports invert detection on events */
-    unsigned int profile_ear:1;         /* Supports data/instr/tlb miss
-		                        address sampling */
-    unsigned int grouped_cntrs:1;   /* Underlying hardware uses counter groups */
-    unsigned int reserved_bits:16;
-} PAPI_substrate_info_t;
+typedef struct _papi_component_option {
+     char name[PAPI_MAX_STR_LEN];            /* Name of the component we're using */
+     char short_name[PAPI_MIN_STR_LEN];      /* Short name of component,
+					     to be prepended to event names */
+     char description[PAPI_MAX_STR_LEN];     /* Description of the component */
+     char version[PAPI_MIN_STR_LEN];         /* Version of this component */
+     char support_version[PAPI_MIN_STR_LEN]; /* Version of the support library */
+     char kernel_version[PAPI_MIN_STR_LEN];  /* Version of the kernel PMC support driver */
+     char disabled_reason[PAPI_HUGE_STR_LEN]; /* Reason for failure of initialization */
+     int disabled;   /* 0 if enabled, otherwise error code from initialization */
+     int initialized;                        /* Component is ready to use */
+     int CmpIdx;				/* Index into the vector array for this component; set at init time */
+     int num_cntrs;               /* Number of hardware counters the component supports */
+     int num_mpx_cntrs;           /* Number of hardware counters the component or PAPI can multiplex supports */
+     int num_preset_events;       /* Number of preset events the component supports */
+     int num_native_events;       /* Number of native events the component supports */
+     int default_domain;          /* The default domain when this component is used */
+     int available_domains;       /* Available domains */ 
+     int default_granularity;     /* The default granularity when this component is used */
+     int available_granularities; /* Available granularities */
+     int hardware_intr_sig;       /* Signal used by hardware to deliver PMC events */
+     int component_type;          /* Type of component */
+     char *pmu_names[PAPI_PMU_MAX];         /* list of pmu names supported by this component */
+     int reserved[8];             /* */
+     unsigned int hardware_intr:1;         /* hw overflow intr, does not need to be emulated in software*/
+     unsigned int precise_intr:1;          /* Performance interrupts happen precisely */
+     unsigned int posix1b_timers:1;        /* Using POSIX 1b interval timers (timer_create) instead of setitimer */
+     unsigned int kernel_profile:1;        /* Has kernel profiling support (buffered interrupts or sprofil-like) */
+     unsigned int kernel_multiplex:1;      /* In kernel multiplexing */
+     unsigned int fast_counter_read:1;     /* Supports a user level PMC read instruction */
+     unsigned int fast_real_timer:1;       /* Supports a fast real timer */
+     unsigned int fast_virtual_timer:1;    /* Supports a fast virtual timer */
+     unsigned int attach:1;                /* Supports attach */
+     unsigned int attach_must_ptrace:1;	   /* Attach must first ptrace and stop the thread/process*/
+     unsigned int cntr_umasks:1;           /* counters have unit masks */
+     unsigned int cpu:1;                   /* Supports specifying cpu number to use with event set */
+     unsigned int inherit:1;               /* Supports child processes inheriting parents counters */
+     unsigned int reserved_bits:19;
+   } PAPI_component_info_t;
 ```
 For **PAPI\_DATA\_ADDRESS** and **PAPI\_INSTR\_ADDRESS**:
 ```c
