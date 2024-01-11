@@ -57,15 +57,15 @@ The options of the PAPI library or a specific event set can be obtained and set 
 
 Note that a number of options are available as separate entry points in both C and Fortran. This can make calling sequences simpler. Calls that are simply wrappers to **PAPI\_get\_opt** and **PAPI\_set\_opt** are listed below:
 
-PAPI_get_executable_info	Get the executable’s address space information.
-PAPI_get_hardware_info	Get information about the system hardware.
-PAPI_get_multiplex	Get the multiplexing status of specified event set.
-PAPI_get_shared_lib_info	Get information about the shared libraries used by the process.
-PAPI_get_substrate_info	Get information about the substrate features.
-PAPI_set_debug	Set the current debug level for PAPI.
-PAPI_set_domain	Set the default execution domain for new event sets.
-PAPI_set_granularity	Get/Set the default granularity for new event sets.
-PAPI_set_multiplex	Convert a standard event set to a multiplexed event set.
+* PAPI_get_executable_info -- get the executable’s address space information.
+* PAPI_get_hardware_info -- get information about the system hardware.
+* PAPI_get_multiplex -- get the multiplexing status of specified event set.
+* PAPI_get_shared_lib_info -- get information about the shared libraries used by the process.
+* PAPI_get_substrate_info -- get information about the substrate features.
+* PAPI_set_debug -- set the current debug level for PAPI.
+* PAPI_set_domain -- set the default execution domain for new event sets.
+* PAPI_set_granularity -- get/Set the default granularity for new event sets.
+* PAPI_set_multiplex -- convert a standard event set to a multiplexed event set.
 
 The PAPI\_option\_t structure is actually a union of structures that provide specific information for each of the options defined in the table above. This union is defined as shown below:
 
@@ -256,46 +256,57 @@ The file, **papi.h**, contains current definitions for the structures unioned in
 
 In the following code example, PAPI\_get\_opt is used to acquire the option, PAPI\_MAX\_HWCTRS, of an event set and PAPI\_set\_opt is used to set the option, PAPI\_DOMAIN, to the same event set:
 
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
+
+int main()
+{
+    int num, retval, EventSet = PAPI_NULL;
+    PAPI_option_t options;
  
-	#include <papi.h>
-	#include <stdio.h>
-	 
-	main()
-	{
-	int num, retval, EventSet = PAPI_NULL;
-	PAPI_option_t options;
-	 
-	/* Initialize the PAPI library */
-	retval = PAPI_library_init(PAPI_VER_CURRENT);
-	 
-	if (retval != PAPI_VER_CURRENT) {
-	  fprintf(stderr, "PAPI library init error!\n");
-	  exit(1);
-	}
-	 
-	if ((num = PAPI_get_opt(PAPI_MAX_HWCTRS,NULL)) <= 0)
-	  handle_error();
-	 
-	printf("This machine has %d counters.0,num);
-	 
-	if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	  handle_error();
-	 
-	/* Set the domain of this EventSet
-	   to counter user and kernel modes for this
-	   process */
-	        
-	memset(&options,0x0,sizeof(options));
-	 
-	options.domain.eventset = EventSet;
-	options.domain.domain = PAPI_DOM_ALL;
-	if (PAPI_set_opt(PAPI_DOMAIN, &options) != PAPI_OK)
-	  handle_error();
-	}
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT); 
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
+   
+    retval = PAPI_get_opt(PAPI_MAX_HWCTRS,NULL);
+    if (retval  < 0)
+        handle_error(retval);
  
+    printf("This machine has %d counters.\n", retval);
+
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+  
+    /* Fill memory at options address */    
+    memset(&options,0x0,sizeof(options));
+
+    /* Must set componen index */
+    retval = PAPI_assign_eventset_component(EventSet, 0); 
+    if (retval != PAPI_OK)
+        handle_error(retval);    
+
+    options.domain.eventset = EventSet;
+    options.domain.domain = PAPI_DOM_ALL;
+ 
+    retval = PAPI_set_opt(PAPI_DOMAIN, &options);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+}
+``` 
 ### Possible output (varies on different platforms):
  
-	This machine has 4 counters.
+	This machine has 5 counters.
  
 On success, these functions return PAPI_OK and on error, a non-zero error code is returned.
 
