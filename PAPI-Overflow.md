@@ -34,10 +34,6 @@ In the following code example, **PAPI\_overflow** is used to mark PAPI\_TOT\_INS
 #include <papi.h>
 #include <stdio.h>
 #include <stdlib.h>
-	
-#include <papi.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 /* total overflows, for handler function */
 int total = 0;  
