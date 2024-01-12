@@ -28,7 +28,7 @@ This function should be called only once, after PAPI\_library\_init and before a
 The identifier of the current thread can be obtained by calling the following low-level function:
 
 #### C:
-	unsigned long *PAPI_thread_id();
+	unsigned long PAPI_thread_id(void);
 
 #### Fortran:
 	PAPIF_thread_id(check)
