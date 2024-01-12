@@ -181,13 +181,15 @@ int main()
         handle_error(retval);
 	
     /* Do some computation here */
-	
-    if (PAPI_read(EventSet, values) != PAPI_OK)
+
+    retval = PAPI_read(EventSet, values);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Do some computation here */
-	
-    if (PAPI_stop(EventSet, values) != PAPI_OK)
+
+    retval = PAPI_stop(EventSet, values);
+    if (retval != PAPI_OK)
         handle_error(retval);
 }
 ``` 
@@ -336,20 +338,24 @@ int main()
     if (retval != PAPI_VER_CURRENT)
         handle_error(retval);
 	
-    /* Create the EventSet */ 
-    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+    /* Create the EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Add Total Instructions Executed to our EventSet */
-    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Remove all events in the eventset */
-    if (PAPI_cleanup_eventset(EventSet) != PAPI_OK)
+    retval = PAPI_cleanup_eventset(EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Free all memory and data structures, EventSet must be empty. */
-    if (PAPI_destroy_eventset(&EventSet) != PAPI_OK)
+    retval = PAPI_destroy_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 }
 ```
