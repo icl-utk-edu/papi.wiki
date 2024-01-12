@@ -22,39 +22,47 @@ Real time can be acquired in clock cycles and microseconds by calling the follow
 Both of these functions return the total real time passed since some arbitrary starting point and are equivalent to wall clock time. Also, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform.
 
 In the following code example, **PAPI\_get\_real\_cyc** and **PAPI\_get\_real\_usec** are used to obtain the real time it takes to create an event set in clock cycles and microseconds, respectively:
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 		
-	int main()
-	{
-	    long_long start_cycles, end_cycles, start_usec, end_usec;
-	    int EventSet = PAPI_NULL;
-		    
-	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	        exit(1);
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
+    long_long start_cycles, end_cycles, start_usec, end_usec;
+
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 			
-	    /* Gets the starting time in clock cycles */
-	    start_cycles = PAPI_get_real_cyc();
+    /* Gets the starting time in clock cycles */
+    start_cycles = PAPI_get_real_cyc();
 			
-	    /* Gets the starting time in microseconds */
-	    start_usec = PAPI_get_real_usec();
+    /* Gets the starting time in microseconds */
+    start_usec = PAPI_get_real_usec();
 			
-	    /*Create an EventSet */
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        exit(1);
-	    /* Gets the ending time in clock cycles */
-	    end_cycles = PAPI_get_real_cyc();
+    /*Create an EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+
+    /* Gets the ending time in clock cycles */
+    end_cycles = PAPI_get_real_cyc();
 			
-	    /* Gets the ending time in microseconds */
-	    end_usec = PAPI_get_real_usec();
+    /* Gets the ending time in microseconds */
+    end_usec = PAPI_get_real_usec();
 			
-	    printf("Wall clock cycles: %lld\n", end_cycles - start_cycles);
-	    printf("Wall clock time in microseconds: %lld\n", end_usec - start_usec); 
-	}
- 
+    printf("Wall clock cycles: %lld\n", end_cycles - start_cycles);
+    printf("Wall clock time in microseconds: %lld\n", end_usec - start_usec); 
+}
+```
 ### Possible Output
  
 	Wall clock cycles: 100173
@@ -76,39 +84,47 @@ Virtual time can be acquired in clock cycles and microseconds by calling the fol
 Both of these functions return the total number of virtual units from some arbitrary starting point. Virtual units accrue every time a process is running in user-mode. Like the real time counters, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform. However, the resolution can be as bad as 1/Hz as defined by the operating system on some platforms.
 
 In the following code example, **PAPI\_get\_virt\_cyc** and **PAPI\_get\_virt\_usec** are used to obtain the virtual time it takes to create an event set in clock cycles and microseconds, respectively:
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
- 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 		
-	int main()
-	{
-	    long_long start_cycles, end_cycles, start_usec, end_usec;
-	    int EventSet = PAPI_NULL;
-		    
-	    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-	        exit(1);
+int main()
+{
+    int retval, EventSet = PAPI_NULL;
+    long_long start_cycles, end_cycles, start_usec, end_usec;
+
+    retval =  PAPI_library_init(PAPI_VER_CURRENT);   
+    if (retval != PAPI_VER_CURRENT)
+	handle_error(retval);
 			
-	    /* Gets the starting time in clock cycles */
-	    start_cycles = PAPI_get_virt_cyc();
+    /* Gets the starting time in clock cycles */
+    start_cycles = PAPI_get_virt_cyc();
 			
-	    /* Gets the starting time in microseconds */
-	    start_usec = PAPI_get_virt_usec();
+    /* Gets the starting time in microseconds */
+    start_usec = PAPI_get_virt_usec();
 			
-	    /*Create an EventSet */
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        exit(1);
-	    /* Gets the ending time in clock cycles */
-	    end_cycles = PAPI_get_virt_cyc();
+    /*Create an EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
+	handle_error(retval);
+
+    /* Gets the ending time in clock cycles */
+    end_cycles = PAPI_get_virt_cyc();
 			
-	    /* Gets the ending time in microseconds */
-	    end_usec = PAPI_get_virt_usec();
+    /* Gets the ending time in microseconds */
+    end_usec = PAPI_get_virt_usec();
 			
-	    printf("Virtual clock cycles: %lld\n", end_cycles - start_cycles);
-	    printf("Virtual clock time in microseconds: %lld\n", end_usec - start_usec); 
-	}
- 
+    printf("Virtual clock cycles: %lld\n", end_cycles - start_cycles);
+    printf("Virtual clock time in microseconds: %lld\n", end_usec - start_usec); 
+}
+``` 
 ### Possible Output
  
 	Virtual clock cycles: 715408
