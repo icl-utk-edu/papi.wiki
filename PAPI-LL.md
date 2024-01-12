@@ -107,7 +107,6 @@ void do_flops( int n )
     for ( i = 0; i < n; i++ ) { 
         c += a * b;
     }   
-//      dummy( ( void * ) &c );
 }
 
 int main()
