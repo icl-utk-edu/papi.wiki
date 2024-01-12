@@ -1,11 +1,11 @@
-* [High Level API](#markdown-header-high-level-api)
-* [High Level Functions](#markdown-header-high-level-functions)
-* [Recording Performance Events](#markdown-header-recording-performance-events)
-	* [Measurement Run](#markdown-header-measurement-run)
-	* [Possible Output File](#markdown-header-possible-output-file)
-	* [Enhanced Output](#markdown-header-enhanced-output)
-	* [Multiplexing Support](#markdown-header-multiplexing-support)
-* [Overview of Environment Variables](#markdown-header-overview-of-environment-variables)
+* [High Level API](#high-level-api)
+* [High Level Functions](#high-level-functions)
+* [Recording Performance Events](#recording-performance-events)
+	* [Measurement Run](#measurement-run)
+	* [Possible Output File](#possible-output-file)
+	* [Enhanced Output](#enhanced-output)
+	* [Multiplexing Support](#multiplexing-support)
+* [Overview of Environment Variables](#overview-of-environment-variables)
 
 ***
 # High Level API
