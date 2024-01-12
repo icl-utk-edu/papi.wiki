@@ -69,23 +69,21 @@ int main()
 
 ### Fortran:
 ```fortran
-#include "fpapi.h"
-
+#include "fpapi.h"    
       program main
-      integer retval
+          integer retval
 
-      call PAPIf_hl_region_begin("computation", retval)
-      if ( retval .NE. PAPI_OK ) then
-         write (*,*) "PAPIf_hl_region_begin failed!"
-      end if
+          call PAPIf_hl_region_begin("computation", retval)
+          if ( retval .NE. PAPI_OK ) then
+              write (*,*) "PAPIf_hl_region_begin failed!"
+          end if
 
-      !do some computation here
+          !do some computation here
 
-      call PAPIf_hl_region_end("computation", retval)
-      if ( retval .NE. PAPI_OK ) then
-         write (*,*) "PAPIf_hl_region_end failed!"
-      end if
-      
+          call PAPIf_hl_region_end("computation", retval)
+          if ( retval .NE. PAPI_OK ) then
+              write (*,*) "PAPIf_hl_region_end failed!"
+          end if
       end program main
 ```
 **Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside of a region. However, the name argument must match the corresponding region name. It should also be noted, that a marked region is thread-local and therefore has to be in the same thread. If the programmer wants to mix high-level and low-level API calls, he must call PAPI_hl_stop() if low-level calls are used after a marked region.
