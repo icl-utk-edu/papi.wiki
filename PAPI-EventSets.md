@@ -90,12 +90,14 @@ int main()
     if (retval != PAPI_VER_CURRENT)
         handle_error(retval);
 	
-    /* Create an EventSet */ 
-    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+    /* Create an EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Add Total Instructions Executed to our EventSet */
-    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 }
 ```
