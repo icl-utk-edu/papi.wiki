@@ -217,9 +217,9 @@ The hardware event counts in an event set can be reset to zero by calling the fo
 
 For example, the EventSet in the code example of the previous section could have been reset to zero by adding the following lines:
 
- 
-	if (PAPI_reset(EventSet) != PAPI_OK)
-	  handle_error(1);
+	retval = PAPI_reset(EventSet);      
+	if (retval != PAPI_OK)
+	  handle_error(retval);
 
  
 On success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
@@ -276,16 +276,19 @@ int main()
     if (retval != PAPI_VER_CURRENT)
         handle_error(retval);
 	
-    /* Create an EventSet */ 
-    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+    /* Create an EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Add Total Instructions Executed to our EventSet */
-    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Remove event */
-    if (PAPI_remove_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_remove_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 }
 ```
@@ -417,23 +420,28 @@ int main ()
         handle_error(retval);
 	
     /* Create the EventSet */
-    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Add Total Instructions Executed to our EventSet */
-    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Start counting */
-    if (PAPI_state(EventSet, &status) != PAPI_OK)
+    retval = PAPI_state(EventSet, &status);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     printf("State is now %d\n", status);
-	
-    if (PAPI_start(EventSet) != PAPI_OK)
+
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
-	
-    if (PAPI_state(EventSet, &status) != PAPI_OK)
+
+    retval = PAPI_state(EventSet, &status);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     printf("State is now %d\n", status);
