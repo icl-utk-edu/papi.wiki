@@ -42,59 +42,67 @@ The defined bit values for the flags variable are shown in the table below:
 For a more extensive description of the parameters in the PAPI\_profil call, see the PAPI\_profil man page.
 
 In the following code example, PAPI\_profil is used to generate a PC histogram:
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-	#include <papi.h>
-	#include <stdio.h>
-	#include <stdlib.h>
-	#include <string.h>
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 
-	void handle_error (int retval)
-	{
-	    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
-	    exit(1);
-	}
+int main()
+{
+    int retval;
+    int EventSet = PAPI_NULL;
+    unsigned long start, end, length;
+    const PAPI_exe_info_t *prginfo = NULL;
+    unsigned short *profbuf;
+		
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT & retval > 0)
+        handle_error(retval);
 
-	int main()
-	{
-	    int retval;
-	    int EventSet = PAPI_NULL;
-	    unsigned long start, end, length;
-	    const PAPI_exe_info_t *prginfo = NULL;
-	    unsigned short *profbuf;
+    /* Check for possible failures */	
+    if (retval < 0)
+	handle_error(retval);
+
+    prginfo = PAPI_get_executable_info();
+    if (prginfo == NULL)
+	 handle_error(-1);
 		
-	    /* Initialize the PAPI library */
-	    retval = PAPI_library_init(PAPI_VER_CURRENT);
-	    if (retval != PAPI_VER_CURRENT & retval > 0)
-	        handle_error(retval);
+    start = (unsigned long)prginfo->address_info.text_start;
+    end = (unsigned long)prginfo->address_info.text_end;
+    length = end - start;
 		
-	    if (retval < 0)
-	        handle_error(retval);
+    profbuf = (unsigned short *)malloc(length*sizeof(unsigned short));
+    if (profbuf == NULL)
+        handle_error(-1);
 		
-	    if ((prginfo = PAPI_get_executable_info()) == NULL)
-	        handle_error(retval);
+    memset(profbuf,0x00,length*sizeof(unsigned short));
+
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 		
-	    start = (unsigned long)prginfo->address_info.text_start;
-	    end = (unsigned long)prginfo->address_info.text_end;
-	    length = end - start;
+    /* Add Total FP Instructions Executed to our EventSet */
+    retval = PAPI_add_event(EventSet, PAPI_FP_INS);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+
+    /* Generate PC histogram */
+    retval = PAPI_profil(profbuf, length, &start, 65536, EventSet, PAPI_FP_INS,
+                         1000000, PAPI_PROFIL_POSIX | PAPI_PROFIL_BUCKET_16);
+    if (retval != PAPI_OK)
+	handle_error(retval);
 		
-	    profbuf = (unsigned short *)malloc(length*sizeof(unsigned short));
-		
-	    if (profbuf == NULL)
-	        handle_error(retval);
-		
-	    memset(profbuf,0x00,length*sizeof(unsigned short));
-		
-	    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	        handle_error(retval);
-		
-	    /* Add Total FP Instructions Executed to our EventSet */
-	    if (PAPI_add_event(EventSet, PAPI_FP_INS) != PAPI_OK)
-	        handle_error(retval);
-		
-	    if (PAPI_profil(profbuf, length, &start, 65536, EventSet, PAPI_FP_INS, 1000000, PAPI_PROFIL_POSIX | PAPI_PROFIL_BUCKET_16) != PAPI_OK)
-	        handle_error(retval);
-		
-	    /* Start counting */
-	    if (PAPI_start(EventSet) != PAPI_OK)
-	        handle_error(retval);
-	}
+    /* Start counting */
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+}
+```
