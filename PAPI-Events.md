@@ -38,16 +38,19 @@ int main()
 	
     /* Create an EventSet */
     retval = PAPI_create_eventset(&EventSet);
-    if (retval != PAPI_OK) handle_error(retval);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	
     /* Find the first available native event */
     native = PAPI_NATIVE_MASK | 0;
     retval = PAPI_enum_event(&native, PAPI_ENUM_FIRST);
-    if (retval != PAPI_OK) handle_error(retval);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	
     /* Add it to the eventset */
     retval = PAPI_add_event(EventSet, native);
-    if (retval != PAPI_OK) handle_error(retval);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	
     /* Exit successfully */
     printf("Success!\n");
@@ -123,18 +126,14 @@ int main()
         handle_error(retval);
 	    
     /* Check to see if the preset, PAPI_TOT_INS, exists */
-    retval = PAPI_query_event( PAPI_TOT_INS );
-    if (retval != PAPI_OK) {
-        fprintf (stderr,"No instruction counter? How lame.\n");
-        handle_error( retval );
-    }
+    retval = PAPI_query_event(PAPI_TOT_INS);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	    
     /* Get details about the preset, PAPI_TOT_INS */
     retval = PAPI_get_event_info( PAPI_TOT_INS, &info );
-    if (retval != PAPI_OK) {
-        fprintf (stderr,"No event info? How lame.\n");
-        handle_error( retval );
-    }
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	    
     if (info.count > 0)
         printf ("This event is available on this hardware.\n");
@@ -199,6 +198,12 @@ Using PAPI\_event\_code\_to\_name in conjunction with PAPI\_enum\_event is a goo
 #include <stdio.h>
 #include <stdlib.h>
 
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
+
 int main()
 {
     int EventCode, retval;
@@ -206,19 +211,16 @@ int main()
 			
     /* Initialize the library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
-		
-    if  (retval != PAPI_VER_CURRENT) {
-        fprintf(stderr, "PAPI library init error!\n");
-        exit(1); 
-    }
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);      
 		
     EventCode = 0 | PAPI_NATIVE_MASK;
     do {
         /* Translate the integer code to a string */
-        if (PAPI_event_code_to_name(EventCode, EventCodeStr) == PAPI_OK)
-		
-        /* Print all the native events for this platform */
-        printf("Name: %s\nCode: %x\n", EventCodeStr, EventCode);
+        retval = PAPI_event_code_to_name(EventCode, EventCodeStr);
+        /* Print all the native events for this platform if PAPI_OK*/
+        if (retval == PAPI_OK)
+            printf("Name: %s\nCode: %x\n", EventCodeStr, EventCode);
 		
     } while (PAPI_enum_event(&EventCode, 0) == PAPI_OK);
 }
