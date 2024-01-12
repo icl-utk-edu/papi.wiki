@@ -134,7 +134,7 @@ Implementation details about the current component features can be obtained by u
 ### Arguments
 In C, this function returns a pointer to a structure containing implementation details about the component features currently in use, such as: name of components being used, the number of preset and native events the component supports, and many more component specific details. For more information, refer to the definition of the PAPI_component_info_t structure found in **papi.h**, or see the discussion under getting and setting options. Note: if this function is called before PAPI\_library\_init, its output is undefined.
 
-In the following code example, **PAPI\_get\_substrate\_info** is used to determine how many preset and native events can be counted for a given substrate:
+In the following code example, **PAPI\_get\_component\_info** is used to determine how many preset and native events can be counted for a given component:
 ```c
 #include <papi.h>    
 #include <stdio.h>
