@@ -30,48 +30,61 @@ The handler function is a user-supplied callback routine that performs whatever 
 
 ### Example
 In the following code example, **PAPI\_overflow** is used to mark PAPI\_TOT\_INS in order to generate an overflow signal after every 100,000 counted events:
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+	
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-	#include <papi.h>
-	#include <stdio.h>
-	 
-	#define THRESHOLD  100000
-	 
-	int total = 0;      /* total overflows */
-	 
-	void handler(int EventSet, void *address, long_long overflow_vector, void *context)
-	{
-	fprintf(stderr, "handler(%d) Overflow at %p! vector=0x%llx\n",
-	    EventSet, address, overflow_vector);
-		total++;
-	}
-	 
-	main()
-	{
-	  	int retval, EventSet = PAPI_NULL;
-	 
-	  	/* Initialize the PAPI library */
-	  	retval = PAPI_library_init(PAPI_VER_CURRENT);
-	  	if (retval != PAPI_VER_CURRENT)
-	    	   handle_error(1);
-	 
-	  	/* Create the EventSet */
-	  	if (PAPI_create_eventset(&EventSet) != PAPI_OK)
-	    	   handle_error(1);
-	 
-	  	/* Add Total Instructions Executed to our EventSet */
-	  	if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
-	    	   handle_error(1);
-	 
-	  	/* Call handler every 100000 instructions */
-	  	retval = PAPI_overflow(EventSet, PAPI_TOT_INS, THRESHOLD, 0, handler);
-	  	if (retval != PAPI_OK)
-	    	   handle_error(1);
-	 
-	  	/* Start counting */
-	  	if (PAPI_start(EventSet) != PAPI_OK)
-	    	   handle_error(1);
-	}
+/* total overflows, for handler function */
+int total = 0;  
+    
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 
+void handler(int EventSet, void *address, long_long overflow_vector, void *context)
+{
+    fprintf(stderr, "handler(%d) Overflow at %p! vector=0x%llx\n",
+            EventSet, address, overflow_vector);
+    total++;
+}
+    
+int main()
+{
+    int retval, EventSet = PAPI_NULL, threshold = 100000, total = 0;
+    
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
+    
+    /* Create the EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
+        handle_error(1);
+    
+    /* Add Total Instructions Executed to our EventSet */
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+    
+    /* Call handler every 100000 instructions */
+    retval = PAPI_overflow(EventSet, PAPI_TOT_INS, threshold, 0, handler);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+    
+    /* Start counting */
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
+        handle_error(1);
+}
+```
 On success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
 
 For more code examples, see ctests/overflow.c, ctests/overflow_twoevents.c or ctests/overflow_pthreads.c in the papi source distribution.
