@@ -84,35 +84,34 @@ int main()
     retval = PAPI_library_init(PAPI_VER_CURRENT);
     if (retval != PAPI_VER_CURRENT && retval > 0)
         handle_error(retval);
-	
-    if ((retval = PAPI_create_eventset(&EventSet)) != PAPI_OK)
+
+    retval = PAPI_create_eventset(&EventSet);     	
+    if (retval != PAPI_OK)
         handle_error(retval);  
 	
     /* Add Total Instructions Executed to our EventSet */
-    if ((retval = PAPI_add_event(EventSet, PAPI_TOT_INS)) != PAPI_OK) {
-        PAPI_perror(PAPI_strerror(retval));
-        exit(1);
-    }
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	
     /* Add illegal PRESET event */
-    retval = PAPI_event_name_to_code("PAPI_L4_DCM", &event);
-    if ((retval = PAPI_add_event(EventSet, event)) != PAPI_OK) {
-        /* Dump error string directly to stderr. */
-        PAPI_perror(PAPI_strerror(retval));
-	exit(1);
-    }
+    PAPI_event_name_to_code("PAPI_L4_DCM", &event);
+    retval = PAPI_add_event(EventSet, event);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 	
     /* Start counting */
-    if ((retval = PAPI_start(EventSet)) != PAPI_OK)
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 }
 ``` 
 ### Output
  
-	Invalid argument: Invalid argument
+	PAPI error -1: Invalid argument
  
 
-**Notice that the above output was generated from the last call to PAPI_perror.**
+**Notice that the above output was generated from the second to last call to handle_error.**
 
 On success, PAPI\_perror returns PAPI\_OK and on error, a non-zero error code is returned.
 
