@@ -39,15 +39,24 @@ In the following code example, **PAPI\_get\_executable\_info** is used to acquir
 #include <stdio.h>
 #include <stdlib.h>
 
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
+
 int main()
 {
+    int retval;
     const PAPI_exe_info_t *prginfo = NULL;
-		    
-    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-        exit(1);
-		
-    if ((prginfo = PAPI_get_executable_info()) == NULL)
-        exit(1);
+
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
+
+    prginfo = PAPI_get_executable_info();
+    if (prginfo == NULL)
+        exit(-1);
 		
     printf("Start of user program is at %p\n",prginfo->address_info.text_start);
     printf("End of user program is at %p\n",prginfo->address_info.text_end);
@@ -98,16 +107,25 @@ In the following code example, **PAPI\_get\_hardware\_info** is used to acquire 
 #include <papi.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 	
 int main()
 {
+    int retval;
     const PAPI_hw_info_t *hwinfo = NULL;
 		    
-    if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
-        exit(1);
-		
-    if ((hwinfo = PAPI_get_hardware_info()) == NULL)
-        exit(1);
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
+
+    hwinfo = PAPI_get_hardware_info();
+    if (hwinfo == NULL)
+        handle_error(-1);
 		
     printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
 }
@@ -158,7 +176,7 @@ int main()
     /* Must pass component index */
     cmpinfo = PAPI_get_component_info(0);
     if (cmpinfo == NULL)
-        handle_error(1);
+        handle_error(-1);
 
     printf("num_preset_events: %d\n",cmpinfo->num_preset_events);
 
