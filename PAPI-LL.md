@@ -51,24 +51,27 @@ The following is a code example of using PAPI\_library\_init to initialize the P
 #include <papi.h>
 #include <stdio.h>
 #include <stdlib.h>
-	
+
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
+    
 int main()
 {
     int retval;    
 
     /* Initialize the PAPI library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
-	
-    if (retval != PAPI_VER_CURRENT && retval > 0) {
-        fprintf(stderr,"PAPI library version mismatch!\n");
-        exit(1);
-    }
-	
-    if (retval < 0) {
-        fprintf(stderr, "Initialization error!\n");
-        exit(1);
-    }
-	
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
+    
+    /* Check for possible failures */
+    if (retval < 0)
+        handle_error(retval);
+
+    /* Print PAPI Version */
     fprintf(stdout, "PAPI Version Number\n");
     fprintf(stdout, "MAJOR:    %d\n", PAPI_VERSION_MAJOR(retval));
     fprintf(stdout, "MINOR:    %d\n", PAPI_VERSION_MINOR(retval));
@@ -120,42 +123,51 @@ int main()
         handle_error(retval);
 
     /* Create the Event Set */
-    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
     /* Add Total Instructions Executed to our Event Set */
-    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
     /* Start counting events in the Event Set */
-    if (PAPI_start(EventSet) != PAPI_OK)
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
-    /* Defined in tests/do_loops.c in the PAPI source distribution */
+    /* Calling do_flops */
     do_flops(NUM_FLOPS);
 
     /* Read the counting events in the Event Set */
-    if (PAPI_read(EventSet, values) != PAPI_OK)
+    retval = PAPI_read(EventSet, values);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
     printf("After reading the counters: %lld\n",values[0]);
 
     /* Reset the counting events in the Event Set */
-    if (PAPI_reset(EventSet) != PAPI_OK)
+    retval = PAPI_reset(EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
+    /* Calling do_flops */
     do_flops(NUM_FLOPS);
 
     /* Add the counters in the Event Set */
-    if (PAPI_accum(EventSet, values) != PAPI_OK)
+    retval = PAPI_accum(EventSet, values);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
     printf("After adding the counters: %lld\n",values[0]);
 
+    /* Calling do_flops */
     do_flops(NUM_FLOPS);
 
     /* Stop the counting of events in the Event Set */
-    if (PAPI_stop(EventSet, values) != PAPI_OK)
+    retval = PAPI_stop(EventSet, values);
+    if (retval != PAPI_OK)
         handle_error(retval);
 
     printf("After stopping the counters: %lld\n",values[0]);
