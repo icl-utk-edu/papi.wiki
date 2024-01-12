@@ -162,20 +162,22 @@ int main()
 	
     /* Initialize the PAPI library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
-	
     if (retval != PAPI_VER_CURRENT)
         handle_error(retval);
 	
     /* Create the Event Set */
-    if (PAPI_create_eventset(&EventSet) != PAPI_OK)
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Add Total Instructions Executed to our EventSet */
-    if (PAPI_add_event(EventSet, PAPI_TOT_INS) != PAPI_OK)
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Start counting */
-    if (PAPI_start(EventSet) != PAPI_OK)
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
         handle_error(retval);
 	
     /* Do some computation here */
