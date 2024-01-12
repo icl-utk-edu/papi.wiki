@@ -1,7 +1,7 @@
 # Using PAPI with Parallel Programs
 
-* [Threads](#markdown-header-threads)
-* [MPI](#markdown-header-mpi)
+* [Threads](#threads)
+* [MPI](#mpi)
 
 ## Threads
 A thread is an independent flow of instructions that can be scheduled to run by the operating system. Multi-threaded programming is a form of parallel programming where several controlled threads are executing concurrently in the program. All threads execute in the same memory space, and can therefore work concurrently on shared data. Threads can run in parallel on several processors, allowing a single program to divide its work between several processors, thus running faster than a single-threaded program, which runs on only one processor at a time.
@@ -37,28 +37,42 @@ This function calls the thread id function registered by PAPI\_thread\_init and 
 
 #### Example
 In the following code example, **PAPI\_thread\_init** and **PAPI\_thread\_id** are used to initialize thread support in the PAPI library and to acquire the identifier of the current thread, respectively. **Unless you know otherwise, you should always use pthread_self as an argument to PAPI\_thread\_init. Never use omp\_get\_thread\_num.**
+```c
+#include <papi.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <pthread.h>
 
-	#include <papi.h>
-	#include <pthread.h>
-	 
-	main()
-	{
-	  int retval;
-	  unsigned long int tid;
-	 
-	  retval = PAPI_library_init(PAPI_VER_CURRENT);
-	  if (retval != PAPI_VER_CURRENT) handle_error(retval);
-	 
-	  retval = PAPI_thread_init(pthread_self);
-	  if (retval != PAPI_OK) handle_error(retval);
-	 
-	  if ((tid = PAPI_thread_id()) == (unsigned long int)-1)
-	    handle_error(1);
-	 
-	  printf("Initial thread id is: %lu\n",tid);
-	}
+void handle_error (int retval)
+{
+    printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
+    exit(1);
+}
 
-#### Output
+int main()
+{
+  int retval;
+  unsigned long int tid_retval;
+ 
+  /* Initialize the PAPI library */
+  retval = PAPI_library_init(PAPI_VER_CURRENT);
+  if (retval != PAPI_VER_CURRENT)
+      handle_error(retval);
+
+  /* Initialize thread support in the PAPI library */
+  retval = PAPI_thread_init(pthread_self);
+  if (retval != PAPI_OK)
+      handle_error(retval);
+
+  /* Obtaining thread identifier for current thread */
+  tid_retval = PAPI_thread_id(); 
+  if (tid_retval == (unsigned long int)-1)
+    handle_error(tid_retval);
+ 
+  printf("Initial thread id is: %lu\n",tid_retval);
+}
+```
+#### Possible Output
 	Initial thread id is: 0
 
 On success, this function returns a valid thread identifier and on error, (unsigned long int) –1 is returned.
