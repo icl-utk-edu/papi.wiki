@@ -181,7 +181,7 @@ cat papi_hl_output/rank_720050.json
 
 The generated measurement output (see example above) can be converted in a better readable output. The python script **papi\_hl\_output\_writer.py** enhances the output by creating some derived metrics, like *IPC*, *MFlops/s*, and *MFlips/s* as well as real and processor time in case the corresponding PAPI events have been recorded.
 
-Example to generate an enhanced output:
+Example to generate an enhanced output using Python 3:
 ```python
 python3 papi_hl_output_writer.py --notation=derived --type=summary
 ```
