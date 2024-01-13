@@ -1,16 +1,16 @@
 On this page:
 
-* [Enabling Software Defined Events](#markdown-header-enabling-software-defined-events)
-* [Reading SDEs from within application code or performance tools](#markdown-header-reading-sdes-from-within-application-code-or-performance-tools)
-* [Adding SDEs to a library](#markdown-header-adding-sdes-to-a-library)
-    * [Header files and linking](#markdown-header-header-files-and-linking)
-    * [Minimal example](#markdown-header-minimal-example)
-    * [Counter Group and Function-pointer example](#markdown-header-counter-group-and-function-pointer-example)
-    * [Listing SDEs through the papi_native_avail utility](#markdown-header-listing-sdes-through-the-papi_native_avail-utility)
-    * [Created Counter example](#markdown-header-created-counter-example)
-        * [Using the Overflow mechanism to monitor a Created Counter](#markdown-header-using-the-overflow-mechanism-to-monitor-a-created-counter)
-    * [Recorder example](#markdown-header-recorder-example)
-        * [Reading the elements in a Recorder](#markdown-header-reading-the-elements-in-a-recorder)
+* [Enabling Software Defined Events](#enabling-software-defined-events)
+* [Reading SDEs from within application code or performance tools](#reading-sdes-from-within-application-code-or-performance-tools)
+* [Adding SDEs to a library](#adding-sdes-to-a-library)
+    * [Header files and linking](#header-files-and-linking)
+    * [Minimal example](#minimal-example)
+    * [Counter Group and Function-pointer example](#counter-group-and-function-pointer-example)
+    * [Listing SDEs through the papi_native_avail utility](#listing-sdes-through-the-papi_native_avail-utility)
+    * [Created Counter example](#created-counter-example)
+        * [Using the Overflow mechanism to monitor a Created Counter](#using-the-overflow-mechanism-to-monitor-a-created-counter)
+    * [Recorder example](#recorder-example)
+        * [Reading the elements in a Recorder](#reading-the-elements-in-a-recorder)
 
 ---
 
@@ -58,7 +58,7 @@ This section uses parts of the example code that can be found in the PAPI reposi
 
 The following code is the minimum necessary library code for creating an SDE. Let's call this library `mintest`.
 
-```
+```c
 long long local_var;
 
 void mintest_init(void){
@@ -78,8 +78,8 @@ After obtaining the handle, `mintest` calls:
 1. `handle` is the opaque handle returned by `papi_sde_init()`.
 2. The second parameter is an arbitrary string containing the name of the SDE being registered. Once again, only the colon character `:` should be avoided.
 3. The third parameter specifies the mode of the event. The mode is a bitwise-or of two flags:
-    1. the flag that specifies the access mode of the event counter, which can be `PAPI_SDE_RO` or `PAPI_SDE_RW` (for read-only and read-write counters, respectively);
-    2. the flag that specifies whether this event is a delta (`PAPI_SDE_DELTA`) or an instant (`PAPI_SDE_INSTANT`) event. For delta events, PAPI reports the difference in the value of the counter between `PAPI_start()` and `PAPI_read()` (i.e., as in the hardware events that count instructions executed). For instant events, PAPI reports the actual value of the counter when `PAPI_read()` is called (i.e., as in the hardware events that report power usage).
+    1. The flag that specifies the access mode of the event counter, which can be `PAPI_SDE_RO` or `PAPI_SDE_RW` (for read-only and read-write counters, respectively);
+    2. The flag that specifies whether this event is a delta (`PAPI_SDE_DELTA`) or an instant (`PAPI_SDE_INSTANT`) event. For delta events, PAPI reports the difference in the value of the counter between `PAPI_start()` and `PAPI_read()` (i.e., as in the hardware events that count instructions executed). For instant events, PAPI reports the actual value of the counter when `PAPI_read()` is called (i.e., as in the hardware events that report power usage).
 4. The fourth parameter specifies the counter type and has to be one of: `PAPI_SDE_long_long`, `PAPI_SDE_int`, `PAPI_SDE_double`, `PAPI_SDE_float`
 5. The last parameter is a pointer to the counter. I.e., a pointer to the library variable that counts the occurrences of the SDE that is being registered.
 
@@ -92,7 +92,7 @@ This section uses parts of the example code that can be found in the PAPI reposi
 The following code demonstrates the use of counter groups and function-pointers that can produce an event counter at run-time. Let's call this library `Simple`.
 
 
-```
+```c
 static const char *ev_names[4] = {
     "COMPUTED_VALUE",
     "TOTAL_ITERATIONS",
@@ -155,7 +155,7 @@ Since the introduction of the sde component in PAPI, the utility `papi_native_av
 `papi_handle_t papi_sde_hook_list_events( papi_sde_fptr_struct_t *fptr_struct)`  
 This function will be called by papi_native_avail and the parameter it takes is a pointer to a structure that contains function pointers to all SDE functions. The following code shows an example of how this function could be implemented. Note that this function is *not* supposed to be called by other library functions or normal applications. It is only a hook for the utility papi_native_avail to be able to discover the SDEs that are exported by a library. Therefore the pointers to the actual counters can be NULL, since they will never be dereferenced. 
 
-```
+```c
 papi_handle_t papi_sde_hook_list_events( papi_sde_fptr_struct_t *fptr_struct){
     handle = fptr_struct->init("Simple");
     fptr_struct->register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, compute_sde, &comp_value);
@@ -184,7 +184,7 @@ Created Counters (CCs) are SDEs that are managed internally by PAPI, in contrast
 
 The following example shows the creation and update of a CC.
 
-```
+```c
 static const char *event_names[1] = {
     "epsilon_count"
 };
@@ -250,7 +250,7 @@ to create a recorder. The parameters of this function are as follows:
 5. A pointer to a `void *` variable. This is an output parameter, and after the return of this function it will contain a handle associated with the newly created recorder.
 
 
-```
+```c
 static const char *event_names[1] = {
     "simple_recording"
 };
