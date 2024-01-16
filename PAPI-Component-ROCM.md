@@ -1,7 +1,7 @@
 # ROCM Component
 
 The ROCM component exposes numerous performance events on AMD GPUs.
-The component is an adapter to the ROCm profiling library (ROC-profiler) which is included in standard ROCM release.
+The component is an adapter to the ROCm profiling library (ROC-profiler) which is included in standard ROCM releases.
 
 
 * [Enabling the ROCM Component](#markdown-header-enabling-the-rocm-component)
