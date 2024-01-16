@@ -1,8 +1,8 @@
-* [Events](#markdown-header-events)
-	* [Native Events](#markdown-header-native-events)
-	* [Preset Events](#markdown-header-preset-events)
-	* [Event Query](#markdown-header-event-query)
-	* [Event Translation](#markdown-header-event-translation)
+* [Events](#events)
+	* [Native Events](#native-events)
+	* [Preset Events](#preset-events)
+	* [Event Query](#event-query)
+	* [Event Translation](#event-translation)
 
 ***
 # Events
