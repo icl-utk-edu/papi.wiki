@@ -1,16 +1,16 @@
-* [Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge](#markdown-header-counting-floating-point-operations-on-intel-sandy-bridge-and-ivy-bridge)
-	* [Counters](#markdown-header-Counters)
-	* [Floating Point Flavors](#markdown-header-floating-point-flavors)
-	* [Sandy Bridge Floating Point Events](#markdown-header-sandy-bridge-floating-point-events)
-	* [Sandy Bridge and AVX](#markdown-header-sandy-bridge-and-avx)
-	* [Ivy Bridge Floating Point Events](#markdown-header-ivy-bridge-floating-point-events)
-	* [Counting Floating Point Events on Sandy and Ivy Bridge](#markdown-header-counting-floating-point-events-on-sandy-and-ivy-bridge)
-	* [Counting Basic Arithmetic](#markdown-header-counting-basic-arithmetic)
-	* [Counting Optimized GEMMs on Sandy Bridge](#markdown-header-counting-optimized-gemms-on-sandy-bridge)
-	* [PAPI Preset Definitions](#markdown-header-papi-preset-definitions)
-	* [AVX and Cache](#markdown-header-avx-and-cache)
-	* [Summing Up](#markdown-header-summing-up)
-* [Counting Floating Point Operations on Intel Haswell](#markdown-header-counting-floating-point-operations-on-intel-haswell)
+* [Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge](#counting-floating-point-operations-on-intel-sandy-bridge-and-ivy-bridge)
+	* [Counters](#counters)
+	* [Floating Point Flavors](#floating-point-flavors)
+	* [Sandy Bridge Floating Point Events](#sandy-bridge-floating-point-events)
+	* [Sandy Bridge and AVX](#sandy-bridge-and-avx)
+	* [Ivy Bridge Floating Point Events](#ivy-bridge-floating-point-events)
+	* [Counting Floating Point Events on Sandy and Ivy Bridge](#counting-floating-point-events-on-sandy-and-ivy-bridge)
+	* [Counting Basic Arithmetic](#counting-basic-arithmetic)
+	* [Counting Optimized GEMMs on Sandy Bridge](#counting-optimized-gemms-on-sandy-bridge)
+	* [PAPI Preset Definitions](#papi-preset-definitions)
+	* [AVX and Cache](#avx-and-cache)
+	* [Summing Up](#summing-up)
+* [Counting Floating Point Operations on Intel Haswell](#counting-floating-point-operations-on-intel-haswell)
 
 ***
 # Counting Floating Point Operations on Intel Sandy Bridge and Ivy Bridge
@@ -81,7 +81,7 @@ The table below shows measurements taken on a Sandy Bridge processor. Similar re
 ![](PAPI-Flops-Sandy.png)
 
 ## AVX and Cache
-John McCalpin at TACC has observed that in general Intel performance counters increment at instruction issue unless the event name specifies "retired". This can lead to overcounting if an instruction is reissued, for example, while waiting for a cache miss to be satisfied. Further experiments appear to verify this hypothesis, with overcount rates directly correlated to cache miss rates in ratios for the STREAM benchmark of anywhere fro 2.8 to 6.5 x the theoretical flop count and operation measured. Specifically in the case of AVX floating point instructions, it appears that overcounts can be explained by this instruction re-issue phenomenon. John has done some tests with the STREAM benchmark suggesting a strong correlation between overcounting and average cache latency. This also suggests an explanation for the relatively small error in AVX DGEMM and SGEMM results, since these algorithms have been optimized to minimize cache misses, and thus retries. Once again the user caveat is that while flop counts and rates for Sandy and Ivy Bridge may be valuable as a relative proxy for code and cache efficiency, they should not be assumed to be an absolute measure of the amount of work done.
+John McCalpin at TACC has observed that in general Intel performance counters increment at instruction issue unless the event name specifies "retired". This can lead to overcounting if an instruction is reissued, for example, while waiting for a cache miss to be satisfied. Further experiments appear to verify this hypothesis, with overcount rates directly correlated to cache miss rates in ratios for the STREAM benchmark of anywhere from 2.8 to 6.5 x the theoretical flop count and operation measured. Specifically in the case of AVX floating point instructions, it appears that overcounts can be explained by this instruction re-issue phenomenon. John has done some tests with the STREAM benchmark suggesting a strong correlation between overcounting and average cache latency. This also suggests an explanation for the relatively small error in AVX DGEMM and SGEMM results, since these algorithms have been optimized to minimize cache misses, and thus retries. Once again the user caveat is that while flop counts and rates for Sandy and Ivy Bridge may be valuable as a relative proxy for code and cache efficiency, they should not be assumed to be an absolute measure of the amount of work done.
 
 ## Summing Up
 Sandy Bridge and Ivy Bridge are powerful processors in the Intel lineage. Both offer a wealth of opportunities for performance measurement. However, measuring the traditional standby floating point metric must be done with care. Be forewarned that although accurate measurements can be made, particularly for highly optimized code, no single PAPI metric is likely to capture all floating point operations. Remember the error bars. Some measurements will be less accurate than others, and the errors will almost always be positive (overcounting) due to speculative execution. Since speculation is likely to be proportional to the amount of floating point work done, even these inaccurate measurements should provide insight when used within the same codes.
