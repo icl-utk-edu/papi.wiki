@@ -26,7 +26,7 @@ The handler function is a user-supplied callback routine that performs whatever 
 * *EventSet* -- a reference to the event set in use
 * *address* -- the address of the program counter when the overflow occurred
 *  *overflow_vector* -- a 64-bit vector that specifies which counter(s) generated the overflow. Bit 0 corresponds to counter 0. The handler should be able to deal with multiple overflow bits per call if more than one event may be set to overflow.
-* *context* -- a platform dependent structure containing information about the state of the machine when the overflow occurred. This structure is provided for completeness, but can generally be ignored by most users.
+* **context* -- a platform dependent structure containing information about the state of the machine when the overflow occurred. This structure is provided for completeness, but can generally be ignored by most users.
 
 ### Example
 In the following code example, **PAPI\_overflow** is used to mark PAPI\_TOT\_INS in order to generate an overflow signal after every 100,000 counted events:
@@ -53,7 +53,7 @@ void handler(int EventSet, void *address, long_long overflow_vector, void *conte
     
 int main()
 {
-    int retval, EventSet = PAPI_NULL, threshold = 100000, total = 0;
+    int retval, EventSet = PAPI_NULL, threshold = 100000;
     
     /* Initialize the PAPI library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
