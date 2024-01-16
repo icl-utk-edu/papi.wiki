@@ -1,7 +1,7 @@
-* [Low Level API](#markdown-header-low-level-api)
-* [Initializing the Low Level API](#markdown-header-initializing-the-low-level-api)
-* [Low Level Code Example](#markdown-header-low-level-code-example)
-* [System Detection Low Level API](#markdown-header-system-detection-low-level-api)
+* [Low Level API](#low-level-api)
+* [Initializing the Low Level API](#initializing-the-low-level-api)
+* [Low Level Code Example](#low-level-code-example)
+* [System Detection Low Level API](#system-detection-low-level-api)
 
 ***
 # Low Level API
@@ -9,7 +9,7 @@ The low-level API (Application Programming Interface) manages hardware events in
 
 It should also be noted that the low-level interface could be used in conjunction with the high-level interface, as long as attention is paid to insure that the PAPI library is initialized prior to the first low-level PAPI call.
 
-The low-level API is only as powerful as the substrate upon which it is built. Thus, some features may not be available on every platform. The converse may also be true, that more advanced features may be available on every platform and defined in the header file. Therefore, the user is encouraged to read the documentation for each platform carefully. There are approximately 50 functions that represent the low-level API. For an example using the low-level interface, see the Low Level Code Example [below](#markdown-header-low-level-code-example), or src/ctests/low_level.c in the PAPI source distribution.
+The low-level API is only as powerful as the substrate upon which it is built. Thus, some features may not be available on every platform. The converse may also be true, that more advanced features may be available on every platform and defined in the header file. Therefore, the user is encouraged to read the documentation for each platform carefully. There are approximately 50 functions that represent the low-level API. For an example using the low-level interface, see the Low Level Code Example [below](#low-level-code-example), or src/ctests/low_level.c in the PAPI source distribution.
 
 **Note that most functions are implemented in both C and Fortran, but some are implemented in only one of these two languages. For full details on the calling semantics of these functions, please refer to the [PAPI Programmer’s Reference](http://icl.cs.utk.edu/papi/docs/).**
 
@@ -187,16 +187,30 @@ The sysdetect component comes with three additional functions that allow users t
 
 ### Enumeration of device types present in the system:
 ```c
-PAPI_enum_dev_type(modifier, handle)
+PAPI_enum_dev_type(modifier, **handle)
 ```
+Arguments:
+* *modifier* -- device type modifier, used to filter out enumerated device types
+
 ### Device type attribute query:
 ```c
-PAPI_get_dev_type_attr(handle, attribute, value)
+PAPI_get_dev_type_attr(*handle, attribute, *value)
 ```
+Arguments:
+* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
+* *attribute* -- device type attribute to query
+* **value* -- value of the requested device type attribute
+
 ### Device attribute query:
 ```c
-PAPI_get_dev_attr(handle, dev_id, attribute, value)
+PAPI_get_dev_attr(*handle, dev_id, attribute, *value)
 ```
+Arguments:
+* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
+* *dev_id* -- device attribute to query
+* *attribute* -- device attribute to query
+* **value* -- value of the requested device attribute
+
 ### Code Example
 
 ```c
