@@ -1,7 +1,7 @@
 * [Event Sets](#event-sets)
 	* [Creating an Event Set](#creating-an-event-set)
 	* [Adding Events to an Event Set](#adding-events-to-an-event-set)
-	* [Starting, Reading, Adding to, And Stopping an Event Set](#starting-reading-adding-to-and-stopping-an-event-set)
+	* [Starting, Reading, Adding to, and Stopping an Event Set](#starting-reading-adding-to-and-stopping-an-event-set)
 	* [Resetting Events in an Event Set](#resetting-events-in-an-event-set)
 	* [Removing Events in an Event Set](#removing-events-in-an-event-set)
 	* [Emptying and Destroying an Event Set](#emptying-and-destroying-an-event-set)
