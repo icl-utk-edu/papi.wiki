@@ -60,7 +60,7 @@ one (1) pull request per feature / bug fix.**
 In order to create a pull request on a public read-only repo, 
 you will need to do the following:
 
-1. Fork the PAPI repo (click "+" on the left and "Fork this repository").
+1. Fork the PAPI repo (click "fork" in the upper right corner, give an optional repository name, and then select "Create fork").
 
 2. Clone it.
 
