@@ -228,7 +228,7 @@ This section explains the PAPI functions associated with obtaining hardware and 
 PAPI supports a number of advanced features beyond simple event counting. You can learn more about these advanced topics by following the title links below.
 
 ## [Multiplexing](https://github.com/icl-utk-edu/papi/wiki/PAPI-Multiplexing)
-Hardware Performance Counters are generally a scare resource. There are often many more events of interest than counters to count them on. Multiplexing is one way around this dilemma. It doesn't come without trade-offs. Click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Multiplexing) or the title above to learn more.
+Hardware Performance Counters are generally a scarce resource. There are often many more events of interest than counters to count them on. Multiplexing is one way around this dilemma. It doesn't come without trade-offs. Click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Multiplexing) or the title above to learn more.
 
 ## [Parallel Programming](https://github.com/icl-utk-edu/papi/wiki/PAPI-Parallel-Programs)
 PAPI can be used with parallel as well as serial programs. For a discussion of issues that come up in threaded or multiprocess environments, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Parallel-Programs) or the title above.
