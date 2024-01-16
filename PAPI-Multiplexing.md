@@ -17,7 +17,7 @@ Multiplex support in the PAPI library can be enabled and initialized by calling 
 
 #### C:
  
-	PAPI_muliplex_init()
+	PAPI_multiplex_init()
 
 #### Fortran:
  
