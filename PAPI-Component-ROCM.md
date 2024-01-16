@@ -4,10 +4,10 @@ The ROCM component exposes numerous performance events on AMD GPUs.
 The component is an adapter to the ROCm profiling library (ROC-profiler) which is included in standard ROCM releases.
 
 
-* [Enabling the ROCM Component](#markdown-header-enabling-the-rocm-component)
-* [Environment Variables](#markdown-header-environment-variables)
-* [Known Limitations](#markdown-header-known-limitations)
-* [FAQ](#markdown-header-faq)
+* [Enabling the ROCM Component](#enabling-the-rocm-component)
+* [Environment Variables](#environment-variables)
+* [Known Limitations](#known-limitations)
+* [FAQ](#faq)
 ***
 ## Enabling the ROCM Component
 
@@ -35,7 +35,7 @@ Within PAPI\_ROCM\_ROOT, we expect the following standard directories:
 
 Besides the PAPI\_ROCM\_ROOT environment variable, four more environment variables are required at runtime.
 
-These added environment variables are typically set as follows, after PAPI\_ROCM\_ROOT has been exported. An example is provided below, setting PAPI\_ROCM\_ROOT to a typical standard value:
+These added environment variables are `ROCP_METRICS`, `ROCPROFILER`, `HSA_VEN_AMD_AQLPROFILE_LOG`, and `AQLPROFILE_READ_API` which are typically set after PAPI\_ROCM\_ROOT has been exported. An example is provided below, setting PAPI\_ROCM\_ROOT to a typical standard value:
 
 	export ROCP_METRICS=$PAPI_ROCM_ROOT/rocprofiler/lib/metrics.xml
 	export ROCPROFILER_LOG=1
@@ -51,7 +51,7 @@ The first of these, ROCP\_METRICS, must point at a file containing the descripti
 
 * Although AMD metrics may be floating point, all values are recast and returned as long long integers.
 
-    The binary image of a `double` is intact; but users must recast to `double` for display purposes.
+* The binary image of a `double` is intact; but users must recast to `double` for display purposes.
 
 ***
 ## FAQ
