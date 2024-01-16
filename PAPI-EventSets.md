@@ -28,7 +28,7 @@ An event set can be created by calling the following low-level function:
 
 ### Arguments
 
-* *EventSet* -- Address of an integer location to store the new EventSet handle.
+* **EventSet* -- Address of an integer location to store the new EventSet handle.
 
 Once it has been created, the user may add hardware events to the EventSet by calling PAPI\_add\_event or PAPI\_add\_events.
 
@@ -232,7 +232,7 @@ A hardware event and an array of hardware events can be removed from an event se
 
  
 	PAPI_remove_event(EventSet, EventCode)
-	PAPI_remove_events(EventSet, EventCode, number)
+	PAPI_remove_events(EventSet, *EventCode, number)
 
  
 ## Fortran:
@@ -303,7 +303,7 @@ All the events in an event set can be emptied and destroyed by calling the follo
 
  
 	PAPI_cleanup_eventset(EventSet)
-	PAPI_destroy_eventset(EventSet)
+	PAPI_destroy_eventset(*EventSet)
 
  
 ### Fortran:
@@ -316,7 +316,7 @@ All the events in an event set can be emptied and destroyed by calling the follo
 ### Arguments
 
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
-
+* **EventSet* -- a pointer to the integer handle for a PAPI event set as created by PAPI_create_eventset.
 Note that the event set must be empty in order to use PAPI\_destroy\_eventset.
 
 In the following code example, PAPI\_cleanup\_eventset is used to empty all the events from an event set and PAPI\_destroy\_eventset is used to deallocate the memory associated with the empty event set:
@@ -396,6 +396,7 @@ The counting state of an Event Set can be obtained by calling the following low-
 |PAPI\_PROFILING	| EventSet has profiling enabled |
 |PAPI\_MULTIPLEXING	| EventSet has multiplexing enabled |
 |PAPI\_ATTACHED	| EventSet is attached to another thread/process |
+|PAPI\_CPU\_ATTACHED	| EventSet is attached to a specific cpu |
 
 In the following code example, PAPI\_state is used to return the counting state of an EventSet:
 
