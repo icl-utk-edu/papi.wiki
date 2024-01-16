@@ -143,7 +143,7 @@ The following table list all available components.
 
 ***
 # Example Code
-Throughout this overview are a number of blocks of example code. It is our intention that this code will be executable by simply copying it into a file, compiling it, and linking it to the PAPI library. Many code blocks will reference an external error handling function called handle_error(). One implementation of such a function is shown below:
+Throughout this overview are a number of blocks of example code. It is our intention that this code will be executable by simply copying it into a file, compiling it, and linking it to the PAPI library. Many code blocks will reference a error handling function called handle_error(). The version of handle_error() that is implemented in example code blocks can be seen below:
 
  
 	#include <stdlib.h>
@@ -155,14 +155,18 @@ Throughout this overview are a number of blocks of example code. It is our inten
 	     printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
 	     exit(1);
 	}
-	
+
+As a note, you can create your own handle_error() function. Another variation of handle_error() can be seen in the section titled [Handling Errors](https://github.com/icl-utk-edu/papi/wiki/PAPI-Error-Handling#handling-errors) of PAPI Error Handling. 
+
+<!---
 We have developed and tested these examples assuming a linux and gcc toolchain. Your environment may differ and require appropriate adaptation. To compile the above error handler, assuming that the file containing it is in the same directory as papi.h, use a command line similar to:
 
 	gcc -I. -c handle_error.c
+--->
 
-To compile a test program under the same conditions, use a command line like:
+To compile an example code block, use a command line like:
 
-	gcc -I. example.c handle_error.o libpapi.a -o example
+	gcc -I. example.c libpapi.a -o example
 
 If you encounter example code that will not compile and run, please let us know. Keeping our examples up to date is an ongoing process.
 
