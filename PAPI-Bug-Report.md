@@ -5,7 +5,7 @@ If you encounter a PAPI problem during compilation or at runtime, such as segmen
 ***
 ## If PAPI cannot be installed:
 
-We assume that you have tried to install the [lastest PAPI release](PAPI-Releases.md). Make sure you are not dealing with an older PAPI version!
+We assume that you have tried to install the [lastest PAPI release](https://github.com/icl-utk-edu/papi/wiki/PAPI-Releases#markdown-header-papi-710-release). Make sure you are not dealing with an older PAPI version!
 
 1. What is the system and architecture of your machine?
 
