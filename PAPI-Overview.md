@@ -196,7 +196,7 @@ Several low-level functions can be called to learn more about preset or native e
 For more details on these functions and examples of their use, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-query), or on the title above.
 
 ## [Event Translation](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-translation)
-A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats. They are discussed with usage examples [here](PAPI-Events.md#markdown-header-event-translation) or by clicking on the title above.
+A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats. They are discussed with usage examples [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-translation) or by clicking on the title above.
 
 ## [Event Sets](https://github.com/icl-utk-edu/papi/wiki/PAPI-EventSets)
 Event Sets are user-defined collections of hardware events (preset or native), which are measured together to provide meaningful information. Events in an Event Set must all belong to a single component. Multiple Event Sets can be defined at the same time, but only one per component can be active. For details on managing Event Sets, including function calls and example code, click [here](https://github.com/icl-utk-edu/papi/wiki/PAPI-EventSets) or on the title above.
