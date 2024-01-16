@@ -3,8 +3,8 @@ The options of the PAPI library or a specific event set can be obtained and set 
 
 ### C:
  
-	PAPI_get_opt(option, ptr)
-	PAPI_set_opt(option, ptr)
+	PAPI_get_opt(option, *ptr)
+	PAPI_set_opt(option, *ptr)
  
 ### Fortran:
  
@@ -45,7 +45,7 @@ The options of the PAPI library or a specific event set can be obtained and set 
 |PAPI\_DATA\_ADDRESS|	Set data address range to restrict event counting for event set specified in ptr->addr.eventset. Starting and ending addresses are specified in ptr->addr.start and ptr->addr.end, respectively. If exact addresses cannot be instantiated, offsets are returned in ptr->addr.start_off and ptr->addr.end_off. Currently implemented on Itanium only.
 |PAPI\_INSTR\_ADDRESS	| Set instruction address range as described above. Itanium only.
 
-* *ptr* -- is a pointer to a structure that acts as both an input and output parameter. It is defined in papi.h and below.
+* **ptr* -- is a pointer to a structure that acts as both an input and output parameter. It is defined in papi.h and below.
 * *EventSet* -- input; a reference to an EventSetInfo structure
 * *clockrate* -- output; cycle time of this CPU in MHz; *may* be an estimate generated at init time with a quick timing routine
 * *domain* -- output; execution domain for which events are counted
@@ -64,7 +64,7 @@ Note that a number of options are available as separate entry points in both C a
 * PAPI_get_component_info -- get information about the component features.
 * PAPI_set_debug -- set the current debug level for PAPI.
 * PAPI_set_domain -- set the default execution domain for new event sets.
-* PAPI_set_granularity -- get/Set the default granularity for new event sets.
+* PAPI_set_granularity -- get/set the default granularity for new event sets.
 * PAPI_set_multiplex -- convert a standard event set to a multiplexed event set.
 
 The PAPI\_option\_t structure is actually a union of structures that provide specific information for each of the options defined in the table above. This union is defined as shown below:
@@ -208,7 +208,7 @@ typedef struct _papi_program_info {
     PAPI_address_map_t address_info;
 } PAPI_exe_info_t;
 ``` 
-For **PAPI\_COMPONENT**:
+For **PAPI\_CMPINFO**:
 ```c
 typedef struct _papi_component_option {
      char name[PAPI_MAX_STR_LEN];            /* Name of the component we're using */
