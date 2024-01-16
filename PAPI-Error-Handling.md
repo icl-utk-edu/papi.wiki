@@ -46,7 +46,7 @@ Error codes can be converted to error messages by calling the following low-leve
 
 ### C:
  	PAPI_strerror(code)
-	PAPI_perror(message)
+	PAPI_perror(*message)
  
 ### Fortan:
  
