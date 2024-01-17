@@ -57,6 +57,5 @@ int main()
 ```    
 
 ## Possible output
-```c
-Real_time: 0.000053 Proc_time: 0.000052 flpops: 7976 MFLOPS: 153.384613
-```
+
+    Real_time: 0.000053 Proc_time: 0.000052 flpops: 7976 MFLOPS: 153.384613
