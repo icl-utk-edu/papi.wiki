@@ -145,10 +145,9 @@ The following table list all available components.
 # Example Code
 Throughout this overview are a number of blocks of example code. It is our intention that this code will be executable by simply copying it into a file, compiling it, and linking it to the PAPI library. Many code blocks will reference a error handling function called handle_error(). The version of handle_error() that is implemented in example code blocks can be seen below:
 
- 
-	#include <stdlib.h>
+	#include <papi.h> 
 	#include <stdio.h>
-	#include <papi.h>
+	#include <stdlib.h>
 	
 	void handle_error (int retval)
 	{
