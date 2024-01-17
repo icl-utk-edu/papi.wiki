@@ -62,7 +62,7 @@ The following code is the minimum necessary library code for creating an SDE. Le
 long long local_var;
 
 void mintest_init(void){
-    local_var =0;
+    local_var = 0;
     papi_handle_t *handle = papi_sde_init("Min Example Code");
     papi_sde_register_counter(handle, "Example Event", PAPI_SDE_RO|PAPI_SDE_DELTA, PAPI_SDE_long_long, &local_var);
 }
@@ -93,17 +93,32 @@ The following code demonstrates the use of counter groups and function-pointers 
 
 
 ```c
-static const char *ev_names[4] = {
+
+static double comp_value;
+static long long int total_iter_cnt, low_wtrmrk, high_wtrmrk;
+static papi_handle_t handle;
+
+static const char *ev_names[4] = { 
     "COMPUTED_VALUE",
     "TOTAL_ITERATIONS",
     "LOW_WATERMARK_REACHED",
     "HIGH_WATERMARK_REACHED"
 };
 
-long long int compute_sde( void *param );
+long long counter_accessor_function( void *param ){
+    long long ll; 
+    double *dbl_ptr = (double *)param;
+
+    // Scale the variable by a factor of two. Real libraries will do meaningful work here.
+    double value = *dbl_ptr * 2.0;
+
+    // Copy the bits of the result in a long long int.
+    (void)memcpy(&ll, &value, sizeof(double));
+
+    return ll; 
+}
 
 void simple_init(void){
-
     // Initialize library specific variables
     comp_value = 0.0;
     total_iter_cnt = 0;
@@ -112,7 +127,7 @@ void simple_init(void){
 
     // Initialize PAPI SDEs
     handle = papi_sde_init("Simple");
-    papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, compute_sde, &comp_value);
+    papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);
     papi_sde_register_counter(handle, ev_names[1], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &total_iter_cnt);
     papi_sde_register_counter(handle, ev_names[2], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &low_wtrmrk);
     papi_sde_register_counter(handle, ev_names[3], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &high_wtrmrk);
@@ -124,7 +139,7 @@ void simple_init(void){
 ```
 
 In addition to registering counters as the example in the previous section did, this code uses two more SDE features. First, it registers a function-pointer counter by calling the function:  
-  `papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, compute_sde, &comp_value);`
+  `papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);`
 
 The first four parameters of this call have the same semantics as in the case of `papi_sde_register_counter()`. However, the fifth parameter is a pointer to a callback function (instead of a pointer to a counter). This function will be called by PAPI when the application makes a call to PAPI_read(), or PAPI_stop(). Therefore, using this functionality a library can create events whose value is computed at run-time and does not necessarily correspond to a program variable. The last parameter is a user-specified pointer that is opaque to PAPI, and it will be passed by PAPI to the callback when it is called.
 
