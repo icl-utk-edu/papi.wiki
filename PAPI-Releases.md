@@ -1,13 +1,13 @@
 # PAPI Releases
 
-* [PAPI 7.1.0 Release](#markdown-header-papi-710-release) December 20, 2023
-* [PAPI 7.0.1 Release](#markdown-header-papi-701-release) March 13, 2023
-* [PAPI 7.0.0 Release](#markdown-header-papi-700-release) November 15, 2022
-* [PAPI 6.0.0.1 Bug Fix Release](#markdown-header-papi-6001-bug-fix-release) April 3, 2020
-* [PAPI 6.0.0 Release](#markdown-header-papi-600-release) March 4, 2020
-* [PAPI 5.7.0 Release](#markdown-header-papi-570-release) March 4, 2019
-* [PAPI 5.6.0 Release](#markdown-header-papi-560-release) December 20, 2017
-* [PAPI 5.5.1 Release](#markdown-header-papi-551-release) November 18, 2016
+* [PAPI 7.1.0 Release](#papi-710-release) December 20, 2023
+* [PAPI 7.0.1 Release](#papi-701-release) March 13, 2023
+* [PAPI 7.0.0 Release](#papi-700-release) November 15, 2022
+* [PAPI 6.0.0.1 Bug Fix Release](#papi-6001-bug-fix-release) April 3, 2020
+* [PAPI 6.0.0 Release](#papi-600-release) March 4, 2020
+* [PAPI 5.7.0 Release](#papi-570-release) March 4, 2019
+* [PAPI 5.6.0 Release](#papi-560-release) December 20, 2017
+* [PAPI 5.5.1 Release](#papi-551-release) November 18, 2016
 
 
 ***
@@ -202,21 +202,21 @@ For specific and detailed information on changes made for this release, see Chan
 
 ## Some Major Changes for PAPI 5.7 include:
 
-* Added the component PCP (Performance Co-Pilot, IBM) which allows access toPCP events via the PAPI interface.
+* Added the component PCP (Performance Co-Pilot, IBM) which allows access to PCP events via the PAPI interface.
 * Added support for IBM POWER9 processors.
 * Added power monitoring support for AMD Fam17h architectures via RAPL.
 * Added power capping support for NVIDIA GPUs.
-* Added benchmarks and testing for the “nvml” component, which allowspower-management (reporting and setting) for NVIDIA GPUs.
-* Re-implementation of the “cuda” component to better handle GPU events,metrics (values computed from multiple events), and NVLink events, each ofwhich have differently handling requirements and may require separate readgroupings.
-* Enhanced NVLink support, and added additional tests and example code forNVLink (high-speed GPU interconnect).
+* Added benchmarks and testing for the “nvml” component, which allows power-management (reporting and setting) for NVIDIA GPUs.
+* Re-implementation of the “cuda” component to better handle GPU events,metrics (values computed from multiple events), and NVLink events, each of which have differently handling requirements and may require separate read groupings.
+* Enhanced NVLink support, and added additional tests and example code for NVLink (high-speed GPU interconnect).
 * Extension of test suite with more advanced testing: attach_cpu_sys_validate,attach_cpu_validate, event_destroy test, openmp.F test, attach_validate test(rdpmc issue).
 
 
 ## Other Changes include:
 
 * ARM64 configuration now works with newer Linux kernels (>=3.19).
-* As part of the “cuda” component, expanded CUPTI-only tests to distinguishbetween PAPI or non-PAPI issues with NVIDIA events and metrics.
-* Many memory leaks have been corrected. Not all, some 3rd party librarycodes still exhibit memory leaks.
+* As part of the “cuda” component, expanded CUPTI-only tests to distinguish between PAPI or non-PAPI issues with NVIDIA events and metrics.
+* Many memory leaks have been corrected. Not all, some 3rd party library codes still exhibit memory leaks.
 * Better reporting and error handling of bugs. Changes to “infiniband_umad”name reporting to distinguish it from the “infiniband” component.
 * Cleaning up of the source code, added documentation and test/utility files.
 
@@ -239,7 +239,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 # PAPI 5.6.0 Release
 ***
 
-PAPI 5.6.0 was released December 20, 2017. It contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events.  Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
+PAPI 5.6.0 was released December 20, 2017. It contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events. Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
 
 For specific and detailed information on changes made in this release, see ChangeLogP560.txt for keywords of interest or go directly to the PAPI git repository.
 
@@ -287,7 +287,7 @@ To verify the integrity of the download, check the MD5 hash "md5sum papi-5.6.0.t
 # PAPI 5.5.1 Release 
 ***
 
-PAPI 5.5.1 was released November, 18, 2016. This is a point release intended primarily to add support for uncore performance monitoring events on Intel Xeon Phi Knights Landing (KNL).  Other minor bugfixes have also been made.
+PAPI 5.5.1 was released November, 18, 2016. This is a point release intended primarily to add support for uncore performance monitoring events on Intel Xeon Phi Knights Landing (KNL).  Other minor bug fixes have also been made.
 
 For specific and detailed information on changes made in this release, see ChangeLogP551.txt for keywords of interest or go directly to the PAPI git repository.
 
