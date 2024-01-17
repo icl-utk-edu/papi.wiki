@@ -9,7 +9,7 @@ To use PAPI in your own programs:
 * Read the [Overview of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview).
 * Try out the utility programs in /utils to see what's in your system.
 * Try a test program. Source for a number of tests in both C and FORTRAN are
-  available in the src/tests/ and src/ftests/ directories. Find a program
+  available, these can be found in the src/tests/ and src/ftests/ directories respectively. Find a program
   that's similar to what you want to do. Make sure you can build it and run it.
 * Write a test program of your own, exercising the PAPI events and features of
   interest to you.
