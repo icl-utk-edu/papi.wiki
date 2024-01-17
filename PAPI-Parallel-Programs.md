@@ -14,10 +14,10 @@ For those on highly modified systems, the user should take care to set the scope
 Thread support in the PAPI library can be initialized by calling the following low-level function:
 
 #### C:
-	int PAPI_thread_init(unsigned long(*handle)(void));
+	int PAPI_thread_init(unsigned long int (*handle) (void));
 
 #### Fortran:
-	PAPIF_thread_init( C_INT FUNCTION handle, C_INT check )
+	PAPIF_thread_init(C_INT FUNCTION handle, C_INT check)
 
 #### Arguments
 * *handle* -- Pointer to a routine that returns the current thread ID as an unsigned long.
@@ -95,7 +95,7 @@ For more code examples of using Pthreads and OpenMP with PAPI, see ctests/zero_p
 ## MPI
 MPI is an acronym for Message Passing Interface. MPI is a library specification for message-passing, proposed as a standard by a broadly based committee of vendors, implementers, and users. MPI was designed for high performance on both massively parallel machines and on workstation clusters.
 
-PAPI supports MPI. When using timers in applications that contain multiplexing, profiling, and overflow, MPI uses a default virtual timer and must be converted to a real timer in order to for the application to work properly. Otherwise, the application will exit.
+PAPI supports MPI. When using timers in applications that contain multiplexing, profiling, and overflow, MPI uses a default virtual timer and must be converted to a real timer in order for the application to work properly. Otherwise, the application will exit.
 
 Optionally, several supported tools including TAU and Score-P can be used to implement PAPI with MPI. The following is a code example of using MPI’s PI program with PAPI:
 ```c
