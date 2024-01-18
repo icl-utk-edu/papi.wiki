@@ -26,13 +26,13 @@ We assume that you have tried to install the [lastest PAPI release](https://gith
 ***
 ## If PAPI was installed successfully:
 
-1. What version of PAPI are you using?
+1. What version of PAPI are you using (run below command in papi/src)?
 
-		$ papi_version
+		$ ( cd path_to_your_papi_install/bin && ./papi_version )
 
 2. What components have been installed with your PAPI build (run below command in papi/src)? 
 
-		$ ( cd path_to_your_papi_install/bin && papi_component_avail )
+		$ ( cd path_to_your_papi_install/bin && ./papi_component_avail )
 
 	Please provide the whole output including hardware information as an attached file.
 
