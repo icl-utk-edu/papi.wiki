@@ -67,6 +67,7 @@ void mintest_init(void){
     papi_sde_register_counter(handle, "Example Event", PAPI_SDE_RO|PAPI_SDE_DELTA, PAPI_SDE_long_long, &local_var);
 }
 ```
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Minimal/` make sure you have included `sde_lib.h`, `papi.h`, and `stdio.h`.
 
 This code assumes that `mintest` has an internal variable (`local_var`) that counts some event that occurs inside the library, which the developers wish to export to the outside world. To do so, the library needs to call some `papi_sde` functions.
 
@@ -126,8 +127,8 @@ void simple_init(void){
     high_wtrmrk = 0;
 
     // Initialize PAPI SDEs
-    handle = papi_sde_init("Simple");
-    papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);
+    handle = papi_sde_init("Simple2");
+    papi_sde_register_counter_cb(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);
     papi_sde_register_counter(handle, ev_names[1], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &total_iter_cnt);
     papi_sde_register_counter(handle, ev_names[2], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &low_wtrmrk);
     papi_sde_register_counter(handle, ev_names[3], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &high_wtrmrk);
@@ -137,6 +138,7 @@ void simple_init(void){
     return;
 }
 ```
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Simple2/` make sure you have included `sde_lib.h`, `papi.h`, and `string.h`.
 
 In addition to registering counters as the example in the previous section did, this code uses two more SDE features. First, it registers a function-pointer counter by calling the function:  
   `papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);`
@@ -171,9 +173,33 @@ Since the introduction of the sde component in PAPI, the utility `papi_native_av
 This function will be called by papi_native_avail and the parameter it takes is a pointer to a structure that contains function pointers to all SDE functions. The following code shows an example of how this function could be implemented. Note that this function is *not* supposed to be called by other library functions or normal applications. It is only a hook for the utility papi_native_avail to be able to discover the SDEs that are exported by a library. Therefore the pointers to the actual counters can be NULL, since they will never be dereferenced. 
 
 ```c
+static double comp_value;
+static long long int total_iter_cnt, low_wtrmrk, high_wtrmrk;
+static papi_handle_t handle;
+
+static const char *ev_names[4] = { 
+    "COMPUTED_VALUE",
+    "TOTAL_ITERATIONS",
+    "LOW_WATERMARK_REACHED",
+    "HIGH_WATERMARK_REACHED"
+};
+
+long long counter_accessor_function( void *param ){
+    long long ll; 
+    double *dbl_ptr = (double *)param;
+
+    // Scale the variable by a factor of two. Real libraries will do meaningful work here.
+    double value = *dbl_ptr * 2.0;
+
+    // Copy the bits of the result in a long long int.
+    (void)memcpy(&ll, &value, sizeof(double));
+
+    return ll; 
+}
+
 papi_handle_t papi_sde_hook_list_events( papi_sde_fptr_struct_t *fptr_struct){
-    handle = fptr_struct->init("Simple");
-    fptr_struct->register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, compute_sde, &comp_value);
+    handle = fptr_struct->init("Simple2");
+    fptr_struct->register_counter_cb(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);
     fptr_struct->register_counter(handle, ev_names[1], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &total_iter_cnt);
     fptr_struct->register_counter(handle, ev_names[2], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &low_wtrmrk);
     fptr_struct->register_counter(handle, ev_names[3], PAPI_SDE_RO|PAPI_SDE_DELTA,   PAPI_SDE_long_long, &high_wtrmrk);
@@ -189,6 +215,8 @@ papi_handle_t papi_sde_hook_list_events( papi_sde_fptr_struct_t *fptr_struct){
     return handle;
 }
 ```
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Simple2/` make sure you have included `sde_lib.h`, `papi.h`, and `string.h`.
+
 ---
 
 ## Created Counter example ##
@@ -200,6 +228,8 @@ Created Counters (CCs) are SDEs that are managed internally by PAPI, in contrast
 The following example shows the creation and update of a CC.
 
 ```c
+#define MY_EPSILON 0.0001
+
 static const char *event_names[1] = {
     "epsilon_count"
 };
@@ -231,6 +261,7 @@ void cclib_do_work(void){
     return;
 }
 ```
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Created_Counter/` make sure you have included `sde_lib.h`, `papi.h`, `stdlib.h`, and `unistd.h`.
 
 ### Using the Overflow mechanism to monitor a Created Counter ###
 
@@ -287,6 +318,7 @@ void recorder_do_work_(void){
     return;
 }
 ```
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Recorder/` make sure you have included `sde_lib.h`, `papi.h` and `stdlib.h`.
 
 Just as is the case with registering counters, the creation of a recorder happens only once. However, in order to record elements, the library code must call the function `papi_sde_record()` for every element that must be recorded. This function takes as parameters:  
 
