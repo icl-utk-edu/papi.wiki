@@ -16,7 +16,7 @@ Event Sets are user-defined groups of hardware events (preset or native), which 
 An event set can be created by calling the following low-level function:
 
 ### C:
- 
+        
 	PAPI_create_eventset(*EventSet)
 
 
