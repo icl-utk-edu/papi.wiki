@@ -68,6 +68,6 @@ Example:
 
 ```
 #!bash
-gcc hello_world.c -I/${PAPI_DIR}/include -L/${PAPI_DIR}/lib -o hello_world -lpapi
-./hello_world
+gcc your_hello_world.c -I/${PAPI_DIR}/include -L/${PAPI_DIR}/lib -o your_hello_world -lpapi
+./your_hello_world
 ```
