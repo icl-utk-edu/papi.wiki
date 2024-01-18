@@ -30,9 +30,9 @@ We assume that you have tried to install the [lastest PAPI release](https://gith
 
 		$ papi_version
 
-2. What are the components PAPI has been installed with? 
+2. What components have been installed with your PAPI build (run below command in papi/src)? 
 
-		$ papi_component_avail
+		$ ( cd path_to_your_papi_install/bin && papi_component_avail )
 
 	Please provide the whole output including hardware information as an attached file.
 
