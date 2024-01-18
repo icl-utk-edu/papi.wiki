@@ -11,7 +11,7 @@ It should also be noted that the low-level interface could be used in conjunctio
 
 The low-level API is only as powerful as the substrate upon which it is built. Thus, some features may not be available on every platform. The converse may also be true, that more advanced features may be available on every platform and defined in the header file. Therefore, the user is encouraged to read the documentation for each platform carefully. There are approximately 50 functions that represent the low-level API. For an example using the low-level interface, see the Low Level Code Example [below](#low-level-code-example), or src/ctests/low_level.c in the PAPI source distribution.
 
-**Note that most functions are implemented in both C and Fortran, but some are implemented in only one of these two languages. For full details on the calling semantics of these functions, please refer to the [PAPI Programmer’s Reference](http://icl.cs.utk.edu/papi/docs/).**
+**Note that most functions are implemented in both C and Fortran, but some are implemented in only one of these two languages. For full details on the calling semantics of these functions, please refer to the [PAPI Programmer’s Reference](https://icl.utk.edu/projectsdev/papi/docs/).**
 
 ***
 # Initializing the Low Level API
