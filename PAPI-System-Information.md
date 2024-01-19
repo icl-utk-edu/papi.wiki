@@ -60,16 +60,24 @@ int main()
 		
     printf("Start of user program is at %p\n",prginfo->address_info.text_start);
     printf("End of user program is at %p\n",prginfo->address_info.text_end);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 ### Possible Output
  
 	Start of user program is at 0x4000000000000f20
 	End of user program is at 0x4000000000034e00
- 
-In C, on success, the function returns a non-NULL pointer and on error, NULL is returned.
 
-In Fortran, on success, the function returns PAPI\_OK and on error, a non-zero error code is returned.
+
+	PASSED
+
+In C, on success, the PAPI functions returns a non-NULL pointer and the possible above output is returned. On error, a non-zero error code is returned.
+
+In Fortran, on success, the PAPI function returns PAPI\_OK and on error, a non-zero error code is returned.
 
 ## Hardware Information
 Information about the system hardware can be obtained by using the following low-level function:
@@ -128,15 +136,24 @@ int main()
         handle_error(-1);
 		
     printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ``` 
 ### Possible Output
  
 	1 CPUs at 733.000000 Mhz.
- 
-In C, on success, this function returns a non-NULL pointer and on error, NULL is returned.
 
-In Fortran, on success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
+
+	PASSED
+
+
+In C, on success, this PAPI function returns a non-NULL pointer and the possible above output is returned. On error, a non-zero error code is returned.
+
+In Fortran, on success, this PAPI function returns PAPI\_OK and on error, a non-zero error code is returned.
 
 ## Component Information
 Implementation details about the current component features can be obtained by using the following low-level function:
@@ -181,13 +198,20 @@ int main()
         handle_error(-1);
 
     printf("num_preset_events: %d\n",cmpinfo->num_preset_events);
-
     printf("num_native_events: %d\n",cmpinfo->num_native_events);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 ## Possible Output
  
 	num_preset_events: 47
 	num_native_events: 193
- 
-On success, this function returns a non-NULL pointer and on error, NULL is returned.
+
+
+	PASSED
+
+On success, this PAPI function returns a non-NULL pointer and the possible above output is returned. On error, a non-zero error code is returned.
