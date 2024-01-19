@@ -73,6 +73,7 @@ int main()
 ### Output
     PASSED
    
+On success, all functions return PAPI_OK and on error, a non-zero error code is returned
 
 ### Fortran:
 ```fortran
