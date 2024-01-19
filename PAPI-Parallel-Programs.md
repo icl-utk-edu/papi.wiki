@@ -75,7 +75,7 @@ int main()
 #### Possible Output
 	Initial thread id is: 0
 
-On success, this function returns a valid thread identifier and on error, (unsigned long int) –1 is returned.
+On success, this PAPI function returns a valid thread identifier and the possible above output is returned. On error, a non-zero error code is returned.
 
 ### Thread Utilities
 Four more utility functions related to threads are available in PAPI. These functions allow you to register a newly created thread to make it available for reference by PAPI, to remove a registered thread in cases where thread ids may be reused by the system, and to create and access thread-specific storage in a platform independent fashion for use with PAPI. These functions are shown below in C; The first two functions are also available in Fortran:
@@ -196,3 +196,5 @@ int main(int argc, char **argv)
 	Enter the number of intervals: (0 quits) 0
 	After reading counters: 117393
 	After stopping counters: 122921
+
+On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
