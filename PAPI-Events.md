@@ -170,6 +170,7 @@ If PAPI\_TOT\_INS is available on your system you will see something similar to 
 	This event is available on this hardware.
 	There are 56 PRESET events after PAPI_TOT_INS.
 
+
 	PASSED
  
 In the above code example, PAPI\_query\_event is used to see if a preset (PAPI\_TOT\_INS) exists, PAPI\_get\_event\_info is used to query details about the event, and PAPI\_enum\_event is used to count the number of events in the preset list after this preset.
@@ -257,6 +258,7 @@ int main()
 	Code: 40000078
 	Name: RET_SEG_RENAMES
 	Code: 40000079
+
 
 	PASSED
  
