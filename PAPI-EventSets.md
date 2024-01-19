@@ -99,8 +99,16 @@ int main()
     retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
     if (retval != PAPI_OK)
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ```
+### Output
+    PASSED
+
 
 On success, both of these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -191,8 +199,15 @@ int main()
     retval = PAPI_stop(EventSet, values);
     if (retval != PAPI_OK)
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ``` 
+### Output
+    PASSED
 
 On success, these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -290,8 +305,15 @@ int main()
     retval = PAPI_remove_event(EventSet, PAPI_TOT_INS);
     if (retval != PAPI_OK)
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0);    
 }
 ```
+### Output
+    PASSED
 
 On success, these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -360,8 +382,15 @@ int main()
     retval = PAPI_destroy_eventset(&EventSet);
     if (retval != PAPI_OK)
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ```
+### Output
+    PASSED
 
 On success, these functions return PAPI\_OK and on error, a non-zero error code is returned.
 
@@ -446,6 +475,11 @@ int main ()
         handle_error(retval);
 	
     printf("State is now %d\n", status);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 
@@ -454,6 +488,10 @@ int main ()
 
 	State is now 1
 	State is now 2
+
+
+	PASSED
+
  
 
 On success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
