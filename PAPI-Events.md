@@ -54,8 +54,8 @@ int main()
 	
     /* Executes if all low-level PAPI
     function calls returned PAPI_OK */
-    printf("PASSED\n");
-    exit(0);
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 ### Output
@@ -154,7 +154,11 @@ int main()
     while (PAPI_enum_event(&i, PAPI_ENUM_EVENTS) == PAPI_OK)
         retval++;
     printf ( "There are %d PRESET events after PAPI_TOT_INS.\n", retval );
-    exit(0);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ``` 
 ### Output
@@ -163,6 +167,8 @@ If PAPI\_TOT\_INS is available on your system you will see something similar to 
 
 	This event is available on this hardware.
 	There are 56 PRESET events after PAPI_TOT_INS.
+
+	PASSED
  
 In the above code example, PAPI\_query\_event is used to see if a preset (PAPI\_TOT\_INS) exists, PAPI\_get\_event\_info is used to query details about the event, and PAPI\_enum\_event is used to count the number of events in the preset list after this preset.
 
@@ -228,6 +234,11 @@ int main()
             printf("Name: %s\nCode: %x\n", EventCodeStr, EventCode);
 		
     } while (PAPI_enum_event(&EventCode, 0) == PAPI_OK);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0);    
 }
 ```
 ### Output
@@ -244,8 +255,9 @@ int main()
 	Code: 40000078
 	Name: RET_SEG_RENAMES
 	Code: 40000079
- 
 
+	PASSED
+ 
 The output will vary depending on the platform. This was generated on an Intel Pentium III processor.
 
 On success, all the functions return PAPI\_OK and on error, a non-zero error code is returned.
