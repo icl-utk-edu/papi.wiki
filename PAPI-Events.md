@@ -62,6 +62,8 @@ int main()
  
 	PASSED
 
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
+
 For more code examples using native events, see ctests/native.c and util/native_avail.c in the papi source distribution.
 
 ## Preset Events
@@ -172,7 +174,7 @@ If PAPI\_TOT\_INS is available on your system you will see something similar to 
  
 In the above code example, PAPI\_query\_event is used to see if a preset (PAPI\_TOT\_INS) exists, PAPI\_get\_event\_info is used to query details about the event, and PAPI\_enum\_event is used to count the number of events in the preset list after this preset.
 
-On success, all three of these functions return PAPI\_OK, and on error, a non-zero error code is returned.
+On success, all three of these PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
 
 ## Event Translation
 A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats:
@@ -260,4 +262,4 @@ int main()
  
 The output will vary depending on the platform. This was generated on an Intel Pentium III processor.
 
-On success, all functions return PAPI\_OK and on error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
