@@ -89,6 +89,6 @@ int main()
 ### Expected Output
     PASSED
 
-On success, this function will print PASSED and on error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
 For more code examples, see ctests/overflow.c, ctests/overflow_twoevents.c or ctests/overflow_pthreads.c in the papi source distribution.
