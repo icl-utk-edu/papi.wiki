@@ -93,7 +93,6 @@ int main()
 
     
     PASSED
-
 On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
 ***
 # Low Level Code Example
