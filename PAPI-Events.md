@@ -260,4 +260,4 @@ int main()
  
 The output will vary depending on the platform. This was generated on an Intel Pentium III processor.
 
-On success, all the functions return PAPI\_OK and on error, a non-zero error code is returned.
+On success, all functions return PAPI\_OK and on error, a non-zero error code is returned.
