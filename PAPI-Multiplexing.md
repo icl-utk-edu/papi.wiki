@@ -121,63 +121,7 @@ int main()
 ### Output 
     PASSED
 
-
-
-<!---
-```c
-#include <papi.h>
-	 
-int retval, i, EventSet = PAPI_NULL, max_to_add = 6, j = 0;
-long long *values;
-const PAPI_preset_info_t *pset;
-	 
-main()
-{
-    /* Initialize the PAPI library */
-    retval = PAPI_library_init(PAPI_VER_CURRENT);
-    if (retval != PAPI_VER_CURRENT) handle_error(1);
-	 
-    /* Enable and initialize multiplex support */
-    retval = PAPI_multiplex_init();
-    if (retval != PAPI_OK) handle_error(retval);
-	 
-    /* Create an EventSet */
-    retval = PAPI_create_eventset(&EventSet);
-    if (retval != PAPI_OK) handle_error(retval);
-	 
-    /* Assign it to the CPU component */
-    retval = PAPI_assign_eventset_component(EventSet, 0);
-    if (retval != PAPI_OK) handle_error(retval);
-	 
-    /* Convert the EventSet to a multiplexed event set */
-    retval = PAPI_set_multiplex(EventSet);
-    if (retval != PAPI_OK) handle_error(retval);
-	 
-    for (i=0;i<PAPI_MAX_PRESET_EVENTS;i++)
-    {
-        if ((PAPI_query_event (i | PAPI_PRESET) == PAPI_OK)
-	&& ((i | PAPI_PRESET) != PAPI_TOT_CYC))
-	{
-	    retval = PAPI_add_event(&EventSet, pset->event_code);
-	    if (retval != PAPI_OK) handle_error(retval);
-	 
-	    if (++j >= max_to_add)
-	        break;
-	 }
-    }
-	 
-    values = (long_long *)malloc(max_to_add*sizeof(long_long));
-    if (values == NULL)
-	handle_error(1);
-	 
-    /* Start counting events */
-    retval = PAPI_start(EventSet);
-    if (retval != PAPI_OK) handle_error(retval);
-}
-```
---->
-
-On success, all functions return PAPI_OK and on error, a non-zero error code is returned
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
 For more code examples, see ctests/multiplex1.c and ctests/multiplex2.c.
 
