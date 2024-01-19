@@ -109,7 +109,7 @@ int main()
 ### Output
     PASSED
 
-On success, both of these functions return PAPI\_OK and the above output is printed. On error, a non-zero error code is returned.
+On success, both of these PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
 
 ## Starting, Reading, Adding to, and Stopping an Event Set
@@ -208,7 +208,7 @@ int main()
 ### Output
     PASSED
 
-On success, all PAPI functions return PAPI\_OK and the above output is printed. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
 ## Resetting Events in an Event Set
 
@@ -314,7 +314,7 @@ int main()
 ### Output
     PASSED
 
-On success, all PAPI functions return PAPI\_OK and the above output is printed. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
 
 ## Emptying and Destroying an Event Set
@@ -391,7 +391,7 @@ int main()
 ### Output
     PASSED
 
-On success, all PAPI functions return PAPI\_OK and the above output is printed. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
 
 ## The State of an Event Set
@@ -493,4 +493,4 @@ int main ()
 
  
 
-On success, all PAPI functions return PAPI\_OK and the above output is printed. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
