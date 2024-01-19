@@ -311,11 +311,19 @@ int main()
     retval = PAPI_set_opt(PAPI_DOMAIN, &options);
     if (retval != PAPI_OK)
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0);     
 }
 ``` 
 ### Possible output (varies on different platforms):
  
 	This machine has 5 counters.
+
+
+	PASSED
  
 On success, these functions return PAPI_OK and on error, a non-zero error code is returned.
 
