@@ -60,13 +60,23 @@ int main()
     end_usec = PAPI_get_real_usec();
 			
     printf("Wall clock cycles: %lld\n", end_cycles - start_cycles);
-    printf("Wall clock time in microseconds: %lld\n", end_usec - start_usec); 
+    printf("Wall clock time in microseconds: %lld\n", end_usec - start_usec);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 ### Possible Output
  
 	Wall clock cycles: 100173
 	Wall clock time in microseconds: 136
+
+	
+	PASSED
+
+On success, all PAPI functions return PAPI_OK and the possible above output is returned. On error, a non-zero error code is returned.
  
 ## Virtual Time
 Virtual time can be acquired in clock cycles and microseconds by calling the following low-level functions, respectively:
@@ -122,10 +132,21 @@ int main()
     end_usec = PAPI_get_virt_usec();
 			
     printf("Virtual clock cycles: %lld\n", end_cycles - start_cycles);
-    printf("Virtual clock time in microseconds: %lld\n", end_usec - start_usec); 
+    printf("Virtual clock time in microseconds: %lld\n", end_usec - start_usec);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ``` 
 ### Possible Output
  
 	Virtual clock cycles: 715408
 	Virtual clock time in microseconds: 976
+
+
+	PASSED
+
+
+On success, all PAPI functions return PAPI_OK and the possible above output is returned. On error, a non-zero error code is returned.
