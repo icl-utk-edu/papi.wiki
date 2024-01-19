@@ -92,8 +92,17 @@ On success, all PAPI functions return PAPI\_OK and the above output is returned.
           if ( retval .NE. PAPI_OK ) then
               write (*,*) "PAPIf_hl_region_end failed!"
           end if
+          
+          !Executes if all low-level PAPI
+          !function calls returned PAPI_OK
+          write (*,*) "PASSED"
       end program main
 ```
+### Output
+    PASSED
+   
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
+
 **Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside of a region. However, the name argument must match the corresponding region name. It should also be noted, that a marked region is thread-local and therefore has to be in the same thread. If the programmer wants to mix high-level and low-level API calls, he must call PAPI_hl_stop() if low-level calls are used after a marked region.
     
 #### Measurement Run:
