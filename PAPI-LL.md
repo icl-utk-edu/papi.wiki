@@ -76,6 +76,11 @@ int main()
     fprintf(stdout, "MAJOR:    %d\n", PAPI_VERSION_MAJOR(retval));
     fprintf(stdout, "MINOR:    %d\n", PAPI_VERSION_MINOR(retval));
     fprintf(stdout, "REVISION: %d\n", PAPI_VERSION_REVISION(retval));
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
  
@@ -85,6 +90,9 @@ int main()
     MAJOR:    7
     MINOR:    1
     REVISION: 0
+
+    
+    PASSED
 
  
 ***
@@ -171,6 +179,11 @@ int main()
         handle_error(retval);
 
     printf("After stopping the counters: %lld\n",values[0]);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 ### Possible Output:
@@ -178,6 +191,9 @@ int main()
     After reading the counters: 90833
     After adding the counters: 181619
     After stopping the counters: 91940
+
+
+    PASSED
 
 Notice that in order to get the desired results (the second line approximately twice as large as the first line), PAPI_reset was called to reset the counters, since PAPI_read did not reset the counters.
 
@@ -265,7 +281,12 @@ int main()
             }   
         }   
     }   
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
     PAPI_shutdown();
-    exit(EXIT_SUCCESS);
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ```
+### Output
+    PASSED
