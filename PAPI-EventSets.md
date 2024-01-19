@@ -494,4 +494,4 @@ int main ()
 
  
 
-On success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
+On success, these function returns PAPI\_OK and on error, a non-zero error code is returned.
