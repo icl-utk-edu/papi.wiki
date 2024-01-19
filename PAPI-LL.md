@@ -94,7 +94,7 @@ int main()
     
     PASSED
 
- 
+On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
 ***
 # Low Level Code Example
 The following is a simple code example that applies the same technique as the High Level example, except it uses the Low Level API:
@@ -197,6 +197,8 @@ int main()
 
 Notice that in order to get the desired results (the second line approximately twice as large as the first line), PAPI_reset was called to reset the counters, since PAPI_read did not reset the counters.
 
+On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
+
 ***
 # System Detection Low Level API
 The sysdetect component comes with three additional functions that allow users to access system information.
@@ -290,3 +292,5 @@ int main()
 ```
 ### Output
     PASSED
+
+On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
