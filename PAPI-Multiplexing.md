@@ -111,8 +111,15 @@ int main()
     retval = PAPI_start(EventSet);
     if (retval != PAPI_OK) // fails because no event is being actually added within the for loop
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ```
+### Output 
+    PASSED
 
 
 
