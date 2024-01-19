@@ -177,7 +177,7 @@ main()
 ```
 --->
 
-On success, both functions return PAPI\_OK and on error, a non-zero error code is returned.
+On success, all functions return PAPI_OK and on error, a non-zero error code is returned
 
 For more code examples, see ctests/multiplex1.c and ctests/multiplex2.c.
 
