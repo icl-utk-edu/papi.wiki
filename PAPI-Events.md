@@ -52,11 +52,16 @@ int main()
     if (retval != PAPI_OK)
         handle_error(retval);
 	
-    /* Exit successfully */
-    printf("Success!\n");
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("PASSED\n");
     exit(0);
 }
 ```
+### Output
+ 
+	PASSED
+
 For more code examples using native events, see ctests/native.c and util/native_avail.c in the papi source distribution.
 
 ## Preset Events
