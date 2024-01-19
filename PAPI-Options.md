@@ -325,6 +325,6 @@ int main()
 
 	PASSED
  
-On success, these functions return PAPI_OK and on error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
 
 For more code examples, see src/ctests/second.c in the PAPI source distribution, or search the ctests codebase for PAPI\_set\_opt or PAPI\_get\_opt.
