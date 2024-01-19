@@ -79,8 +79,16 @@ int main()
     retval = PAPI_start(EventSet);
     if (retval != PAPI_OK)
         handle_error(1);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
 ```
-On success, this function returns PAPI\_OK and on error, a non-zero error code is returned.
+### Expected Output
+    PASSED
+
+On success, this function will print PASSED and on error, a non-zero error code is returned.
 
 For more code examples, see ctests/overflow.c, ctests/overflow_twoevents.c or ctests/overflow_pthreads.c in the papi source distribution.
