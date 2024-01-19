@@ -51,29 +51,37 @@ void handle_error (int retval)
 
 int main()
 {
-  int retval;
-  unsigned long int tid_retval;
+    int retval;
+    unsigned long int tid_retval;
  
-  /* Initialize the PAPI library */
-  retval = PAPI_library_init(PAPI_VER_CURRENT);
-  if (retval != PAPI_VER_CURRENT)
-      handle_error(retval);
+    /* Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
 
-  /* Initialize thread support in the PAPI library */
-  retval = PAPI_thread_init(pthread_self);
-  if (retval != PAPI_OK)
-      handle_error(retval);
+    /* Initialize thread support in the PAPI library */
+    retval = PAPI_thread_init(pthread_self);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 
-  /* Obtaining thread identifier for current thread */
-  tid_retval = PAPI_thread_id(); 
-  if (tid_retval == (unsigned long int)-1)
-    handle_error(tid_retval);
+    /* Obtaining thread identifier for current thread */
+    tid_retval = PAPI_thread_id(); 
+    if (tid_retval == (unsigned long int)-1)
+        handle_error(tid_retval);
  
-  printf("Initial thread id is: %lu\n",tid_retval);
+    printf("Initial thread id is: %lu\n",tid_retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 #### Possible Output
 	Initial thread id is: 0
+
+
+	PASSED
 
 On success, this PAPI function returns a valid thread identifier and the possible above output is returned. On error, a non-zero error code is returned.
 
@@ -113,75 +121,80 @@ void handle_error (int retval)
 
 int main(int argc, char **argv)
 {
-  int done = 0, n, myid, numprocs, i, rc, retval, EventSet = PAPI_NULL;
-  double PI25DT = 3.141592653589793238462643;
-  double mypi, pi, h, sum, x, a;
-  long_long values[1] = {(long_long) 0}; 
+    int done = 0, n, myid, numprocs, i, rc, retval, EventSet = PAPI_NULL;
+    double PI25DT = 3.141592653589793238462643;
+    double mypi, pi, h, sum, x, a;
+    long_long values[1] = {(long_long) 0}; 
  
-  MPI_Init(&argc,&argv);
-  MPI_Comm_size(MPI_COMM_WORLD,&numprocs);
-  MPI_Comm_rank(MPI_COMM_WORLD,&myid);
+    MPI_Init(&argc,&argv);
+    MPI_Comm_size(MPI_COMM_WORLD,&numprocs);
+    MPI_Comm_rank(MPI_COMM_WORLD,&myid);
  
-  /*Initialize the PAPI library */
-  retval = PAPI_library_init(PAPI_VER_CURRENT);
-  if (retval != PAPI_VER_CURRENT)
-      handle_error(retval);
+    /*Initialize the PAPI library */
+    retval = PAPI_library_init(PAPI_VER_CURRENT);
+    if (retval != PAPI_VER_CURRENT)
+        handle_error(retval);
  
-  /* Create an EventSet */
-  retval = PAPI_create_eventset(&EventSet);
-  if (retval != PAPI_OK)
-      handle_error(retval);
+    /* Create an EventSet */
+    retval = PAPI_create_eventset(&EventSet);
+    if (retval != PAPI_OK)
+        handle_error(retval);
  
-  /* Add Total Instructions Executed to our EventSet */
-  retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
-  if (retval != PAPI_OK)
-      handle_error(retval);
+    /* Add Total Instructions Executed to our EventSet */
+    retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
+    if (retval != PAPI_OK)
+        handle_error(retval);
  
-  /* Start counting */
-  retval = PAPI_start(EventSet);
-  if (retval != PAPI_OK)
-      handle_error(retval);
+    /* Start counting */
+    retval = PAPI_start(EventSet);
+    if (retval != PAPI_OK)
+        handle_error(retval);
  
-  while (!done)
-  {
-    if (myid == 0) {
-        printf("Enter the number of intervals: (0 quits) ");
-        scanf("%d",&n);
-    }   
-    MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
-    if (n == 0)
-        break;
+    while (!done)
+    {
+        if (myid == 0) {
+            printf("Enter the number of intervals: (0 quits) ");
+            scanf("%d",&n);
+        }   
+        MPI_Bcast(&n, 1, MPI_INT, 0, MPI_COMM_WORLD);
+        if (n == 0)
+            break;
  
-    h = 1.0 / (double) n;
-    sum = 0.0;
-    for (i = myid + 1; i <= n; i += numprocs) {
-        x = h * ((double)i - 0.5);
-        sum += 4.0 / (1.0 + x*x);
-    }   
+        h = 1.0 / (double) n;
+        sum = 0.0;
+        for (i = myid + 1; i <= n; i += numprocs) {
+            x = h * ((double)i - 0.5);
+            sum += 4.0 / (1.0 + x*x);
+        }   
 
-    mypi = h * sum;
-    MPI_Reduce(&mypi, &pi, 1, MPI_DOUBLE, MPI_SUM, 0,MPI_COMM_WORLD);
+        mypi = h * sum;
+        MPI_Reduce(&mypi, &pi, 1, MPI_DOUBLE, MPI_SUM, 0,MPI_COMM_WORLD);
  
-    if (myid == 0)
-        printf("pi is approximately %.16f, Error is %.16f\n",
-               pi, fabs(pi - PI25DT));
+        if (myid == 0)
+            printf("pi is approximately %.16f, Error is %.16f\n",
+                   pi, fabs(pi - PI25DT));
     }   
  
-   /* Read the counters */
-   retval = PAPI_read(EventSet, values);
-   if (retval != PAPI_OK)
-       handle_error(retval);
+    /* Read the counters */
+    retval = PAPI_read(EventSet, values);
+    if (retval != PAPI_OK)
+        handle_error(retval);
  
-   printf("After reading counters: %lld\n",values[0]);
+    printf("After reading counters: %lld\n",values[0]);
  
-   /* Start the counters */
-   retval = PAPI_stop(EventSet, values);
-   if (retval != PAPI_OK)
-       handle_error(retval);
+    /* Start the counters */
+    retval = PAPI_stop(EventSet, values);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 
-   printf("After stopping counters: %lld\n",values[0]);
+    printf("After stopping counters: %lld\n",values[0]);
 
-   MPI_Finalize();
+    MPI_Finalize();
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
 #### Possible Output
@@ -196,5 +209,8 @@ int main(int argc, char **argv)
 	Enter the number of intervals: (0 quits) 0
 	After reading counters: 117393
 	After stopping counters: 122921
+
+
+	PASSED
 
 On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
