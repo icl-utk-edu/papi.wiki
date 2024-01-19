@@ -56,15 +56,23 @@ int main()
 			
     retval = PAPI_hl_region_begin("computation");
     if ( retval != PAPI_OK )
-        handle_error(1);
+        handle_error(retval);
 		
     /* Do some computation here */
 		
     retval = PAPI_hl_region_end("computation");
     if ( retval != PAPI_OK )
-        handle_error(1);
+        handle_error(retval);
+
+     /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0); 
 }
-```    
+```
+### Output
+    PASSED
+   
 
 ### Fortran:
 ```fortran
