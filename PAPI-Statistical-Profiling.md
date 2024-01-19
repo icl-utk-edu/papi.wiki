@@ -104,5 +104,15 @@ int main()
     retval = PAPI_start(EventSet);
     if (retval != PAPI_OK)
         handle_error(retval);
+
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32mPASSED\n\033[0m");
+    exit(0);  
 }
 ```
+### Output
+
+    PASSED
+
+On success, all PAPI functions return PAPI_OK and the above output is returned. On error, a non-zero error code is returned.
