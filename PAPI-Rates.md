@@ -40,22 +40,30 @@ int main()
         printf("Could not initialize PAPI_flops.\n");
         printf("Your platform may not support floating point operation event.\n"); 
         handle_error(retval);
-  }
+    }
 
-  /* Do some computation here */
+    /* Do some computation here */
 
-  retval = PAPI_flops_rate(PAPI_FP_OPS, &real_time, &proc_time, &flpops, &mflops);
-  if (retval != PAPI_OK)
-      handle_error(retval);
+    retval = PAPI_flops_rate(PAPI_FP_OPS, &real_time, &proc_time, &flpops, &mflops);
+    if (retval != PAPI_OK)
+        handle_error(retval);
 
-  /* Print real time, proc time, flpops, and MFLOPS */
-  printf("Real_time: %f, Proc_time: %f, flpops: %lld, MFLOPS: %f\n", 
-         real_time, proc_time, flpops, mflops);
+    /* Print real time, proc time, flpops, and MFLOPS */
+    printf("Real_time: %f, Proc_time: %f, flpops: %lld, MFLOPS: %f\n", 
+           real_time, proc_time, flpops, mflops);
 
-  exit(0);
+    /* Executes if all low-level PAPI
+    function calls returned PAPI_OK */
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```    
 
 ## Possible output
 
     Real_time: 0.000053 Proc_time: 0.000052 flpops: 7976 MFLOPS: 153.384613
+
+
+    PASSED
+
+On success, all PAPI functions return PAPI_OK and the possible above output is returned. On error, a non-zero error code is returned.
