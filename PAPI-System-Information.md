@@ -160,7 +160,7 @@ Implementation details about the current component features can be obtained by u
 
 ### C:
  
-	const PAPI_component_info_t *retval = PAPI_get_component_info(int index)
+	const PAPI_component_info_t *retval = PAPI_get_component_info(int index);
  
 ### Fortran:
  
