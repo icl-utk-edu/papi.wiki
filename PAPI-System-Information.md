@@ -10,7 +10,7 @@ Information about the executable’s address space can be obtained by using the 
 
 ### C:
  
-	PAPI_get_executable_info()
+	const PAPI_exe_info_t *retval = PAPI_get_executable_info();
  
 ### Fortran:
  
@@ -56,7 +56,7 @@ int main()
 
     prginfo = PAPI_get_executable_info();
     if (prginfo == NULL)
-        exit(-1);
+        handle_error(1);
 		
     printf("Start of user program is at %p\n",prginfo->address_info.text_start);
     printf("End of user program is at %p\n",prginfo->address_info.text_end);
@@ -84,7 +84,7 @@ Information about the system hardware can be obtained by using the following low
 
 ### C:
  
-	PAPI_get_hardware_info()
+	const PAPI_hw_info_t *retval = PAPI_get_hardware_info();
  
 ### Fortran:
  
@@ -133,7 +133,7 @@ int main()
 
     hwinfo = PAPI_get_hardware_info();
     if (hwinfo == NULL)
-        handle_error(-1);
+        handle_error(1);
 		
     printf("%d CPUs at %f Mhz.\n",hwinfo->totalcpus,hwinfo->mhz);
 
@@ -160,7 +160,7 @@ Implementation details about the current component features can be obtained by u
 
 ### C:
  
-	PAPI_get_component_info(int index)
+	const PAPI_component_info_t *retval = PAPI_get_component_info(int index)
  
 ### Fortran:
  
@@ -195,7 +195,7 @@ int main()
     /* Must pass component index */
     cmpinfo = PAPI_get_component_info(0);
     if (cmpinfo == NULL)
-        handle_error(-1);
+        handle_error(1);
 
     printf("num_preset_events: %d\n",cmpinfo->num_preset_events);
     printf("num_native_events: %d\n",cmpinfo->num_native_events);
