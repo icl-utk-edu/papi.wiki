@@ -17,7 +17,7 @@ An event set can be created by calling the following low-level function:
 
 ### C:
         
-	PAPI_create_eventset(*EventSet)
+	int retval = PAPI_create_eventset(*EventSet);
 
 
 ### Fortran:
@@ -44,8 +44,8 @@ Hardware events can be added to an event set by calling the following low-level 
 ### C:
 
  
-	PAPI_add_event(EventSet, EventCode)
-	PAPI_add_events(EventSet, *EventCode, number)
+	int retval = PAPI_add_event(EventSet, EventCode);
+	int retval = PAPI_add_events(EventSet, *EventCode, number);
 
  
 ### Fortran:
@@ -119,10 +119,10 @@ Hardware events in an event set can be started, read, added, and stopped by call
 ### C:
 
  
-	PAPI_start(EventSet)
-	PAPI_read(EventSet, *values)
-	PAPI_accum(EventSet, *values)
-	PAPI_stop(EventSet, *values)
+	int retval = PAPI_start(EventSet);
+	int retval = PAPI_read(EventSet, *values);
+	int retval = PAPI_accum(EventSet, *values);
+	int retval = PAPI_stop(EventSet, *values);
 
  
 ### Fortran:
@@ -217,7 +217,7 @@ The hardware event counts in an event set can be reset to zero by calling the fo
 ### C:
 
  
-	PAPI_reset(EventSet)
+	int retval = PAPI_reset(EventSet);
 
  
 ### Fortran:
@@ -245,8 +245,8 @@ A hardware event and an array of hardware events can be removed from an event se
 ## C:
 
  
-	PAPI_remove_event(EventSet, EventCode)
-	PAPI_remove_events(EventSet, *EventCode, number)
+	int retval = PAPI_remove_event(EventSet, EventCode);
+	int retval = PAPI_remove_events(EventSet, *EventCode, number);
 
  
 ## Fortran:
@@ -323,8 +323,8 @@ All the events in an event set can be emptied and destroyed by calling the follo
 ### C:
 
  
-	PAPI_cleanup_eventset(EventSet)
-	PAPI_destroy_eventset(*EventSet)
+	int retval = PAPI_cleanup_eventset(EventSet);
+	int retval = PAPI_destroy_eventset(*EventSet);
 
  
 ### Fortran:
@@ -400,7 +400,7 @@ The counting state of an Event Set can be obtained by calling the following low-
 ### C:
 
  
-	PAPI_state(EventSet, *status)
+	int retval = PAPI_state(EventSet, *status);
 	
  
 ### Fortran:
