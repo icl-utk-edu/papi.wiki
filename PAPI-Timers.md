@@ -11,8 +11,8 @@ Real time can be acquired in clock cycles and microseconds by calling the follow
 
 ### C:
  
-	PAPI_get_real_cyc()
-	PAPI_get_real_usec()
+	long long retval = PAPI_get_real_cyc();
+	long long retval = PAPI_get_real_usec();
  
 ### Fortran:
  
@@ -83,13 +83,13 @@ Virtual time can be acquired in clock cycles and microseconds by calling the fol
 
 ### C:
  
-	PAPI_get_virt_cyc()
-	PAPI_get_virt_usec()
+	long long retval = PAPI_get_virt_cyc();
+	long long retval = PAPI_get_virt_usec();
  
 ### Fortran:
  
-	PAPIF_get_virt_cyc(check)
-	PAPIF_get_virt_usec(check)
+	INTEGER*8 retval = PAPIF_get_virt_cyc(check)
+	INTEGER*8 retval = PAPIF_get_virt_usec(check)
  
 Both of these functions return the total number of virtual units from some arbitrary starting point. Virtual units accrue every time a process is running in user-mode. Like the real time counters, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform. However, the resolution can be as bad as 1/Hz as defined by the operating system on some platforms.
 
