@@ -19,7 +19,7 @@ The PAPI library must be initialized before it can be used. It can be initialize
 
 ### C:
 
-    PAPI_library_init(''version'')
+    int retval = PAPI_library_init(''version'');
 
  
 ### Fortran:
@@ -203,25 +203,22 @@ On success, all PAPI functions return PAPI\_OK and the possible above output is 
 The sysdetect component comes with three additional functions that allow users to access system information.
 
 ### Enumeration of device types present in the system:
-```c
-PAPI_enum_dev_type(modifier, **handle)
-```
+    int retval = PAPI_enum_dev_type(modifier, **handle);
+
 Arguments:
 * *modifier* -- device type modifier, used to filter out enumerated device types
 
 ### Device type attribute query:
-```c
-PAPI_get_dev_type_attr(*handle, attribute, *value)
-```
+    int retval = PAPI_get_dev_type_attr(*handle, attribute, *value);
+
 Arguments:
 * **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
 * *attribute* -- device type attribute to query
 * **value* -- value of the requested device type attribute
 
 ### Device attribute query:
-```c
-PAPI_get_dev_attr(*handle, dev_id, attribute, *value)
-```
+    int retval = PAPI_get_dev_attr(*handle, dev_id, attribute, *value);
+
 Arguments:
 * **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
 * *dev_id* -- device attribute to query
