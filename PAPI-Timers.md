@@ -16,8 +16,8 @@ Real time can be acquired in clock cycles and microseconds by calling the follow
  
 ### Fortran:
  
-	PAPIF_get_real_cyc(check)
-	PAPIF_get_real_usec(check)
+	INTEGER*8 retval = PAPIF_get_real_cyc(check)
+	INTEGER*8 retval = PAPIF_get_real_usec(check)
  
 Both of these functions return the total real time passed since some arbitrary starting point and are equivalent to wall clock time. Also, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform.
 
@@ -36,7 +36,7 @@ void handle_error (int retval)
 int main()
 {
     int retval, EventSet = PAPI_NULL;
-    long_long start_cycles, end_cycles, start_usec, end_usec;
+    long long start_cycles, end_cycles, start_usec, end_usec;
 
     retval = PAPI_library_init(PAPI_VER_CURRENT);
     if (retval != PAPI_VER_CURRENT)
@@ -108,7 +108,7 @@ void handle_error (int retval)
 int main()
 {
     int retval, EventSet = PAPI_NULL;
-    long_long start_cycles, end_cycles, start_usec, end_usec;
+    long long start_cycles, end_cycles, start_usec, end_usec;
 
     retval =  PAPI_library_init(PAPI_VER_CURRENT);   
     if (retval != PAPI_VER_CURRENT)
