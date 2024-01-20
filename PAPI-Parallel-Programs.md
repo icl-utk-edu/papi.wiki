@@ -14,7 +14,7 @@ For those on highly modified systems, the user should take care to set the scope
 Thread support in the PAPI library can be initialized by calling the following low-level function:
 
 #### C:
-	int PAPI_thread_init(unsigned long int (*handle) (void));
+	int retval = PAPI_thread_init(unsigned long int (*handle) (void));
 
 #### Fortran:
 	PAPIF_thread_init(C_INT FUNCTION handle, C_INT check)
@@ -28,7 +28,7 @@ This function should be called only once, after PAPI\_library\_init and before a
 The identifier of the current thread can be obtained by calling the following low-level function:
 
 #### C:
-	unsigned long PAPI_thread_id(void);
+	unsigned long retval = PAPI_thread_id(void);
 
 #### Fortran:
 	PAPIF_thread_id(check)
@@ -52,7 +52,7 @@ void handle_error (int retval)
 int main()
 {
     int retval;
-    unsigned long int tid_retval;
+    unsigned long tid_retval;
  
     /* Initialize the PAPI library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
@@ -88,10 +88,10 @@ On success, this PAPI function returns a valid thread identifier and the possibl
 ### Thread Utilities
 Four more utility functions related to threads are available in PAPI. These functions allow you to register a newly created thread to make it available for reference by PAPI, to remove a registered thread in cases where thread ids may be reused by the system, and to create and access thread-specific storage in a platform independent fashion for use with PAPI. These functions are shown below in C; The first two functions are also available in Fortran:
 
-	int PAPI_register_thread();
-	int PAPI_unregister_thread();
-	int PAPI_get_thr_specific(int tag, void **ptr)
-	int PAPI_set_thr_specific(int tag, void *ptr)
+	int retval = PAPI_register_thread(void);
+	int retval = PAPI_unregister_thread(void);
+	int retval = PAPI_get_thr_specific(int tag, void **ptr);
+	int retval = PAPI_set_thr_specific(int tag, void *ptr);
 
 #### Arguments
 * *tag* -- Integer value specifying one of 4 storage locations.
