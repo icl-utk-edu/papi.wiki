@@ -6,7 +6,7 @@ Using the same mechanism as for user programmable overflow, PAPI also guards aga
 ## Beginning Overflows in Event Sets
 An event set can begin registering overflows by calling the following low-level function:
 
-	PAPI_overflow(EventSet, EventCode, threshold, flags, handler)
+	int retval = PAPI_overflow(EventSet, EventCode, threshold, flags, handler);
 
 ### Arguments
 * *EventSet* -- a reference to the event set to use
