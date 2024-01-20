@@ -20,7 +20,7 @@ This function marks a specific EventCode in an EventSet to generate an overflow 
 ## Overflow Handler
 The handler function is a user-supplied callback routine that performs whatever special processing needed to handle the overflow interrupt, including sorting multiple overflowing events from each other. It must conform to the following prototype:
 
-	PAPI_overflow_handler(EventSet, address, overflow_vector, void *context)
+	void PAPI_overflow_handler(EventSet, address, overflow_vector, void *context)
 
 ### Arguments
 * *EventSet* -- a reference to the event set in use
