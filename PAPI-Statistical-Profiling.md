@@ -5,8 +5,8 @@ Statistical Profiling involves periodically interrupting a running program and e
 A PC histogram can be generated on any countable event by calling either of the following low-level functions:
 
 ### C: 
-	PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags)
-	PAPI_sprofil(prof, profcnt, EventSet, EventCode, threshold, flags)
+	int retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags);
+	int retval = PAPI_sprofil(prof, profcnt, EventSet, EventCode, threshold, flags);
 
 **Note: The profiling routines have no Fortran interface.**
 
