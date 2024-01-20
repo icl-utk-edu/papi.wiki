@@ -3,8 +3,8 @@ The options of the PAPI library or a specific event set can be obtained and set 
 
 ### C:
  
-	PAPI_get_opt(option, *ptr)
-	PAPI_set_opt(option, *ptr)
+	int retval = PAPI_get_opt(option, *ptr);
+	int retval = PAPI_set_opt(option, *ptr);
  
 ### Fortran:
  
