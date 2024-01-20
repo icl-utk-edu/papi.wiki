@@ -4,7 +4,10 @@ An overflow happens when the number of occurrences of a particular hardware even
 Using the same mechanism as for user programmable overflow, PAPI also guards against register precision overflow of counter values. Each counter can potentially be incremented multiple times in a single clock cycle. This fact combined with increasing clock speeds and the small dynamic range of some of the physical counters means that an overflow is likely to occur on platforms where 64-bit counters are not supported in hardware or by the operating system. In those cases, the PAPI implements 64-bit counters in software using the same mechanism that handles overflow dispatch.
 
 ## Beginning Overflows in Event Sets
-An event set can begin registering overflows by calling the following low-level function:
+An event set can begin registering overflows by utilizing the below five arguments and calling the `PAPI_overflow` low-level function:
+
+	int EventSet, EventCode, threshold, flags;
+	PAPI_overflow_handler_t handler;
 
 	int retval = PAPI_overflow(EventSet, EventCode, threshold, flags, handler);
 
@@ -19,8 +22,8 @@ This function marks a specific EventCode in an EventSet to generate an overflow 
 
 ## Overflow Handler
 The handler function is a user-supplied callback routine that performs whatever special processing needed to handle the overflow interrupt, including sorting multiple overflowing events from each other. It must conform to the following prototype:
-
-	void PAPI_overflow_handler(EventSet, address, overflow_vector, void *context) {
+	
+	void PAPI_overflow_handler(int EventSet, void *address, long long overflow_vector, void *context) {
             // your code
 	}
 
