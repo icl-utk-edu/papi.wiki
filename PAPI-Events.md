@@ -78,9 +78,9 @@ The following low-level functions can be called to query about the existence of 
 
 ### C:
 
-	int PAPI_query_event( int EventCode )
-	int PAPI_get_event_info( int EventCode, PAPI_event_info_t *info )
-	int PAPI_enum_event( int *EventCode, int modifier )
+	int retval = PAPI_query_event(int EventCode);
+	int retval = PAPI_get_event_info(int EventCode, PAPI_event_info_t *info);
+	int retval = PAPI_enum_event(int *EventCode, int modifier);
 
 ### Fortran:
 
@@ -183,8 +183,8 @@ A preset or native event can be referenced by name or by event code. Most PAPI f
 ### C:
 
  
-	PAPI_event_name_to_code(EventName, EventCode)
-	PAPI_event_code_to_name(EventCode, EventName)
+	int retval = PAPI_event_name_to_code(EventName, EventCode);
+	int retval = PAPI_event_code_to_name(EventCode, EventName);
  
 
 ### Fortran:
