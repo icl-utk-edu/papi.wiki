@@ -17,7 +17,7 @@ Multiplex support in the PAPI library can be enabled and initialized by calling 
 
 #### C:
  
-	PAPI_multiplex_init()
+	int retval = PAPI_multiplex_init(void);
 
 #### Fortran:
  
@@ -34,9 +34,9 @@ For a code example, see the next section.
 A standard event set can be converted to a multiplexed event set by the calling the following low-level functions:
 
 #### C:
-	PAPI_add_event(int EventSet, int EventCode )
-	PAPI_assign_eventset_component(int EventSet, int cidx);
-	PAPI_set_multiplex(int EventSet);
+	int retval = PAPI_add_event(int EventSet, int EventCode );
+	int retval = PAPI_assign_eventset_component(int EventSet, int cidx);
+	int retval = PAPI_set_multiplex(int EventSet);
 
 #### Fortran:
  
