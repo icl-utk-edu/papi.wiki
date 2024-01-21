@@ -77,6 +77,7 @@ The exact semantics of an event counter are platform dependent. PAPI preset name
 The following low-level functions can be called to query about the existence of a preset or native event (in other words, if the hardware supports that certain event), and to get details about that event:
 
 ### C:
+	int EventCode, 
 
 	int retval = PAPI_query_event(int EventCode);
 	int retval = PAPI_get_event_info(int EventCode, PAPI_event_info_t *info);
