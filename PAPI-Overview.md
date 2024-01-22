@@ -110,6 +110,7 @@ The following table list all available components.
 | |[nvml](https://github.com/icl-utk-edu/papi/blob/master/src/components/nvml/README.md) | NVIDIA hardware counters (usage, power, temperature, fan speed, etc)
 | |[rocm](https://github.com/icl-utk-edu/papi/blob/master/src/components/rocm/README.md) | GPU events and metrics via AMD ROCm-PL API
 | |[rocm_smi](https://github.com/icl-utk-edu/papi/blob/master/src/components/rocm_smi/README.md) | AMD GPU hardware counters (usage, power, temperature, fan speed, etc)
+| |[intel_gpu](https://github.com/icl-utk-edu/papi/blob/master/src/components/intel_gpu/README.md) | Intel GPU hardware performance metrics through Intel oneAPI Level Zero Interface
 **Power** | |
 | |[host_micpower](https://github.com/icl-utk-edu/papi/blob/master/src/components/host_micpower/README.md) | Host-side power usage on MIC guest cards
 | |[libmsr](https://github.com/icl-utk-edu/papi/blob/master/src/components/libmsr/README.md) | Measuring and capping power usage on recent Intel architectures using the RAPL interface
