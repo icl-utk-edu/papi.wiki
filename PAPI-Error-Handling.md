@@ -62,7 +62,8 @@ Arguments for `PAPI_perror`:
  
 ### Fortan:
 ```fortran
-PAPIF_perror(message)
+
+call PAPIF_perror(message)
 ``` 
 
 <!---
