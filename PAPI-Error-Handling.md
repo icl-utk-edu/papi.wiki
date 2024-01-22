@@ -62,9 +62,13 @@ Arguments for `PAPI_perror`:
  
 ### Fortan:
 ```fortran
-
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) message
 call PAPIF_perror(message)
 ``` 
+Fortran arguments for `PAPI_perror`:
+
+* *message* -- optional message to print before the string describing the last error message.
 
 <!---
 ### Arguments
