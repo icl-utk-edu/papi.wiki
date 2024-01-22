@@ -105,10 +105,40 @@ Arguments for `PAPI_enum_event`:
 * modifier -- modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
 
 ### Fortran:
+```fortran
+integer(c_int) EventCode, check
+call PAPIF_query_event(EventCode, check)
+```
+Fortran arguments for `PAPIF_query_event`:
 
-	PAPIF_query_event( C_INT EventCode, C_INT check )
-	PAPIF_get_event_info( C_INT EventCode, C_STRING symbol, C_STRING long_descr, C_STRING short_descr, C_INT count, C_STRING event_note, C_INT flags, C_INT check )
-	PAPIF_enum_event( C_INT EventCode, C_INT modifier, C_INT check )
+* *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* *check* -- an error return value for Fortran.
+
+```fortran
+integer(c_int) EventCode, count, flags, check
+character(PAPI_MAX_STR_LEN, c_char) symbol, long_descr, short_descr, event_note
+call PAPIF_get_event_info(EventCode, symbol, long_descr, short_descr, count, event_note, flags, check)
+```
+Fortran arguments for `PAPIF_get_event_info`:
+
+* *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* *symbol* -- the event symbol, or name, such as the preset name, PAPI\_BR\_CN.
+* *long_descr* -- a descriptive string for the event of length less than PAPI\_MAX\_STR\_LEN.
+* *short_descr* -- a short descriptive string for the event of length less than 18 characters.
+* *count* -- zero if the event CANNOT be counted.
+* *event_note* -- additional text information about an event (if available).
+* *flags* -- provides additional information about an event, e.g., PAPI\_DERIVED for an event derived from 2 or more other events.
+* *check* -- an error return value for Fortran.
+
+```fortran
+integer(c_int) EventCode, modifier, check
+call PAPIF_enum_event(EventCode, modifier, check)
+```
+Fortran arguments for `PAPIF_enum_event`:
+
+* *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* *modifier* --  modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
+* *check* -- an error return value for Fortran.
 
 <!---
 ### Arguments
@@ -229,10 +259,27 @@ Arguments for `PAPI_event_code_to_name`:
  
 
 ### Fortran:
+```fortran
+character(PAPI_MAX_STR_LEN, c_char) EventName
+integer(c_int) EventCode, check
+call PAPIF_event_name_to_code(EventName, EventCode, check)
+```
+Fortran arguments for `PAPIF_event_name_to_code`:
 
- 
-	PAPIF_event_name_to_code(EventName, EventCode, check)
-	PAPIF_event_code_to_name(EventCode, EventName, check)
+* *EventName* -- a string containing the. event name as listed in PAPI_presets or discussed in PAPI_native.
+* *EventCode* -- the numeric code for the event.
+* *check* -- an error return value for Fortran.
+
+```fortran
+integer(c_int) EventCode, check
+character(PAPI_MAX_STR_LEN, c_char) EventName
+call PAPIF_event_code_to_name(EventCode, EventName, check)
+```
+Fortran arguments for `PAPIF_event_code_to_name`:
+
+* *EventCode* -- the numeric code for the event.
+* *EventName* --  a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
+* *check* -- an error return value for Fortran.
  
 <!---
 ### Arguments
