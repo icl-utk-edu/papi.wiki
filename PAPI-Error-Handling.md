@@ -49,18 +49,27 @@ Error codes can be converted to error messages by calling the following low-leve
 int code;
 char *retval = PAPI_strerror(code);
 ```
+Arguments for `PAPI_strerror`:
+
+* *code* -- the error code to interpret.
 ```c
 const char *message;
 PAPI_perror(message);
 ```
+Arguments for `PAPI_perror`:
+
+* **message* -- optional message to print before the string describing the last error message.
  
 ### Fortan:
 ```fortran
 PAPIF_perror(message)
 ``` 
+
+<!---
 ### Arguments
 * *code*	-- the error code to interpret
 * **message* -- the error message string
+--->
 
 **PAPI\_perror** produces a message on the standard error output, describing the last error encountered during a call to PAPI. If message is not NULL, message is printed, followed by a colon and a space. Then the error message and a new-line are printed. 
 
