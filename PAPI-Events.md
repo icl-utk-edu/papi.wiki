@@ -81,21 +81,36 @@ The following low-level functions can be called to query about the existence of 
 int EventCode;
 int retval = PAPI_query_event(EventCode);
 ```
+Arguments for `PAPI_query_event`:
+
+* *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+
 ```c
 int EventCode;
 PAPI_event_info_t *info;
 int retval = PAPI_get_event_info(EventCode, info);
 ```
+Arguments for `PAPI_get_event_info`:
+
+* *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* **info* -- structure with event information.
+
 ```c
 int *EventCode, modifier;
 int retval = PAPI_enum_event(EventCode, modifier);
 ```
+Arguments for `PAPI_enum_event`:
+
+* **EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* modifier -- modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
+
 ### Fortran:
 
 	PAPIF_query_event( C_INT EventCode, C_INT check )
 	PAPIF_get_event_info( C_INT EventCode, C_STRING symbol, C_STRING long_descr, C_STRING short_descr, C_INT count, C_STRING event_note, C_INT flags, C_INT check )
 	PAPIF_enum_event( C_INT EventCode, C_INT modifier, C_INT check )
 
+<!---
 ### Arguments
 
 * *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
@@ -108,6 +123,7 @@ int retval = PAPI_enum_event(EventCode, modifier);
 * *flags* -- provides additional information about an event, e.g., PAPI\_DERIVED for an event derived from 2 or more other events.
 * *modifier* -- modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
 * **info* -- structure with event information.
+--->
 
 **PAPI\_query\_event** asks the PAPI library if the preset or native event exists on this architecture. If the event DOES exist, the function returns PAPI\_OK. If the event DOES NOT exist, the function returns an error code.
 
@@ -190,10 +206,26 @@ On success, all three of these PAPI functions return PAPI\_OK and the possible a
 A preset or native event can be referenced by name or by event code. Most PAPI functions require an event code, while most user input and output is in terms of names. Two low-level functions are provided to translate between these formats:
 
 ### C:
+```c
+const char *EventName;
+int *EventCode;
+int retval = PAPI_event_name_to_code(EventName, EventCode);
+```
+Arguments for `PAPI_event_name_to_code`:
 
- 
-	int retval = PAPI_event_name_to_code(EventName, EventCode);
-	int retval = PAPI_event_code_to_name(EventCode, EventName);
+* **EventName* -- a string containing the. event name as listed in PAPI_presets or discussed in PAPI_native.
+* **EventCode* -- the numeric code for the event.
+
+```c
+int EventCode;
+char *EventName;
+int retval = PAPI_event_code_to_name(EventCode, EventName);
+```
+
+Arguments for `PAPI_event_code_to_name`:
+
+* *EventCode* -- the numeric code for the event.
+* **EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
  
 
 ### Fortran:
@@ -202,12 +234,13 @@ A preset or native event can be referenced by name or by event code. Most PAPI f
 	PAPIF_event_name_to_code(EventName, EventCode, check)
 	PAPIF_event_code_to_name(EventCode, EventName, check)
  
-
+<!---
 ### Arguments
  
 * *EventCode* -- a preset or native event of integer type, such as PAPI\_TOT\_INS. 
 * *EventName* -- the event name string, such as the preset name, “PAPI\_BR\_CN”.
- 
+--->
+
 Note that the preset does not actually have to be available on a given platform to call these functions. Native event names are platform specific and where feasible match those given in the vendor documentation.
 
 **PAPI\_event\_name\_to\_code** is used to translate an ASCII PAPI preset or native event name into an integer PAPI event code.
