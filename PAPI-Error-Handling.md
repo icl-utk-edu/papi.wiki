@@ -45,13 +45,19 @@ All of the functions contained in the PAPI library return standardized error cod
 Error codes can be converted to error messages by calling the following low-level functions:
 
 ### C:
- 	char *retval = PAPI_strerror(code);
-	PAPI_perror(*message);
+```c
+int code;
+char *retval = PAPI_strerror(code);
+```
+```c
+const char *message;
+PAPI_perror(message);
+```
  
 ### Fortan:
- 
-	PAPIF_perror(message)
- 
+```fortran
+PAPIF_perror(message)
+``` 
 ### Arguments
 * *code*	-- the error code to interpret
 * **message* -- the error message string
