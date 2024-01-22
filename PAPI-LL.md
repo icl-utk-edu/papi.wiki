@@ -18,18 +18,23 @@ The low-level API is only as powerful as the substrate upon which it is built. T
 The PAPI library must be initialized before it can be used. It can be initialized explicitly by calling the following low-level function:
 
 ### C:
+```c
+int version;
+int retval = PAPI_library_init(version);
+```
+Arguments for `PAPI_library_init`:
 
-    int retval = PAPI_library_init(''version'');
-
+* *version* -- upon initialization, PAPI checks the argument against the internal value of PAPI_VER_CURRENT when the library was compiled. This guards against portability problems when updating the PAPI shared libraries on your system.
  
 ### Fortran:
 
     PAPIF_library_init(check)
 
- 
+<!---
 #### Argument version:
 
 Upon initialization, PAPI checks the argument against the internal value of **PAPI\_VER\_CURRENT** when the library was compiled. This guards against portability problems when updating the PAPI shared libraries on your system.
+--->
 
 **Note that this function must be called before calling any other low-level PAPI function.**
 
@@ -203,23 +208,36 @@ On success, all PAPI functions return PAPI\_OK and the possible above output is 
 The sysdetect component comes with three additional functions that allow users to access system information.
 
 ### Enumeration of device types present in the system:
-    int retval = PAPI_enum_dev_type(modifier, **handle);
+```c
+int modifier;
+void **handle;
+int retval = PAPI_enum_dev_type(modifier, handle);
+```
+Arguments for `PAPI_enum_dev_type`:
 
-Arguments:
-* *modifier* -- device type modifier, used to filter out enumerated device types
+* *modifier* -- device type modifier, used to filter out enumerated device types.
 
 ### Device type attribute query:
-    int retval = PAPI_get_dev_type_attr(*handle, attribute, *value);
+```c
+void *handle, *value;
+PAPI_dev_type_attr_e attribute;
+int retval = PAPI_get_dev_type_attr(handle, attribute, value);
+```
+Arguments for `PAPI_get_dev_type_attr`:
 
-Arguments:
-* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
-* *attribute* -- device type attribute to query
-* **value* -- value of the requested device type attribute
+* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
+* *attribute* -- device type attribute to query.
+* **value* -- value of the requested device type attribute.
 
 ### Device attribute query:
-    int retval = PAPI_get_dev_attr(*handle, dev_id, attribute, *value);
+```c
+void *handle, *value;
+int dev_id;
+PAPI_dev_attr_e attribute;
+int retval = PAPI_get_dev_attr(handle, dev_id, attribute, value);
+```
+Argument for `PAPI_get_dev_attr`:
 
-Arguments:
 * **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
 * *dev_id* -- device attribute to query
 * *attribute* -- device attribute to query
