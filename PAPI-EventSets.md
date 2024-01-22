@@ -16,19 +16,24 @@ Event Sets are user-defined groups of hardware events (preset or native), which 
 An event set can be created by calling the following low-level function:
 
 ### C:
-        
-	int retval = PAPI_create_eventset(*EventSet);
+```c  
+int *EventSet;
+int retval = PAPI_create_eventset(EventSet);
+```
+Arguments for `PAPI_create_eventset`:
 
+* **EventSet* -- address of an integer location to store the new EventSet handle.
 
 ### Fortran:
 
 	PAPIF_create_eventset(EventSet, check)
 
  
-
+<!---
 ### Arguments
 
 * **EventSet* -- Address of an integer location to store the new EventSet handle.
+--->
 
 Once it has been created, the user may add hardware events to the EventSet by calling PAPI\_add\_event or PAPI\_add\_events.
 
@@ -42,11 +47,22 @@ For a code example using this function, see the next section.
 Hardware events can be added to an event set by calling the following low-level functions:
 
 ### C:
+```c
+int EventSet, EventCode;
+int retval = PAPI_add_event(EventSet, EventCode);
+```
+Arguments for `PAPI_add_event`:
 
- 
-	int retval = PAPI_add_event(EventSet, EventCode);
-	int retval = PAPI_add_events(EventSet, *EventCode, number);
-
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *EventCode* -- a defined event such as PAPI\_TOT\_INS. 
+```c
+int EventSet, *EventCode, number;
+int retval = PAPI_add_events(EventSet, EventCode, number);
+```
+Arguments for `PAPI_add_events`:
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* **EventCode* -- address of an array of defined events.
+* *number* -- an integer indicating the number of events in the array **EventCode*.
  
 ### Fortran:
 
@@ -54,14 +70,14 @@ Hardware events can be added to an event set by calling the following low-level 
 	PAPIF_add_event(EventSet, EventCode, check)
 	PAPIF_add_events(EventSet, EventCode, number, check)
 
- 
+<!---
 ### Arguments
  
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
 * *EventCode* -- a defined event such as PAPI\_TOT\_INS. 
 * **EventCode* -- address of an array of defined events. 
 * *number* -- an integer indicating the number of events in the array **EventCode*.
-
+--->
  
 **PAPI\_add\_event** adds a single hardware event to a PAPI event set.
 
@@ -117,14 +133,40 @@ On success, both of these PAPI functions return PAPI\_OK and the above output is
 Hardware events in an event set can be started, read, added, and stopped by calling the following low-level functions, respectively:
 
 ### C:
+```c
+int EventSet;
+int retval = PAPI_start(EventSet);
+```
+Arguments for `PAPI_start`:
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
 
- 
-	int retval = PAPI_start(EventSet);
-	int retval = PAPI_read(EventSet, *values);
-	int retval = PAPI_accum(EventSet, *values);
-	int retval = PAPI_stop(EventSet, *values);
+```c
+int EventSet;
+long long *values;
+int retval = PAPI_read(EventSet, values);
+```
+Arguments for `PAPI_read`:
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* **value* -- an array to hold the counter values of the counting events.
 
- 
+```c
+int EventSet;
+long long *values;
+int retval = PAPI_accum(EventSet, values);
+```
+Arguments for `PAPI_accum`:
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* **values* -- an array to hold the counter values of the counting events.
+
+```c
+int EventSet;
+long long *values;
+int retval = PAPI_stop(EventSet, values);
+```
+Arguments for `PAPI_stop`:
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* **values* -- an array to hold the counter values of the counting events.
+
 ### Fortran:
 
  
@@ -134,12 +176,12 @@ Hardware events in an event set can be started, read, added, and stopped by call
 	PAPIF_stop(EventSet, values, check)
 
  
-
+<!---
 ### Arguments
  
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
 * **values* -- an array to hold the counter values of the counting events.
-
+--->
  
 **PAPI\_start** starts the counting events in a previously defined event set.
 
@@ -215,9 +257,12 @@ On success, all PAPI functions return PAPI\_OK and the above output is returned.
 The hardware event counts in an event set can be reset to zero by calling the following low-level function:
 
 ### C:
-
- 
-	int retval = PAPI_reset(EventSet);
+```c
+int EventSet;
+int retval = PAPI_reset(EventSet);
+```
+Arguments for `PAPI_reset`:
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
 
  
 ### Fortran:
@@ -225,9 +270,10 @@ The hardware event counts in an event set can be reset to zero by calling the fo
  
 	PAPIF_reset(EventSet, check)
 
- 
+<!--- 
 ### Arguments
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+--->
 
 For example, the EventSet in the code example of the previous section could have been reset to zero by adding the following lines:
 
@@ -243,11 +289,22 @@ On success, this function returns PAPI\_OK and on error, a non-zero error code i
 A hardware event and an array of hardware events can be removed from an event set by calling the following low-level functions, respectively:
 
 ## C:
+```c
+int EventSet, EventCode;
+int retval = PAPI_remove_event(EventSet, EventCode);
+```
+Arguments for `PAPI_remove_event`:
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *EventCode* -- a defined event such as PAPI_TOT_INS or a native event. 
 
- 
-	int retval = PAPI_remove_event(EventSet, EventCode);
-	int retval = PAPI_remove_events(EventSet, *EventCode, number);
-
+```c
+int EventSet, *Eventcode, number;
+int retval = PAPI_remove_events(EventSet, EventCode, number);
+```
+Arguments for `PAPI_remove_events`:
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* **EventCode* -- an array of defined events.
+* *number* -- an integer indicating the number of events in the array *EventCode.
  
 ## Fortran:
 
@@ -255,14 +312,14 @@ A hardware event and an array of hardware events can be removed from an event se
 	PAPIF_remove_event(EventSet, EventCode, check)
 	PAPIF_remove_events(EventSet, EventCode, number, check)
 
- 
+<!--- 
 ### Arguments
  
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
 * *EventCode* -- a defined event such as PAPI_TOT_INS or a native event. 
 * **EventCode* -- an array of defined events.
 * *number* -- an integer indicating the number of events in the array *EventCode.
-
+--->
  
 **PAPI\_remove\_event** removes a single hardware event from a PAPI event set.
 
@@ -321,11 +378,23 @@ On success, all PAPI functions return PAPI\_OK and the above output is returned.
 All the events in an event set can be emptied and destroyed by calling the following low-level functions, respectively:
 
 ### C:
+```c
+int EventSet;
+int retval = PAPI_cleanup_eventset(EventSet);
+```
+Arguments for `PAPI_cleanup_eventset`:
 
- 
-	int retval = PAPI_cleanup_eventset(EventSet);
-	int retval = PAPI_destroy_eventset(*EventSet);
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
 
+```c
+int *EventSet;
+int retval = PAPI_destroy_eventset(EventSet);
+```
+Arguments for `PAPI_destroy_eventset`:
+
+* **EventSet* -- a pointer to the integer handle for a PAPI event set as created by PAPI_create_eventset. The value pointed to by EventSet is then set to PAPI_NULL on success. 
+
+* ***
  
 ### Fortran:
 
@@ -333,11 +402,13 @@ All the events in an event set can be emptied and destroyed by calling the follo
 	PAPIF_cleanup_eventset(EventSet, check)
 	PAPIF_destroy_eventset(EventSet, check)
  
-
+<!---
 ### Arguments
 
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
 * **EventSet* -- a pointer to the integer handle for a PAPI event set as created by PAPI_create_eventset.
+--->
+
 Note that the event set must be empty in order to use PAPI\_destroy\_eventset.
 
 In the following code example, PAPI\_cleanup\_eventset is used to empty all the events from an event set and PAPI\_destroy\_eventset is used to deallocate the memory associated with the empty event set:
@@ -398,18 +469,34 @@ On success, all PAPI functions return PAPI\_OK and the above output is returned.
 The counting state of an Event Set can be obtained by calling the following low-level function:
 
 ### C:
+```c
+int EventSet, *status;
+int retval = PAPI_state(EventSet, status);
+```
+Arguments for `PAPI_state`:
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
+* **status* -- an integer containing a boolean combination of one or more of the nonzero constants as defined in the PAPI header file (papi.h):
 
- 
-	int retval = PAPI_state(EventSet, *status);
+| Status| Description|
+|---|---|
+|PAPI\_STOPPED |EventSet is stopped	|
+|PAPI\_RUNNING |EventSet is running	|
+|PAPI\_PAUSED	 |EventSet temporarily disabled by the library |
+|PAPI\_NOT\_INIT	|EventSet defined, but not initialized |
+|PAPI\_OVERFLOWING |EventSet has overflow enabled |
+|PAPI\_PROFILING	| EventSet has profiling enabled |
+|PAPI\_MULTIPLEXING	| EventSet has multiplexing enabled |
+|PAPI\_ATTACHED	| EventSet is attached to another thread/process |
+|PAPI\_CPU\_ATTACHED	| EventSet is attached to a specific cpu |
+
 	
- 
 ### Fortran:
 
  
 	PAPIF_state(EventSet, status, check)
 
  
-
+<!---
 ### Arguments
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
 * *status* -- an integer containing a Boolean combination of one or more of the following nonzero constants as defined in the PAPI header file, papi.h:
@@ -425,6 +512,7 @@ The counting state of an Event Set can be obtained by calling the following low-
 |PAPI\_MULTIPLEXING	| EventSet has multiplexing enabled |
 |PAPI\_ATTACHED	| EventSet is attached to another thread/process |
 |PAPI\_CPU\_ATTACHED	| EventSet is attached to a specific cpu |
+--->
 
 In the following code example, PAPI\_state is used to return the counting state of an EventSet:
 
