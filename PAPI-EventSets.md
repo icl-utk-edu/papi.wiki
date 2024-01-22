@@ -25,9 +25,13 @@ Arguments for `PAPI_create_eventset`:
 * **EventSet* -- address of an integer location to store the new EventSet handle.
 
 ### Fortran:
-
-	PAPIF_create_eventset(EventSet, check)
-
+```fortran
+integer(c_int) EventSet, check
+call PAPIF_create_eventset(EventSet, check)
+```
+Fortran arguments for `PAPIF_create_eventset`:
+* *EventSet* -- address of an integer location to store the new EventSet handle.
+* *check* -- an error return value for Fortran.
  
 <!---
 ### Arguments
@@ -65,10 +69,26 @@ Arguments for `PAPI_add_events`:
 * *number* -- an integer indicating the number of events in the array **EventCode*.
  
 ### Fortran:
+```fortran
+integer(c_int) EventSet, EventCode, check
+call PAPIF_add_event(EventSet, EventCode, check)
+```
+Fortran arguments for `PAPIF_add_event`:
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *EventCode* -- a defined event such as PAPI\_TOT\_INS. 
+* *check* -- an error return value for Fortran.
 
- 
-	PAPIF_add_event(EventSet, EventCode, check)
-	PAPIF_add_events(EventSet, EventCode, number, check)
+```fortran
+integer(c_int) EventSet, number, check
+call PAPIF_add_events(EventSet, EventCode, number, check)
+```
+Fortran arguments for `PAPIF_add_events`:
+
+* *EventSet* --  an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *EventCode* -- address of an array of defined events.
+* *number* -- an integer indicating the number of events in the array **EventCode*.
+* *check* -- an error return value for Fortran.
+
 
 <!---
 ### Arguments
