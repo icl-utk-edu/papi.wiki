@@ -5,18 +5,17 @@ Using the same mechanism as for user programmable overflow, PAPI also guards aga
 
 ## Beginning Overflows in Event Sets
 An event set can begin registering overflows by utilizing the below five arguments and calling the `PAPI_overflow` low-level function:
-
-	int EventSet, EventCode, threshold, flags;
-	PAPI_overflow_handler_t handler;
-
-	int retval = PAPI_overflow(EventSet, EventCode, threshold, flags, handler);
-
-### Arguments
-* *EventSet* -- a reference to the event set to use
-* *EventCode* -- the event to be used for overflow detection
-* *threshold* -- the overflow threshold value to use
+```c
+int EventSet, EventCode, threshold, flags;
+PAPI_overflow_handler_t handler;
+int retval = PAPI_overflow(EventSet, EventCode, threshold, flags, handler);
+```
+Arguments for `PAPI_overflow`:
+* *EventSet* -- a reference to the event set to use.
+* *EventCode* -- the event to be used for overflow detection.
+* *threshold* -- the overflow threshold value to use.
 * *flags* -- bit map that controls the overflow mode of operation. The only currently valid setting is PAPI\_OVERFLOW\_FORCE\_SW, which overrides the default hardware overflow setting on a platform that supports hardware overflow.
-* *handler* -- the handler function to call upon overflow
+* *handler* -- the handler function to call upon overflow.
 
 This function marks a specific EventCode in an EventSet to generate an overflow signal after every threshold events are counted. Multiple events within an event set can be programmed to overflow by making successive calls to this function, but only a single overflow handler can be registered. To turn off overflow for a specific event, call PAPI_overflow with EventCode set to the desired event and threshold set to zero.
 
@@ -27,10 +26,10 @@ The handler function is a user-supplied callback routine that performs whatever 
             // your code
 	}
 
-### Arguments
-* *EventSet* -- a reference to the event set in use
-* *address* -- the address of the program counter when the overflow occurred
-*  *overflow_vector* -- a 64-bit vector that specifies which counter(s) generated the overflow. Bit 0 corresponds to counter 0. The handler should be able to deal with multiple overflow bits per call if more than one event may be set to overflow.
+### Arguments for example Overflow Handler function:
+* *EventSet* -- a reference to the event set in use.
+* **address* -- the address of the program counter when the overflow occurred.
+* *overflow_vector* -- a 64-bit vector that specifies which counter(s) generated the overflow. Bit 0 corresponds to counter 0. The handler should be able to deal with multiple overflow bits per call if more than one event may be set to overflow.
 * **context* -- a platform dependent structure containing information about the state of the machine when the overflow occurred. This structure is provided for completeness, but can generally be ignored by most users.
 
 ### Example
