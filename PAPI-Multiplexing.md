@@ -16,8 +16,9 @@ Multiplexing allows more events to be counted than can be supported by the hardw
 Multiplex support in the PAPI library can be enabled and initialized by calling the following low-level function:
 
 #### C:
- 
-	int retval = PAPI_multiplex_init(void);
+```c
+int retval = PAPI_multiplex_init();
+```
 
 #### Fortran:
  
@@ -34,21 +35,45 @@ For a code example, see the next section.
 A standard event set can be converted to a multiplexed event set by the calling the following low-level functions:
 
 #### C:
-	int retval = PAPI_add_event(int EventSet, int EventCode );
-	int retval = PAPI_assign_eventset_component(int EventSet, int cidx);
-	int retval = PAPI_set_multiplex(int EventSet);
+```c
+int EventSet, EventCode;
+int retval = PAPI_add_event(EventSet, EventCode);
+```
+Arguments for `PAPI_add_event`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *EventCode* -- a defined event such as PAPI_TOT_INS. 
+
+```c
+int EventSet, cidx;
+int retval = PAPI_assign_eventset_component(EventSet, cidx);
+```
+Arguments for `PAPI_assign_eventset_component`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *cidx* -- an integer value for a component index; by convention the CPU is always 0.
+
+```c
+int EventSet;
+int retval = PAPI_set_multiplex(EventSet);
+```
+Arguments for `PAPI_set_multiplex`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
 
 #### Fortran:
  
 	PAPIF_set_multiplex(EventSet, check)
 	PAPIF_assign_eventset_component(EventSet, cidx, check)
 
+<!---
 #### Arguments
 
 * *EventSet*	-- an integer handle for a PAPI event set as created by PAPI\_create\_eventset
 * *EventCode*	-- a defined event such as PAPI_TOT_INS. 
 * *cidx* -- an integer value for a component index; by convention the CPU is always 0
 * *check* -- an error return value for Fortran
+--->
 
 The above functions are used to convert a standard PAPI event set into an event set capable of handling multiplexed events. An event set must first be created with a call to PAPI\_create\_eventset. This event set is not bound to a component until either an event is added to it with PAPI\_add\_event(s) or by calling PAPI\_assign\_eventset\_component. PAPI\_set\_multiplex cannot be called until after the event set is bound to a component. Events can be added to an event set either before or after converting it into a multiplexed set, but the conversion must be done prior to calling PAPI\_start and using it as a multiplexed set.
 
