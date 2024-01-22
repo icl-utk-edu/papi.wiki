@@ -2,9 +2,24 @@
 The options of the PAPI library or a specific event set can be obtained and set by calling the following low-level functions, respectively:
 
 ### C:
- 
-	int retval = PAPI_get_opt(option, *ptr);
-	int retval = PAPI_set_opt(option, *ptr);
+```c
+int option;
+PAPI_option_t *ptr;
+int retval = PAPI_get_opt(option, ptr);
+```
+Arguments for `PAPI_get_opt`:
+
+* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
+* **ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
+
+```c
+int option;
+PAPI_option_t *ptr;
+int retval = PAPI_set_opt(option, ptr);
+```
+Arguments for `PAPI_set_opt`:
+* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
+* **ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
  
 ### Fortran:
  
@@ -12,9 +27,10 @@ The options of the PAPI library or a specific event set can be obtained and set 
 	PAPIF_get_domain(EventSet, domain, mode, check)
 	PAPIF_get_granularity(EventSet, granularity, mode, check)
 	PAPIF_get_preload(preload, check)
- 
+<!---
 ### Arguments
 * *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described below:
+--->
 
 |Option name	| Explanation |
 |---|---|
@@ -25,7 +41,7 @@ The options of the PAPI library or a specific event set can be obtained and set 
 |PAPI\_EXEINFO	|Get Executable addresses for text/data/bss.
 |PAPI\_HWINFO	|Get information about the hardware.
 |PAPI\_SHLIBINFO |	Get shared library information used by the program.
-|PAPI\_SUBSTRATEINFO |	Get the PAPI features the substrate supports.
+|PAPI\_COMPONENTINFO |	Get the PAPI features the specified component supports. Requires a component index.
 |PAPI\_LIB_VERSION |	Get the full PAPI version of the library.
 |PAPI\_PRELOAD	 |Get ‘‘LD\_PRELOAD’’ environment equivalent.
 |***Defaults for the global library*** |
@@ -35,16 +51,20 @@ The options of the PAPI library or a specific event set can be obtained and set 
 |***Multiplexing control***	|
 |PAPI\_MULTIPLEX	|Get/Set options for multiplexing.
 |PAPI\_MAX\_MPX_CTRS|	Get maximum number of multiplexing counters.
-|PAPI\_DEF\_MPX_USEC	|Get/Set the sampling time slice in microseconds for multiplexing.
+|PAPI\_DEF\_MPX_NS	|Get the sampling time slice in nanoseconds for multiplexing and overflow.
+|PAPI\_DEF\_ITIMER	|Get the type of itimer used in software multiplexing, overflowing and profiling.
 |***Manipulating individual event sets*** |
 |PAPI\_ATTACH	|Get thread or process id to which event set is attached. Returns TRUE if currently attached. Set event set specified in ptr->ptr->attach.eventset to be attached to thread or process id specified in in ptr->attach.tid.
+|PAPI\_CPU\_ATTACH	|Get ptr->cpu.cpu_num and Attach state for EventSet specified in ptr->cpu.eventset.
 |PAPI\_DETACH	|Get thread or process id to which event set is attached. Returns TRUE if currently detached. Set event set specified in ptr->ptr->attach.eventset to be detached from any thread or process id.
 |PAPI\_DOMAIN	|Get/Set domain for a single event set. The event set is specified in ptr->domain.eventset
 |PAPI\_GRANUL	|Get/Set granularity for a single event set. The event set is specified in ptr->granularity.eventset. Currently unimplemented.
+|PAPI\_INHERIT	|Get current inheritance state for specified EventSet.
 |***Platform Specific Options***	|
 |PAPI\_DATA\_ADDRESS|	Set data address range to restrict event counting for event set specified in ptr->addr.eventset. Starting and ending addresses are specified in ptr->addr.start and ptr->addr.end, respectively. If exact addresses cannot be instantiated, offsets are returned in ptr->addr.start_off and ptr->addr.end_off. Currently implemented on Itanium only.
 |PAPI\_INSTR\_ADDRESS	| Set instruction address range as described above. Itanium only.
 
+<!---
 * **ptr* -- is a pointer to a structure that acts as both an input and output parameter. It is defined in papi.h and below.
 * *EventSet* -- input; a reference to an EventSetInfo structure
 * *clockrate* -- output; cycle time of this CPU in MHz; *may* be an estimate generated at init time with a quick timing routine
@@ -52,6 +72,7 @@ The options of the PAPI library or a specific event set can be obtained and set 
 * *granularity* -- output; execution granularity for which events are counted
 * *mode* -- input; determines if domain or granularity are default or for the current event set
 * *preload* -- output; environment variable string for preloading libraries
+--->
 
 **PAPI\_get\_opt** and **PAPI\_set\_opt** query or change the options of the PAPI library or a specific event set created by **PAPI\_create\_eventset**. In the C interface, these functions pass a pointer to the PAPI\_option_t structure. Not all options require or return information in this structure. The Fortran interface is a series of calls implementing various subsets of the C interface. **Not all options in C are available in Fortran.**
 
