@@ -77,11 +77,19 @@ The exact semantics of an event counter are platform dependent. PAPI preset name
 The following low-level functions can be called to query about the existence of a preset or native event (in other words, if the hardware supports that certain event), and to get details about that event:
 
 ### C:
-
-	int retval = PAPI_query_event(int EventCode);
-	int retval = PAPI_get_event_info(int EventCode, PAPI_event_info_t *info);
-	int retval = PAPI_enum_event(int *EventCode, int modifier);
-
+```c
+int EventCode;
+int retval = PAPI_query_event(EventCode);
+```
+```c
+int EventCode;
+PAPI_event_info_t *info;
+int retval = PAPI_get_event_info(EventCode, info);
+```
+```c
+int *EventCode, modifier;
+int retval = PAPI_enum_event(EventCode, modifier);
+```
 ### Fortran:
 
 	PAPIF_query_event( C_INT EventCode, C_INT check )
@@ -91,6 +99,7 @@ The following low-level functions can be called to query about the existence of 
 ### Arguments
 
 * *EventCode* -- a defined event, such as PAPI\_TOT\_INS.
+* **EventCode* -- a defined event, such as PAPI\_TOT\_INS.
 * *symbol* -- the event symbol, or name, such as the preset name, PAPI\_BR\_CN.
 * *longDescr* -- a descriptive string for the event of length less than PAPI\_MAX\_STR\_LEN.
 * *shortDescr* -- a short descriptive string for the event of length less than 18 characters.
@@ -98,7 +107,7 @@ The following low-level functions can be called to query about the existence of 
 * *event_note* -- additional text information about an event (if available).
 * *flags* -- provides additional information about an event, e.g., PAPI\_DERIVED for an event derived from 2 or more other events.
 * *modifier* -- modifies the search criteria; for preset events, returns all events or only available events; for native events, the definition is platform dependent.
-* *info* -- structure with event information.
+* **info* -- structure with event information.
 
 **PAPI\_query\_event** asks the PAPI library if the preset or native event exists on this architecture. If the event DOES exist, the function returns PAPI\_OK. If the event DOES NOT exist, the function returns an error code.
 
