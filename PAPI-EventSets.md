@@ -26,6 +26,7 @@ Arguments for `PAPI_create_eventset`:
 
 ### Fortran:
 ```fortran
+use iso_c_binding
 integer(c_int) EventSet, check
 call PAPIF_create_eventset(EventSet, check)
 ```
@@ -70,6 +71,7 @@ Arguments for `PAPI_add_events`:
  
 ### Fortran:
 ```fortran
+use iso_c_binding
 integer(c_int) EventSet, EventCode, check
 call PAPIF_add_event(EventSet, EventCode, check)
 ```
@@ -79,6 +81,7 @@ Fortran arguments for `PAPIF_add_event`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
+use iso_c_binding
 integer(c_int) EventSet, number, check
 call PAPIF_add_events(EventSet, EventCode, number, check)
 ```
@@ -188,14 +191,47 @@ Arguments for `PAPI_stop`:
 * **values* -- an array to hold the counter values of the counting events.
 
 ### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+call PAPIF_start(EventSet, check)
+```
+Fortran arguments for `PAPIF_start`:
 
- 
-	PAPIF_start(EventSet, check)
-	PAPIF_read(EventSet, values, check)
-	PAPIF_accum(EventSet, values, check)
-	PAPIF_stop(EventSet, values, check)
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
 
- 
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+PAPIF_read(EventSet, values, check)
+```
+Fortran arguments for `PAPIF_read`:
+
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+PAPIF_accum(EventSet, values, check)
+```
+Fortran arguments for `PAPIF_accum`:
+
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+PAPIF_stop(EventSet, values, check)
+```
+Fortran arguments for `PAPIF_stop`:
+
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
+
+
 <!---
 ### Arguments
  
@@ -286,9 +322,15 @@ Arguments for `PAPI_reset`:
 
  
 ### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+call PAPIF_reset(EventSet, check)
+```
+Fortran arguments for `PAPIF_reset`:
 
- 
-	PAPIF_reset(EventSet, check)
+* *EventSet* --  an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
 
 <!--- 
 ### Arguments
@@ -327,10 +369,27 @@ Arguments for `PAPI_remove_events`:
 * *number* -- an integer indicating the number of events in the array *EventCode.
  
 ## Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, EventCode, check
+call PAPIF_remove_event(EventSet, EventCode, check)
+```
+Fortran arguments for `PAPIF_remove_event`:
 
- 
-	PAPIF_remove_event(EventSet, EventCode, check)
-	PAPIF_remove_events(EventSet, EventCode, number, check)
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *EventCode* -- a defined event such as PAPI_TOT_INS or a native event. 
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, number, check
+call PAPIF_remove_events(EventSet, EventCode, number, check)
+```
+Fortran arguments for `PAPIF_remove_events`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *number* -- an integer indicating the number of events in the array *EventCode.
+* *check* -- an error return value for Fortran.
 
 <!--- 
 ### Arguments
@@ -417,11 +476,26 @@ Arguments for `PAPI_destroy_eventset`:
 * ***
  
 ### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+call PAPIF_cleanup_eventset(EventSet, check)
+```
+Fortran arguments for `PAPIF_cleanup_eventset`:
 
- 
-	PAPIF_cleanup_eventset(EventSet, check)
-	PAPIF_destroy_eventset(EventSet, check)
- 
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+call PAPIF_destroy_eventset(EventSet, check)
+```
+ Fortran arguments for `PAPIF_destroy_eventset`:
+
+* *EventSet* -- integer handle for a PAPI event set as created by PAPI_create_eventset. The value pointed to by EventSet is then set to PAPI_NULL on success. 
+* *check* -- an error return value for Fortran.
+
 <!---
 ### Arguments
 
@@ -495,7 +569,19 @@ int retval = PAPI_state(EventSet, status);
 ```
 Arguments for `PAPI_state`:
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
-* **status* -- an integer containing a boolean combination of one or more of the nonzero constants as defined in the PAPI header file (papi.h):
+* **status* -- an integer containing a boolean combination of one or more of the nonzero constants as defined in the PAPI header file (papi.h). A non exhaustive list can be seen in the table below.
+	
+### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, status, check
+call PAPIF_state(EventSet, status, check)
+```
+Fortran arguments for `PAPIF_state`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
+* *status* -- an integer containing a boolean combination of one or more of the nonzero constants as defined in the PAPI header file (fpapi.h). A non exhaustive list can be seen in the table below.
+* *check* -- an error return value for Fortran.
 
 | Status| Description|
 |---|---|
@@ -509,13 +595,8 @@ Arguments for `PAPI_state`:
 |PAPI\_ATTACHED	| EventSet is attached to another thread/process |
 |PAPI\_CPU\_ATTACHED	| EventSet is attached to a specific cpu |
 
-	
-### Fortran:
 
- 
-	PAPIF_state(EventSet, status, check)
 
- 
 <!---
 ### Arguments
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
