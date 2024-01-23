@@ -26,12 +26,12 @@ It should also be noted that **the high-level API can be used in conjunction wit
 
 The four functions of the high-level API are listed in the table below. They allow users to record and print specific performance events from both C and Fortran.
 
-Function Name                                          | Description
------------------------------------------------------- | ----------------------------------------------
-[**PAPI\_hl\_region_begin**](http://icl.cs.utk.edu/papi/docs/d7/d90/classPAPI__hl__region__begin.html) (const char \*region)   | Read performance events at the beginning of a region (the first call also starts counting  the events)
-[**PAPI\_hl\_read**](http://icl.cs.utk.edu/papi/docs/d8/d45/classPAPI__hl__read.html) (const char \*region)           | Read performance events inside of a region and store the difference to the corresponding beginning of the region
-[**PAPI\_hl\_region_end**](http://icl.cs.utk.edu/papi/docs/db/d7f/classPAPI__hl__region__end.html) (const char \*region)     | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
-[**PAPI\_hl\_stop**](http://icl.cs.utk.edu/papi/docs/d3/d35/classPAPI__hl__stop.html) ()           | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
+C Function Name                |Fortran Function Name      | Description
+-----------------------------| ------------------------- | -----------------------------------
+[**PAPI\_hl\_region_begin**](http://icl.cs.utk.edu/papi/docs/d7/d90/classPAPI__hl__region__begin.html) (const char \*region) | [**PAPIf\_hl\_region_begin**]()(C_STRING region, C_INT check)  | Read performance events at the beginning of a region (the first call also starts counting  the events)
+[**PAPI\_hl\_read**](http://icl.cs.utk.edu/papi/docs/d8/d45/classPAPI__hl__read.html) (const char \*region)  | [**PAPIf\_hl\_read**]()(C_STRING region, C_INT check) | Read performance events inside of a region and store the difference to the corresponding beginning of the region
+[**PAPI\_hl\_region_end**](http://icl.cs.utk.edu/papi/docs/db/d7f/classPAPI__hl__region__end.html) (const char \*region) | [**PAPIf\_hl\_region_end**]()(C_STRING region, C_INT check) | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
+[**PAPI\_hl\_stop**](http://icl.cs.utk.edu/papi/docs/d3/d35/classPAPI__hl__stop.html) () | [**PAPIf\_hl\_stop**]()(C_INT check)   | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
 
 **Hint:** Click on a specific function to get a more detailed description.
 
