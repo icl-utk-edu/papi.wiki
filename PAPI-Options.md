@@ -22,11 +22,49 @@ Arguments for `PAPI_set_opt`:
 * **ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
  
 ### Fortran:
- 
-	PAPIF_get_clockrate(clockrate)
-	PAPIF_get_domain(EventSet, domain, mode, check)
-	PAPIF_get_granularity(EventSet, granularity, mode, check)
-	PAPIF_get_preload(preload, check)
+```fortran
+use iso_c_binding
+integer(c_int) clockrate
+call PAPIF_get_clockrate(clockrate)
+```
+* *clockrate* -- stores return value for clockrate in MHz for the current cpu.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, domain, mode, check
+call PAPIF_get_domain(EventSet, domain, mode, check)
+```
+Fortran arguments for `PAPIF_get_domain`:
+
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI_create_eventset.
+//* *domain* -- 
+* *mode* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, granularity, mode, check
+call PAPIF_get_granularity(EventSet, granularity, mode, check)
+```
+Fortran arguments for `PAPIF_get_granularity`:
+
+* *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI_create_eventset.
+//* *granularity* -- 
+* *mode* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
+* *check* -- an error return value for Fortran.
+
+
+```fortran
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) preload
+integer(c_int) check
+call PAPIF_get_preload(preload, check)
+```
+Fortran arguments for `PAPI_get_preload`:
+
+* *preload* -- stores return value for environment variable.
+* *check* -- an error return value for Fortran.
+
 <!---
 ### Arguments
 * *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described below:
