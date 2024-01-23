@@ -27,8 +27,14 @@ Arguments for `PAPI_library_init`:
 * *version* -- upon initialization, PAPI checks the argument against the internal value of PAPI_VER_CURRENT when the library was compiled. This guards against portability problems when updating the PAPI shared libraries on your system.
  
 ### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) check
+call PAPIF_library_init(check)
+```
+Fortran arguments for `PAPIF_library_init`:
 
-    PAPIF_library_init(check)
+* *check* -- an error return value for Fortran.
 
 <!---
 #### Argument version:
@@ -207,7 +213,7 @@ On success, all PAPI functions return PAPI\_OK and the possible above output is 
 # System Detection Low Level API
 The sysdetect component comes with three additional functions that allow users to access system information.
 
-### Enumeration of device types present in the system:
+### C:
 ```c
 int modifier;
 void **handle;
@@ -217,7 +223,6 @@ Arguments for `PAPI_enum_dev_type`:
 
 * *modifier* -- device type modifier, used to filter out enumerated device types.
 
-### Device type attribute query:
 ```c
 void *handle, *value;
 PAPI_dev_type_attr_e attribute;
@@ -229,7 +234,6 @@ Arguments for `PAPI_get_dev_type_attr`:
 * *attribute* -- device type attribute to query.
 * **value* -- value of the requested device type attribute.
 
-### Device attribute query:
 ```c
 void *handle, *value;
 int dev_id;
@@ -238,10 +242,49 @@ int retval = PAPI_get_dev_attr(handle, dev_id, attribute, value);
 ```
 Argument for `PAPI_get_dev_attr`:
 
-* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type
-* *dev_id* -- device attribute to query
-* *attribute* -- device attribute to query
-* **value* -- value of the requested device attribute
+* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
+* *dev_id* -- device attribute to query.
+* *attribute* -- device attribute to query.
+* **value* -- value of the requested device attribute.
+
+### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) modifier, handle_index, check
+call PAPIF_enum_dev_type(modifier, handle_index, check)
+```
+Fortran arguments for `PAPIF_enum_dev_type`:
+
+* *modifer* -- device type modifier, used to filter out enumerated device types.
+* *check* -- an error return value for Fortran.
+
+
+```fortran
+use iso_c_binding
+integer(c_int) handle, attribute, value, check
+character(PAPI_MAX_STR_LEN, c_char) string
+call PAPIF_get_dev_type_attr(handle_index, attribute, value, string, check)
+```
+Fortran arguments for `PAPIF_get_dev_type_attr`:
+
+* *handle* -- opaque handle for device, obtained through PAPIF_enum_dev_type.
+* *attribute* -- device type attribute to query.
+* *value* -- value of the requested device type attribute.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) handle, dev_id, attribute, value, check
+character(PAPI_MAX_STR_LEN, c_char) string
+call PAPIF_get_dev_attr(handle, id, attribute, value, string, check)
+```
+Fortran arguments for `PAPIF_get_dev_attr`:
+
+* *handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
+* *dev_id* -- device attribute to query.
+* *attribute* -- device attribute to query.
+* *value* -- value of the requested device attribute.
+* *check* -- an error return value for Fortran.
 
 ### Code Example
 
