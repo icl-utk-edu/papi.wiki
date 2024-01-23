@@ -9,14 +9,33 @@
 Information about the executable’s address space can be obtained by using the following low-level function:
 
 ### C:
- 
-	const PAPI_exe_info_t *retval = PAPI_get_executable_info();
+```c
+const PAPI_exe_info_t *retval = PAPI_get_executable_info();
+```
+No arguments for `PAPI_get_executable_info`. See `PAPI_exe_info_t` within the `papi.h` header file to see what information of the current program is contained within the returned pointer to a structure. 
  
 ### Fortran:
+```fortran
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) fullname, name
+integer(c_long_long) text_start, text_end, data_start, data_end, bss_start, bss_end
+integer(c_int) check
+call PAPIF_get_exe_info(fullname, name, text_start, text_end, data_start, data_end, bss_start, bss_end, lib_preload_env, check)
+```
+Fortran arguments that are explicitly returned by `PAPIF_get_exe_info`:
+
+* *fullname* -- fully qualified path + filename of the executable.
+* *name* -- filename of the executable with no path information.
+* *text_start* -- start address of program text segment.
+* *test_end* -- end address of program text segment.
+* *data_start* -- start address of program data segment.
+* *data_end* -- end address of program data segment.
+* *bss_start* -- start address of program bss segment.
+* *bss_end* -- end address of program bss segment.
+* *lib_preload_env* -- environment variable for preloading libraries.
+* *check* -- an error return value for Fortran.
  
-	PAPIF_get_exe_info(fullname, name, text_start, text_end, data_start, data_end,
-	                   bss_start, bss_end, lib_preload_env, check)
- 
+<!---
 ### Arguments
 The following arguments are implicit in the structure returned by the C function, or explicitly returned by Fortran:
 
@@ -26,6 +45,7 @@ The following arguments are implicit in the structure returned by the C function
 * *data_start, data_end*	-- Start and End addresses of program data segment
 * *bss_start, bss_end* -- Start and End addresses of program bss segment
 * *lib_preload_env* -- environment variable for preloading libraries
+--->
 
 Note that the arguments text\_start and text\_end are the only fields that are filled on every architecture.
 
@@ -83,26 +103,30 @@ In Fortran, on success, the PAPI function returns PAPI\_OK and on error, a non-z
 Information about the system hardware can be obtained by using the following low-level function:
 
 ### C:
- 
-	const PAPI_hw_info_t *retval = PAPI_get_hardware_info();
+```c
+const PAPI_hw_info_t *retval = PAPI_get_hardware_info();
+```
+No arguments for `PAPI_get_hardware_info`. See `PAPI_hw_info_t` within the `papi.h` header file to see what hardware information is contained within the returned pointer to a structure.  
  
 ### Fortran:
- 
-	PAPIF_get_hardware_info (ncpu, nnodes, totalcpus, vendor, vendor_string,
-	                         model, model_string, revision, mhz)
- 
-### Arguments
-The following arguments are implicit in the structure returned by the C function, or explicitly returned by Fortran.
+```fortran
+use iso_c_binding
+integer(c_int) ncpu, nnodes, totalcpus, vendor, model
+character(PAPI_MAX_STR_LEN, c_char) vendor_string, model_string
+real(c_float) revision, mhz
+call PAPIF_get_hardware_info (ncpu, nnodes, totalcpus, vendor, vendor_string, model, model_string, revision, mhz)
+```
+Fortran arguments that are explicitly returned for `PAPIF_get_hardware_info`:
 
-* *ncpu*	-- number of CPUs in an SMP Node
+* *ncpu* -- number of CPUs in an SMP Node
 * *nnodes* -- number of Nodes in the entire system
 * *totalcpus* -- total number of CPUs in the entire system
 * *vendor* -- vendor id number of CPU
 * *vendor_string* -- vendor id string of CPU
 * *model* -- model number of CPU
 * *model_string* -- model string of CPU
-* *revision* -- Revision number of CPU
-* *mhz* -- Cycle time of this CPU; may be an estimate generated at initialization time with a quick timing routine
+* *revision* -- revision number of CPU
+* *mhz* -- cycle time of this CPU; may be an estimate generated at initialization time with a quick timing routine
 
 In C, this function returns a pointer to a structure containing information about the hardware on which the program runs, such as: the number of CPUs, CPU model information, and the cycle time of the CPU.
 
