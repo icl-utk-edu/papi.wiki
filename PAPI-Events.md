@@ -106,6 +106,7 @@ Arguments for `PAPI_enum_event`:
 
 ### Fortran:
 ```fortran
+use iso_c_binding
 integer(c_int) EventCode, check
 call PAPIF_query_event(EventCode, check)
 ```
@@ -115,6 +116,7 @@ Fortran arguments for `PAPIF_query_event`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
+use iso_c_binding
 integer(c_int) EventCode, count, flags, check
 character(PAPI_MAX_STR_LEN, c_char) symbol, long_descr, short_descr, event_note
 call PAPIF_get_event_info(EventCode, symbol, long_descr, short_descr, count, event_note, flags, check)
@@ -131,6 +133,7 @@ Fortran arguments for `PAPIF_get_event_info`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
+use iso_c_binding
 integer(c_int) EventCode, modifier, check
 call PAPIF_enum_event(EventCode, modifier, check)
 ```
@@ -260,6 +263,7 @@ Arguments for `PAPI_event_code_to_name`:
 
 ### Fortran:
 ```fortran
+use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) EventName
 integer(c_int) EventCode, check
 call PAPIF_event_name_to_code(EventName, EventCode, check)
@@ -271,6 +275,7 @@ Fortran arguments for `PAPIF_event_name_to_code`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
+use iso_c_binding
 integer(c_int) EventCode, check
 character(PAPI_MAX_STR_LEN, c_char) EventName
 call PAPIF_event_code_to_name(EventCode, EventName, check)
