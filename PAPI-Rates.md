@@ -2,13 +2,13 @@
 
 PAPI provides the following rate functions:
 
-Function Name                         | Description
---------------------------------------| ----------------------------------------------
-[**PAPI\_flops\_rate**](http://icl.cs.utk.edu/papi/docs/d8/d13/classPAPI__flops__rate.html)             | Simplified call to get Mflops/s (floating point operation rate), real and processor time.
-[**PAPI\_flips\_rate**](http://icl.cs.utk.edu/papi/docs/dd/d2e/classPAPI__flips__rate.html)             | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
-[**PAPI\_epc**](http://icl.cs.utk.edu/papi/docs/da/d4e/classPAPI__epc.html)                     | Simplified call to get arbitrary events per cycle, real and processor time.
-[**PAPI\_ipc**](http://icl.cs.utk.edu/papi/docs/dd/dd9/classPAPI__ipc.html)                     | Simplified call to get instructions per cycle, real and processor time.
-[**PAPI\_rate_stop**](http://icl.cs.utk.edu/papi/docs/db/d45/classPAPI__rate__stop.html)               | Stop a running event set of a rate function
+C Function Name           |Fortran Function Name   | Description
+------------------------| -----------------------| -----------------------
+[**PAPI\_flops\_rate**](http://icl.cs.utk.edu/papi/docs/d8/d13/classPAPI__flops__rate.html) |   [**PAPIF\_flops\_rate**]()  | Simplified call to get Mflops/s (floating point operation rate), real and processor time.
+[**PAPI\_flips\_rate**](http://icl.cs.utk.edu/papi/docs/dd/d2e/classPAPI__flips__rate.html) |   [**PAPIF\_flips\_rate**]()  | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
+[**PAPI\_epc**](http://icl.cs.utk.edu/papi/docs/da/d4e/classPAPI__epc.html)                 |   [**PAPIF\_epc**]() | Simplified call to get arbitrary events per cycle, real and processor time.
+[**PAPI\_ipc**](http://icl.cs.utk.edu/papi/docs/dd/dd9/classPAPI__ipc.html)                 |   [**PAPIF\_ipc**]() | Simplified call to get instructions per cycle, real and processor time.
+[**PAPI\_rate_stop**](http://icl.cs.utk.edu/papi/docs/db/d45/classPAPI__rate__stop.html)    |   [**PAPIF\_rate_stop**]()  | Stop a running event set of a rate function
 
 **Hint:** Click on a specific function to get a more detailed description.
 
