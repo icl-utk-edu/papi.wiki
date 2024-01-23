@@ -4,12 +4,29 @@ Statistical Profiling involves periodically interrupting a running program and e
 ## Generating A PC Histogram
 A PC histogram can be generated on any countable event by calling either of the following low-level functions:
 
-### C: 
-	int retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags);
-	int retval = PAPI_sprofil(prof, profcnt, EventSet, EventCode, threshold, flags);
+### C:
+```c
+void *buf;
+unsigned bufsiz;
+vptr_t offset;
+unsigned scale;
+int EventSet, EventCode, threshold, flags;
+int retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags);
+```
+Arguments for `PAPI_profil`:
+
+* **buf* -- pointer to profile buffer array.
+* *bufsiz* -- the size of the histogram buffer in bytes.
+* *offset* -- the start address of the region to be profiled.
+* *scale* -- scaling factor for bin values.
+* *EventSet* -- The PAPI EventSet to profile when it is started.
+* *EventCode* -- code of the Event in the EventSet to profile.
+* *threshold* -- threshold value for the Event triggers the handler.
+* *flags* -- bit pattern to control profiling behavior.
 
 **Note: The profiling routines have no Fortran interface.**
 
+<!---
 ### Arguments
 
 * *buf* -- pointer to profile buffer array.
@@ -20,6 +37,7 @@ A PC histogram can be generated on any countable event by calling either of the 
 * *EventCode* -- code of the Event in the EventSet to profile.
 * *threshold* -- threshold value for the Event triggers the handler.
 * *flags* -- bit pattern to control profiling behavior.
+--->
 
 The defined bit values for the flags variable are shown in the table below:
 
