@@ -19,7 +19,25 @@ Arguments for `PAPI_profil`:
 * *bufsiz* -- the size of the histogram buffer in bytes.
 * *offset* -- the start address of the region to be profiled.
 * *scale* -- scaling factor for bin values.
-* *EventSet* -- The PAPI EventSet to profile when it is started.
+* *EventSet* -- the PAPI EventSet to profile when it is started.
+* *EventCode* -- code of the Event in the EventSet to profile.
+* *threshold* -- threshold value for the Event triggers the handler.
+* *flags* -- bit pattern to control profiling behavior.
+
+```c
+PAPI_sprofil_t *prof;
+int profcnt, EventSet, EventCode, threshold, flags;
+int retval = PAPI_sprofil(prof, profcnt, EventSet, EventCode, threshold, flags);
+```
+Arguments for `PAPI_sprofil`:
+
+* **prof* -- pointer to an array of PAPI_sprofil_t structures. Each copy of the structure contains the following:
+  * buf -- pointer to a buffer of bufsiz bytes in which the histogram counts are stored in an array of unsigned short, unsigned int, or unsigned long long values, or 'buckets'. The size of the buckets is determined by values in the flags argument.
+  * bufsiz -- the size of the histogram buffer in bytes. It is computed from the length of the code region to be profiled, the size of the buckets, and the scale factor as discussed below.
+  * offset -- the start address of the region to be profiled.
+  * scale -- broadly and historically speaking, a contraction factor that indicates how much smaller the histogram buffer is than the region to be profiled. More precisely, scale is interpreted as an unsigned 16-bit fixed-point fraction with the decimal point implied on the left. Its value is the reciprocal of the number of addresses in a subdivision, per counter of histogram buffer.
+* *profcnt* -- number of structures in the prof array for hardware profiling.
+* *EventSet* -- the PAPI EventSet to profile when it is started.
 * *EventCode* -- code of the Event in the EventSet to profile.
 * *threshold* -- threshold value for the Event triggers the handler.
 * *flags* -- bit pattern to control profiling behavior.
@@ -51,9 +69,10 @@ The defined bit values for the flags variable are shown in the table below:
 |PAPI\_PROFIL\_BUCKET_32 |Save samples in 32-bit hash buckets. 
 |PAPI\_PROFIL\_BUCKET_64 |Save samples in 64-bit hash buckets. 
 |PAPI\_PROFIL\_FORCE_SW |Force software overflow in profiling.
+|PAPI\_PROFIL\_DATA_EAR |Use data address register profiling.
+|PAPI\_PROFIL\_INST_EAR |Use instruction address register profiling.
+|PAPI\_PROFIL\_BUCKETS |PAPI_PROFIL_BUCKET_16 or PAPI_PROFIL_BUCKET_32 or PAPI_PROFIL_BUCKET_64.
 
-* *prof* -- pointer to PAPI\_sprofil\_t structure.
-* *profcnt* -- number of buffers for hardware profiling (reserved).
 
 **PAPI\_profil** creates a histogram of overflow counts for a specified region of the application code by using its first four parameters to create the data structures needed by **PAPI\_sprofil** and then calls PAPI\_sprofil to do the work. PAPI\_sprofil assumes a pre-initialized PAPI\_sprofil\_t structure and enables profiling for the EventSet based on its value. Note that the EventSet must be in the stopped state in order for either call to succeed. More than one hardware event can be profiled at the same time by making multiple independent calls to these functions for the same EventSet before calling PAPI\_start. This can be useful for the simultaneous generation of profiles of two or more related events, for example L1 cache misses and L2 cache misses. Profiling can be turned off for specific events by calling the function for that event with a threshold of zero. On success, these functions return PAPI\_OK and on error, a non-zero error code is returned. For more code examples, see profile.c, profile\_twoevents.c or sprofile.c in the ctests directory of the PAPI source distribution.
 
