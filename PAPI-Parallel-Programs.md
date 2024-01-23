@@ -14,14 +14,25 @@ For those on highly modified systems, the user should take care to set the scope
 Thread support in the PAPI library can be initialized by calling the following low-level function:
 
 #### C:
-	int retval = PAPI_thread_init(unsigned long int (*handle) (void));
+```c
+int retval = PAPI_thread_init(pthread_self);
+```
+Arguments for `PAPI_thread_init`:
 
+* *pthread_self* -- unless otherwise known, you should always use pthread_self as an argument to PAPI_thread_init. Never use omp_get_thread_num.
+
+<!---
 #### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) 
+call PAPIF_thread_init(C_INT FUNCTION handle, C_INT check)
+```
 	PAPIF_thread_init(C_INT FUNCTION handle, C_INT check)
 
 #### Arguments
 * *handle* -- Pointer to a routine that returns the current thread ID as an unsigned long.
-
+--->
 This function should be called only once, after PAPI\_library\_init and before any other PAPI calls. Applications that make no use of threads do not need to call this function.
 
 ### Thread ID
