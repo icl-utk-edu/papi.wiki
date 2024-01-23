@@ -21,8 +21,14 @@ int retval = PAPI_multiplex_init();
 ```
 
 #### Fortran:
- 
-	PAPIF_multiplex_init(check)
+```fortran
+use iso_c_binding
+integer(c_int) check
+call PAPIF_multiplex_init(check)
+```
+Fortran arguments for `PAPIF_multiplex_init`:
+
+* *check* --  an error return value for Fortran.
 
 The above function sets up the internal structures to allow more events to be counted than there are physical counters. It does this by timesharing the existing counters at some loss in precision. **This function should be used after calling PAPI\_library\_init**. After this function is called, the user can proceed to use the normal PAPI routines. It should be also noted that applications that make no use of multiplexing should not call this function.
 
@@ -62,9 +68,35 @@ Arguments for `PAPI_set_multiplex`:
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
 
 #### Fortran:
- 
-	PAPIF_set_multiplex(EventSet, check)
-	PAPIF_assign_eventset_component(EventSet, cidx, check)
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+call PAPIF_add_event(EventSet, check)
+```
+Fortran arguments for `PAPI_add_event`:
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, cidx, check
+call PAPIF_assign_eventset_component(EventSet, cidx, check)
+```
+Fortran arguments for `PAPIF_assign_eventset_component`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *cidx* -- an integer value for a component index; by convention the CPU is always 0.
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) EventSet, check
+call PAPIF_set_multiplex(EventSet, check)
+```
+Fortran arguments for `PAPIF_set_multiplex`:
+
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *check* -- an error return value for Fortran.
 
 <!---
 #### Arguments
