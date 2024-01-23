@@ -10,14 +10,35 @@ PAPI timers use the most accurate timers available on the platform in use. These
 Real time can be acquired in clock cycles and microseconds by calling the following low-level functions, respectively:
 
 ### C:
- 
-	long long retval = PAPI_get_real_cyc();
-	long long retval = PAPI_get_real_usec();
+```c
+long long retval = PAPI_get_real_cyc();
+```
+No arguments for `PAPI_get_real_cyc`.
+
+```c
+long long retval = PAPI_get_real_usec();
+```
+No arguments for `PAPI_get_real_usec`.
  
 ### Fortran:
- 
-	PAPIF_get_real_cyc(check)
-	PAPIF_get_real_usec(check)
+```fortran
+use iso_c_binding
+integer(c_long_long) check
+call PAPIF_get_real_cyc(check)
+```
+Fortran arguments for `PAPIF_get_real_cyc`:
+
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_long_long) check
+call PAPIF_get_real_usec(check)
+```
+Fortran arguments for `PAPIF_get_real_usec`:
+
+* *check* -- an error return value for Fortran.
+
  
 Both of these functions return the total real time passed since some arbitrary starting point and are equivalent to wall clock time. Also, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform.
 
@@ -82,14 +103,34 @@ On success, all PAPI functions return PAPI_OK and the possible above output is r
 Virtual time can be acquired in clock cycles and microseconds by calling the following low-level functions, respectively:
 
 ### C:
- 
-	long long retval = PAPI_get_virt_cyc();
-	long long retval = PAPI_get_virt_usec();
+```c
+long long retval = PAPI_get_virt_cyc();
+```
+No arguments for `PAPI_get_virt_cyc`.
+
+```c
+long long retval = PAPI_get_virt_usec();
+```
+No arguments for `PAPI_get_virt_usec`.
  
 ### Fortran:
- 
-	PAPIF_get_virt_cyc(check)
-	PAPIF_get_virt_usec(check)
+```fortran
+use iso_c_binding
+integer(c_long_long) check
+call PAPIF_get_virt_cyc(check)
+```
+Fortran arguments for `PAPIF_get_virt_cyc`:
+
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_long_long) check
+call PAPIF_get_virt_usec(check)
+```
+Fortran arguments for `PAPIF_get_virt_usec`:
+
+* *check* -- an error return value for Fortran.
  
 Both of these functions return the total number of virtual units from some arbitrary starting point. Virtual units accrue every time a process is running in user-mode. Like the real time counters, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform. However, the resolution can be as bad as 1/Hz as defined by the operating system on some platforms.
 
