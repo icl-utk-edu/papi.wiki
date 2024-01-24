@@ -305,3 +305,7 @@ For specific and detailed information on changes made in this release, see Chang
 
 
 ## [Download papi-5.5.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-5.5.1.tar.gz)
+
+To verify the integrity of the download, check the MD5 hash "md5sum papi-5.5.1.tar.gz":
+
+    86a8a6f3d0f34cd83251da3514aae15d
