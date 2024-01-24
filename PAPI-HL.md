@@ -26,7 +26,7 @@ It should also be noted that **the high-level API can be used in conjunction wit
 
 The four functions of the high-level API are listed in the table below. They allow users to record and print specific performance events from both C and Fortran.
 
-C Function Name                |Fortran Function Name      | Description
+C Function Names                |Fortran Function Names      | Description
 -----------------------------| ------------------------- | -----------------------------------
 [**PAPI\_hl\_region_begin**](http://icl.cs.utk.edu/papi/docs/d7/d90/classPAPI__hl__region__begin.html) (const char \*region) | [**PAPIf\_hl\_region_begin**]() (C_STRING region, C_INT check)  | Read performance events at the beginning of a region (the first call also starts counting  the events)
 [**PAPI\_hl\_read**](http://icl.cs.utk.edu/papi/docs/d8/d45/classPAPI__hl__read.html) (const char \*region)  | [**PAPIf\_hl\_read**]() (C_STRING region, C_INT check) | Read performance events inside of a region and store the difference to the corresponding beginning of the region
