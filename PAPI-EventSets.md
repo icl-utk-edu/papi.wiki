@@ -62,12 +62,12 @@ Arguments for `PAPI_add_event`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
 * *EventCode* -- a defined event such as PAPI\_TOT\_INS. 
 ```c
-int EventSet, *EventCode, number;
+int EventSet, EventCode, number;
 int retval = PAPI_add_events(EventSet, EventCode, number);
 ```
 Arguments for `PAPI_add_events`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* **EventCode* -- address of an array of defined events.
+* *EventCode* -- array of defined events.
 * *number* -- an integer indicating the number of events in the array **EventCode*.
  
 ### Fortran:
