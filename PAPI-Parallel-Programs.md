@@ -134,7 +134,7 @@ Arguments for `PAPI_get_thr_specific`:
 ```c
 int tag;
 void *ptr;
-int retval = PAPI_set_thr_specific(tag, *ptr);
+int retval = PAPI_set_thr_specific(tag, ptr);
 ```
 Arguments for `PAPI_set_thr_specific`:
 
