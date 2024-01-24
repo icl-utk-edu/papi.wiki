@@ -23,21 +23,21 @@ No arguments for `PAPI_get_real_usec`.
 ### Fortran:
 ```fortran
 use iso_c_binding
-integer(c_long_long) check
-call PAPIF_get_real_cyc(check)
+integer(c_long_long) real_cyc
+call PAPIF_get_real_cyc(real_cyc)
 ```
 Fortran arguments for `PAPIF_get_real_cyc`:
 
-* *check* -- an error return value for Fortran.
+* *real_cyc* -- stores real time counter value in clock cycles.
 
 ```fortran
 use iso_c_binding
-integer(c_long_long) check
-call PAPIF_get_real_usec(check)
+integer(c_long_long) time
+call PAPIF_get_real_usec(time)
 ```
 Fortran arguments for `PAPIF_get_real_usec`:
 
-* *check* -- an error return value for Fortran.
+* *time* -- stores real time counter value in microseconds.
 
  
 Both of these functions return the total real time passed since some arbitrary starting point and are equivalent to wall clock time. Also, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform.
@@ -116,21 +116,21 @@ No arguments for `PAPI_get_virt_usec`.
 ### Fortran:
 ```fortran
 use iso_c_binding
-integer(c_long_long) check
-call PAPIF_get_virt_cyc(check)
+integer(c_long_long) virt_cyc
+call PAPIF_get_virt_cyc(virt_cyc)
 ```
 Fortran arguments for `PAPIF_get_virt_cyc`:
 
-* *check* -- an error return value for Fortran.
+* *virt_cyc* -- stores virtual time counter value in clock cycles.
 
 ```fortran
 use iso_c_binding
-integer(c_long_long) check
-call PAPIF_get_virt_usec(check)
+integer(c_long_long) time
+call PAPIF_get_virt_usec(time)
 ```
 Fortran arguments for `PAPIF_get_virt_usec`:
 
-* *check* -- an error return value for Fortran.
+* *time* -- stores virtual time counter value in microseconds.
  
 Both of these functions return the total number of virtual units from some arbitrary starting point. Virtual units accrue every time a process is running in user-mode. Like the real time counters, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform. However, the resolution can be as bad as 1/Hz as defined by the operating system on some platforms.
 
