@@ -2,7 +2,7 @@
 
 PAPI provides the following rate functions:
 
-C Function Name           |Fortran Function Name   | Description
+C Function Names           |Fortran Function Names   | Description
 ------------------------| -----------------------| -----------------------
 [**PAPI\_flops\_rate**](http://icl.cs.utk.edu/papi/docs/d8/d13/classPAPI__flops__rate.html) |   [**PAPIF\_flops\_rate**]()  | Simplified call to get Mflops/s (floating point operation rate), real and processor time.
 [**PAPI\_flips\_rate**](http://icl.cs.utk.edu/papi/docs/dd/d2e/classPAPI__flips__rate.html) |   [**PAPIF\_flips\_rate**]()  | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
