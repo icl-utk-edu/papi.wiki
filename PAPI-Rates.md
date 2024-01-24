@@ -4,11 +4,11 @@ PAPI provides the following rate functions:
 
 C Function Names           |Fortran Function Names   | Description
 ------------------------| -----------------------| -----------------------
-[**PAPI\_flops\_rate**](http://icl.cs.utk.edu/papi/docs/d8/d13/classPAPI__flops__rate.html) |   [**PAPIF\_flops\_rate**]()  | Simplified call to get Mflops/s (floating point operation rate), real and processor time.
-[**PAPI\_flips\_rate**](http://icl.cs.utk.edu/papi/docs/dd/d2e/classPAPI__flips__rate.html) |   [**PAPIF\_flips\_rate**]()  | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
-[**PAPI\_epc**](http://icl.cs.utk.edu/papi/docs/da/d4e/classPAPI__epc.html)                 |   [**PAPIF\_epc**]() | Simplified call to get arbitrary events per cycle, real and processor time.
-[**PAPI\_ipc**](http://icl.cs.utk.edu/papi/docs/dd/dd9/classPAPI__ipc.html)                 |   [**PAPIF\_ipc**]() | Simplified call to get instructions per cycle, real and processor time.
-[**PAPI\_rate_stop**](http://icl.cs.utk.edu/papi/docs/db/d45/classPAPI__rate__stop.html)    |   [**PAPIF\_rate_stop**]()  | Stop a running event set of a rate function
+[**PAPI\_flops\_rate**](http://icl.cs.utk.edu/papi/docs/d8/d13/classPAPI__flops__rate.html) (int event, float *rtime, float *ptime, long long *flpops, float *mflops) |   [**PAPIF\_flops\_rate**]() (c_string EventName, c_float real_time, c_float proc_time, c_long_long flpops, c_float mflops, c_int check) | Simplified call to get Mflops/s (floating point operation rate), real and processor time.
+[**PAPI\_flips\_rate**](http://icl.cs.utk.edu/papi/docs/dd/d2e/classPAPI__flips__rate.html) (int event, float *rtime, float *ptime, long long *flpins, float *mflips) |   [**PAPIF\_flips\_rate**]() (c_string EventName, c_float real_time, c_float proc_time, c_long_long flpins, c_float mflips, c_int check)  | Simplified call to get Mflips/s (floating point instruction rate), real and processor time.
+[**PAPI\_epc**](http://icl.cs.utk.edu/papi/docs/da/d4e/classPAPI__epc.html) (int event, float *rtime, float *ptime, long long *ref, long long *core, long long *evt, float *epc)                |   [**PAPIF\_epc**]() (c_string EventName, c_float real_time, c_float proc_time, c_long_long ref, c_long_long core, c_long_long evt, c_float epc, c_int check) | Simplified call to get arbitrary events per cycle, real and processor time.
+[**PAPI\_ipc**](http://icl.cs.utk.edu/papi/docs/dd/dd9/classPAPI__ipc.html) (float *rtime, float *ptime, long long * ins, float *ipc)                 |   [**PAPIF\_ipc**]() (c_float real_time, c_float proc_time, c_long_long ins, c_float ipc, c_int check) | Simplified call to get instructions per cycle, real and processor time.
+[**PAPI\_rate_stop**](http://icl.cs.utk.edu/papi/docs/db/d45/classPAPI__rate__stop.html) (void)   |   [**PAPIF\_rate_stop**]() (c_int check)  | Stop a running event set of a rate function
 
 **Hint:** Click on a specific function to get a more detailed description.
 
