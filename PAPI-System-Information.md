@@ -20,7 +20,7 @@ use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) fullname, name
 integer(c_long_long) text_start, text_end, data_start, data_end, bss_start, bss_end
 integer(c_int) check
-call PAPIF_get_exe_info(fullname, name, text_start, text_end, data_start, data_end, bss_start, bss_end, lib_preload_env, check)
+call PAPIF_get_exe_info(fullname, name, text_start, text_end, data_start, data_end, bss_start, bss_end, check)
 ```
 Fortran arguments that are explicitly returned by `PAPIF_get_exe_info`:
 
@@ -32,7 +32,6 @@ Fortran arguments that are explicitly returned by `PAPIF_get_exe_info`:
 * *data_end* -- end address of program data segment.
 * *bss_start* -- start address of program bss segment.
 * *bss_end* -- end address of program bss segment.
-* *lib_preload_env* -- environment variable for preloading libraries.
 * *check* -- an error return value for Fortran.
  
 <!---
