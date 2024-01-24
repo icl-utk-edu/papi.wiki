@@ -21,28 +21,39 @@ Arguments for `PAPI_thread_init`:
 
 * *pthread_self* -- unless otherwise known, you should always use pthread_self as an argument to PAPI_thread_init. Never use omp_get_thread_num.
 
-<!---
 #### Fortran:
 ```fortran
 use iso_c_binding
-integer(c_int) 
-call PAPIF_thread_init(C_INT FUNCTION handle, C_INT check)
+use omp_lib
+integer(c_int) check
+call PAPIF_thread_init(omp_get_thread_num, check)
 ```
-	PAPIF_thread_init(C_INT FUNCTION handle, C_INT check)
+Fortran arguments for `PAPIF_thread_init`:
 
-#### Arguments
-* *handle* -- Pointer to a routine that returns the current thread ID as an unsigned long.
---->
+* *check* -- an error return value for Fortran.
+
 This function should be called only once, after PAPI\_library\_init and before any other PAPI calls. Applications that make no use of threads do not need to call this function.
 
 ### Thread ID
 The identifier of the current thread can be obtained by calling the following low-level function:
 
 #### C:
-	unsigned long retval = PAPI_thread_id(void);
+```c
+unsigned long retval = PAPI_thread_id();
+```
+No arguments for `PAPI_thread_id`.
 
 #### Fortran:
-	PAPIF_thread_id(check)
+```fortran
+use iso_c_binding
+integer(c_int) thread_id
+call PAPIF_thread_id(thread_id)
+```
+Fortran arguments for `PAPIF_thread_id`:
+
+* *thread_id* -- thread identifier of the current thread
+
+Note: If a segmentation fault occurs with the above example, try replacing `integer(c_int)` with either `integer(c_long)` or `integer(c_long_long)`.
 
 This function calls the thread id function registered by PAPI\_thread\_init and returns an unsigned long integer containing the thread identifier.
 
@@ -97,16 +108,57 @@ int main()
 On success, this PAPI function returns a valid thread identifier and the possible above output is returned. On error, a non-zero error code is returned.
 
 ### Thread Utilities
-Four more utility functions related to threads are available in PAPI. These functions allow you to register a newly created thread to make it available for reference by PAPI, to remove a registered thread in cases where thread ids may be reused by the system, and to create and access thread-specific storage in a platform independent fashion for use with PAPI. These functions are shown below in C; The first two functions are also available in Fortran:
+Four more utility functions related to threads are available in PAPI. These functions allow you to register a newly created thread to make it available for reference by PAPI, to remove a registered thread in cases where thread ids may be reused by the system, and to create and access thread-specific storage in a platform independent fashion for use with PAPI. These functions are shown below in both C and Fortran. As a note the first two functions are the only two available in Fortran:
 
-	int retval = PAPI_register_thread(void);
-	int retval = PAPI_unregister_thread(void);
-	int retval = PAPI_get_thr_specific(int tag, void **ptr);
-	int retval = PAPI_set_thr_specific(int tag, void *ptr);
+### C:
+```c
+int retval = PAPI_register_thread();
+```
+No arguments for `PAPI_register_thread`.
 
-#### Arguments
-* *tag* -- Integer value specifying one of 4 storage locations.
-* *ptr* -- Pointer to the address of a data structure.
+```c
+int retval = PAPI_unregister_thread();
+```
+No arguments for `PAPI_unregister_thread`.
+
+```c
+int tag;
+void **ptr;
+int retval = PAPI_get_thr_specific(tag, ptr);
+```
+Arguments for `PAPI_get_thr_specific`:
+
+* *tag* -- integer value specifying one of 4 storage locations.
+* ***ptr* -- pointer to the memory containing the data structure. 
+
+```c
+int tag;
+void *ptr;
+int retval = PAPI_set_thr_specific(tag, *ptr);
+```
+Arguments for `PAPI_set_thr_specific`:
+
+* *tag* -- integer value specifying one of 4 storage locations.
+* **ptr* -- pointer to the memory containing the data structure. 
+
+### Fortran:
+```fortran
+use iso_c_binding
+integer(c_int) check
+call PAPIF_register_thread(check)
+```
+Fortran arguments for `PAPIF_register_thread`:
+
+* *check* -- an error return value for Fortran.
+
+```fortran
+use iso_c_binding
+integer(c_int) check
+call PAPIF_unregister_thread(check)
+```
+Fortran arguments for `PAPIF_unregister_thread`:
+
+* *check* -- an error return value for Fortran.
 
 For more code examples of using Pthreads and OpenMP with PAPI, see ctests/zero_pthreads.c and ctests/zero_omp.c, respectively. Also, for a code example of using SMP with PAPI, see ctests/zero_smp.c.
 
