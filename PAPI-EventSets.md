@@ -17,17 +17,18 @@ An event set can be created by calling the following low-level function:
 
 ### C:
 ```c  
-int *EventSet;
-int retval = PAPI_create_eventset(EventSet);
+int EventSet = PAPI_NULL;
+int retval = PAPI_create_eventset(&EventSet);
 ```
 Arguments for `PAPI_create_eventset`:
 
-* **EventSet* -- address of an integer location to store the new EventSet handle.
+* *EventSet* -- address of an integer location to store the new EventSet handle.
 
 ### Fortran:
 ```fortran
 use iso_c_binding
 integer(c_int) EventSet, check
+EventSet = PAPI_NULL
 call PAPIF_create_eventset(EventSet, check)
 ```
 Fortran arguments for `PAPIF_create_eventset`:
