@@ -19,6 +19,7 @@ Multiplex support in the PAPI library can be enabled and initialized by calling 
 ```c
 int retval = PAPI_multiplex_init();
 ```
+No arguments for `PAPI_multiplex_init`. 
 
 #### Fortran:
 ```fortran
