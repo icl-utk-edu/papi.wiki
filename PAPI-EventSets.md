@@ -217,6 +217,7 @@ Fortran arguments for `PAPIF_read`:
 ```fortran
 use iso_c_binding
 integer(c_int) EventSet, check
+integer(c_long_long) values
 PAPIF_accum(EventSet, values, check)
 ```
 Fortran arguments for `PAPIF_accum`:
@@ -228,6 +229,7 @@ Fortran arguments for `PAPIF_accum`:
 ```fortran
 use iso_c_binding
 integer(c_int) EventSet, check
+integer(c_long_long) values
 PAPIF_stop(EventSet, values, check)
 ```
 Fortran arguments for `PAPIF_stop`:
