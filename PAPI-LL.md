@@ -216,21 +216,22 @@ The sysdetect component comes with three additional functions that allow users t
 ### C:
 ```c
 int modifier;
-void **handle;
-int retval = PAPI_enum_dev_type(modifier, handle);
+void *handle;
+int retval = PAPI_enum_dev_type(modifier, &handle);
 ```
 Arguments for `PAPI_enum_dev_type`:
 
 * *modifier* -- device type modifier, used to filter out enumerated device types.
+* *handle* -- opaque handle
 
 ```c
 void *handle, *value;
 PAPI_dev_type_attr_e attribute;
-int retval = PAPI_get_dev_type_attr(handle, attribute, value);
+int retval = PAPI_get_dev_type_attr(handle, attribute, &value);
 ```
 Arguments for `PAPI_get_dev_type_attr`:
 
-* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
+* *handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
 * *attribute* -- device type attribute to query.
 * **value* -- value of the requested device type attribute.
 
