@@ -171,7 +171,7 @@ int retval = PAPI_read(EventSet, values);
 ```
 Arguments for `PAPI_read`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* **value* -- an array to hold the counter values of the counting events.
+* *values* -- an array to hold the counter values of the counting events.
 
 ```c
 int EventSet;
@@ -180,7 +180,7 @@ int retval = PAPI_accum(EventSet, values);
 ```
 Arguments for `PAPI_accum`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* **values* -- an array to hold the counter values of the counting events.
+* *values* -- an array to hold the counter values of the counting events.
 
 ```c
 int EventSet;
@@ -189,7 +189,7 @@ int retval = PAPI_stop(EventSet, values);
 ```
 Arguments for `PAPI_stop`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* **values* -- an array to hold the counter values of the counting events.
+* *values* -- an array to hold the counter values of the counting events.
 
 ### Fortran:
 ```fortran
