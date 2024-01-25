@@ -166,7 +166,7 @@ Arguments for `PAPI_start`:
 
 ```c
 int EventSet;
-long long *values;
+long long values[]; // must declare size of array
 int retval = PAPI_read(EventSet, values);
 ```
 Arguments for `PAPI_read`:
@@ -175,7 +175,7 @@ Arguments for `PAPI_read`:
 
 ```c
 int EventSet;
-long long *values;
+long long values[]; // must declare size of array
 int retval = PAPI_accum(EventSet, values);
 ```
 Arguments for `PAPI_accum`:
@@ -184,7 +184,7 @@ Arguments for `PAPI_accum`:
 
 ```c
 int EventSet;
-long long *values;
+long long values[]; // must declare size of array
 int retval = PAPI_stop(EventSet, values);
 ```
 Arguments for `PAPI_stop`:
@@ -205,11 +205,13 @@ Fortran arguments for `PAPIF_start`:
 ```fortran
 use iso_c_binding
 integer(c_int) EventSet, check
+integer(c_long_long) values,
 PAPIF_read(EventSet, values, check)
 ```
 Fortran arguments for `PAPIF_read`:
 
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *values* -- hold the counter values of the counting events.
 * *check* -- an error return value for Fortran.
 
 ```fortran
@@ -220,6 +222,7 @@ PAPIF_accum(EventSet, values, check)
 Fortran arguments for `PAPIF_accum`:
 
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *values* -- hold the counter values of the counting events.
 * *check* -- an error return value for Fortran.
 
 ```fortran
@@ -230,6 +233,7 @@ PAPIF_stop(EventSet, values, check)
 Fortran arguments for `PAPIF_stop`:
 
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
+* *values* -- hold the counter values of the counting events.
 * *check* -- an error return value for Fortran.
 
 
