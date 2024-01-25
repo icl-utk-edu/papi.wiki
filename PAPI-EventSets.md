@@ -367,12 +367,13 @@ Arguments for `PAPI_remove_event`:
 * *EventCode* -- a defined event such as PAPI_TOT_INS or a native event. 
 
 ```c
-int EventSet, *Eventcode, number;
+int EventSet, number;
+int EventCode[]; // must declare size of array
 int retval = PAPI_remove_events(EventSet, EventCode, number);
 ```
 Arguments for `PAPI_remove_events`:
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
-* **EventCode* -- an array of defined events.
+* *EventCode* -- an array of defined events.
 * *number* -- an integer indicating the number of events in the array *EventCode.
  
 ## Fortran:
@@ -473,12 +474,12 @@ Arguments for `PAPI_cleanup_eventset`:
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
 
 ```c
-int *EventSet;
-int retval = PAPI_destroy_eventset(EventSet);
+int EventSet;
+int retval = PAPI_destroy_eventset(&EventSet);
 ```
 Arguments for `PAPI_destroy_eventset`:
 
-* **EventSet* -- a pointer to the integer handle for a PAPI event set as created by PAPI_create_eventset. The value pointed to by EventSet is then set to PAPI_NULL on success. 
+* *EventSet* -- a pointer to the integer handle for a PAPI event set as created by PAPI_create_eventset. The value pointed to by EventSet is then set to PAPI_NULL on success. 
 
 * ***
  
@@ -571,12 +572,12 @@ The counting state of an Event Set can be obtained by calling the following low-
 
 ### C:
 ```c
-int EventSet, *status;
-int retval = PAPI_state(EventSet, status);
+int EventSet, status;
+int retval = PAPI_state(EventSet, &status);
 ```
 Arguments for `PAPI_state`:
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI_create_eventset.
-* **status* -- an integer containing a boolean combination of one or more of the nonzero constants as defined in the PAPI header file (papi.h). A non exhaustive list can be seen in the table below.
+* *status* -- an integer containing a boolean combination of one or more of the nonzero constants as defined in the PAPI header file (papi.h). A non exhaustive list can be seen in the table below.
 	
 ### Fortran:
 ```fortran
