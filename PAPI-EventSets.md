@@ -89,7 +89,7 @@ call PAPIF_add_events(EventSet, EventCode, number, check)
 Fortran arguments for `PAPIF_add_events`:
 
 * *EventSet* --  an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* *EventCode* -- address of an array of defined events.
+* *EventCode* -- an array of defined events.
 * *number* -- an integer indicating the number of events in the array **EventCode*.
 * *check* -- an error return value for Fortran.
 
