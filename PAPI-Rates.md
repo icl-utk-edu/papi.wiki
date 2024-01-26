@@ -7,8 +7,8 @@ PAPI provides the following rate functions in both C and Fortran:
 ```c
 int event;
 float real_time, proc_time, mflops;
-long long flops;
-int retval = PAPI_flops_rate(event, &real_time, &proc_time, &flops, &mflops);
+long long flpops;
+int retval = PAPI_flops_rate(event, &real_time, &proc_time, &flpops, &mflops);
 ```
 Arguments for `PAPI_flops_rate`:
 
