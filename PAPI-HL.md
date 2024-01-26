@@ -24,14 +24,7 @@ It should also be noted that **the high-level API can be used in conjunction wit
 ***
 # High-Level Functions
 
-The four functions of the high-level API are listed below. They allow users to record and print specific performance events from both C and Fortran.
-
-C Function Names                |Fortran Function Names      | Description
------------------------------| ------------------------- | -----------------------------------
-[**PAPI\_hl\_region_begin**](http://icl.cs.utk.edu/papi/docs/d7/d90/classPAPI__hl__region__begin.html) (const char \*region) | [**PAPIf\_hl\_region_begin**]() (c_string region, c_int check)  | Read performance events at the beginning of a region (the first call also starts counting  the events)
-[**PAPI\_hl\_read**](http://icl.cs.utk.edu/papi/docs/d8/d45/classPAPI__hl__read.html) (const char \*region)  | [**PAPIf\_hl\_read**]() (c_string region, c_int check) | Read performance events inside of a region and store the difference to the corresponding beginning of the region
-[**PAPI\_hl\_region_end**](http://icl.cs.utk.edu/papi/docs/db/d7f/classPAPI__hl__region__end.html) (const char \*region) | [**PAPIf\_hl\_region_end**]() (c_string region, c_int check) | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
-[**PAPI\_hl\_stop**](http://icl.cs.utk.edu/papi/docs/d3/d35/classPAPI__hl__stop.html) () | [**PAPIf\_hl\_stop**]() (c_int check)   | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
+The high-level API functions allow users to record and print specific performance events from both C and Fortran. Below are the function calls for the four high-level API functions:
 
 ### C:
 ```c
@@ -105,6 +98,15 @@ call PAPIF_hl_stop(c_int check)
 Fortran arguments for `PAPIF_hl_stop`:
 
 * *check* -- an error return value for Fortran.
+
+**PAPI\_hl\_region_begin** reads performance events at the beginning of a region (the first call also starts counting the events).
+
+**PAPI\_hl\_read** reads performance events inside of a region and stores the difference to the corresponding beginning of the region.
+
+**PAPI\_hl\_region_end** reads performance events at the end of a region and stores the difference to the corresponding beginning of the region.
+
+**PAPI\_hl\_stop** stops stops a high-level event set (optional, and only necessary if the programmer wants to use the low-level API in addition). 
+
 
 ***
 # Recording Performance Events
