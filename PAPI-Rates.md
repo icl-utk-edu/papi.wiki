@@ -105,7 +105,7 @@ Fortran arguments for `PAPIF_flips_rate`:
 use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) EventName
 real(c_float) real_time, proc_time, epc
-integer(c_long_long) ref, core
+integer(c_long_long) ref, core, evt
 integer(c_int) check
 call PAPIF_epc(EventName, real_time, proc_time, ref, core, evt, epc, check)
 ```
