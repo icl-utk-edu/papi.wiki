@@ -70,7 +70,8 @@ No arguments for `PAPI_rate_stop`.
 ```fortran
 use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) EventName
-real(c_float) real_time, proc_time, flpops, mflops
+real(c_float) real_time, proc_time, mflops
+integer(c_long_long) flpops
 integer(c_int) check
 call PAPIF_flops_rate(EventName, real_time, proc_time, flpops, mflops, check)
 ```
