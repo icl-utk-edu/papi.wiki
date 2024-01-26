@@ -76,12 +76,15 @@ No arguments for `PAPI_rate_stop`.
 ### Fortran:
 
 ```fortran
-
-call PAPIF_flops_rate(c_string EventName, c_float real_time, c_float proc_time, c_long_long flpops, c_float mflops, c_int check)
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) EventName
+real(c_float) real_time, proc_time, flpops, mflops
+integer(c_int) check
+call PAPIF_flops_rate(EventName, real_time, proc_time, flpops, mflops, check)
 ```
 Fortran arguments for `PAPIF_flops_rate`:
 
-* *EventName* --
+* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
 * *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *flpops* -- floating point operations since the latest call.
@@ -89,11 +92,16 @@ Fortran arguments for `PAPIF_flops_rate`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
-call PAPIF_flips_rate(c_string EventName, c_float real_time, c_float proc_time, c_long_long flpins, c_float mflips, c_int check)
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) EventName
+real(c_float) real_time, proc_time, mflips
+integer(c_long_long) flpins
+integer(c_int) check
+call PAPIF_flips_rate(EventName, real_time, proc_time, flpins, mflips, check)
 ```
 Fortran arguments for `PAPIF_flips_rate`:
 
-* *EventName* --
+* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
 * *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *flpins* -- floating point instructions since the latest call.
@@ -102,11 +110,16 @@ Fortran arguments for `PAPIF_flips_rate`:
 
 
 ```fortran
-call PAPIF_epc(c_string EventName, c_float real_time, c_float proc_time, c_long_long ref, c_long_long core, c_long_long evt, c_float epc, c_int check)
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) EventName
+real(c_float) real_time, proc_time, epc
+integer(c_long_long) ref, core
+integer(c_int) check
+call PAPIF_epc(EventName, real_time, proc_time, ref, core, evt, epc, check)
 ```
 Fortran arguments for `PAPIF_epc`:
 
-* *EventName* --
+* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
 * *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *ref* -- incremental reference clock cycles since the latest call.
@@ -116,7 +129,11 @@ Fortran arguments for `PAPIF_epc`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
-PAPIF_ipc(c_float real_time, c_float proc_time, c_long_long ins, c_float ipc, c_int check)
+use iso_c_binding
+real(c_float) real_time, proc_time, ipc
+integer(c_long_long) ins
+integer(c_int) check
+PAPIF_ipc(real_time, proc_time, ins, ipc, check)
 ```
 Fortran arguments for `PAPIF_ipc`:
 
@@ -127,6 +144,8 @@ Fortran arguments for `PAPIF_ipc`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
+use iso_c_binding
+integer(c_int) check
 call PAPIF_rate_stop(c_int check)
 ```
 Fortran arguments for `PAPIF_rate_stop`:
