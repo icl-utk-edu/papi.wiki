@@ -35,26 +35,28 @@ C Function Names                |Fortran Function Names      | Description
 
 ### C:
 ```c
-
-int retval = PAPI_hl_region_begin(const char *region);
+const char *region;
+int retval = PAPI_hl_region_begin(region);
 ```
 Arguments for `PAPI_hl_region_begin`: 
 
-* *region* -- a unique region name.
+* *region* -- a unique region name. Such as "computation".
 
 ```c
-int retval = PAPI_hl_read(const char *region);
+const char *region;
+int retval = PAPI_hl_read(region);
 ```
 Arguments for `PAPI_hl_read`:
 
-* *region* -- a unique region name corresponding to PAPI_hl_region_begin.
+* *region* -- a unique region name corresponding to PAPI_hl_region_begin. Such as "computation".
 
 ```c
-int retval = PAPI_hl_region_end(const char *region);
+const char *region;
+int retval = PAPI_hl_region_end(region);
 ```
 Arguments for `PAPI_hl_region_end`:
 
-* *region* -- a unique region name corresponding to PAPI_hl_region_begin.
+* *region* -- a unique region name corresponding to PAPI_hl_region_begin. Such as "computation".
 
 ```c
 int retval = PAPI_hl_stop();
@@ -63,24 +65,46 @@ No arguments for `PAPI_hl_stop.`
 
 ### Fortran:
 ```fortran
-
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) region
+integer(c_int) check
 call PAPIF_hl_region_begin(c_string region, c_int check)
 ```
+Fortran arguments for `PAPIF_hl_region_begin`:
+
+* *region* -- a unique region name. Such as "computation".
+* *check* -- an error return value for Fortran.
 
 ```fortran
-
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) region
+integer(c_int) check
 call PAPIF_hl_read(c_string region, c_int check)
 ```
+Fortran arguments for `PAPIF_hl_read`:
+
+* *region* -- a unique region name corresponding to PAPIF_hl_region_begin. Such as "computation".
+* *check* -- an error return value for Fortran.
 
 ```fortran
-
+use iso_c_binding
+character(PAPI_MAX_STR_LEN, c_char) region
+integer(c_int) check
 call PAPIF_hl_region_end(c_string region, c_int check)
 ```
+Fortran arguments for `PAPIF_hl_region_end`:
+
+* *region* -- a unique region name corresponding to PAPIF_hl_region_begin. Such as "computation".
+* *check* -- an error return value for Fortran.
 
 ```fortran
-
-call PAPI_hl_stop(c_int check)
+use iso_c_binding
+integer(c_int) check
+call PAPIF_hl_stop(c_int check)
 ```
+Fortran arguments for `PAPIF_hl_stop`:
+
+* *check* -- an error return value for Fortran.
 
 ***
 # Recording Performance Events
