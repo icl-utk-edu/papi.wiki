@@ -24,7 +24,7 @@ It should also be noted that **the high-level API can be used in conjunction wit
 ***
 # High-Level Functions
 
-The four functions of the high-level API are listed in the table below. They allow users to record and print specific performance events from both C and Fortran.
+The four functions of the high-level API are listed below. They allow users to record and print specific performance events from both C and Fortran.
 
 C Function Names                |Fortran Function Names      | Description
 -----------------------------| ------------------------- | -----------------------------------
@@ -33,7 +33,54 @@ C Function Names                |Fortran Function Names      | Description
 [**PAPI\_hl\_region_end**](http://icl.cs.utk.edu/papi/docs/db/d7f/classPAPI__hl__region__end.html) (const char \*region) | [**PAPIf\_hl\_region_end**]() (c_string region, c_int check) | Read performance events at the end of a region and store the difference to the corresponding beginning of the region
 [**PAPI\_hl\_stop**](http://icl.cs.utk.edu/papi/docs/d3/d35/classPAPI__hl__stop.html) () | [**PAPIf\_hl\_stop**]() (c_int check)   | Stop a running high-level event set (optional, only necessary if the programmer wants to use the low-level API in addition)
 
-**Hint:** Click on a specific function to get a more detailed description.
+### C:
+```c
+
+int retval = PAPI_hl_region_begin(const char *region);
+```
+Arguments for `PAPI_hl_region_begin`: 
+
+* *region* -- a unique region name.
+
+```c
+int retval = PAPI_hl_read(const char *region);
+```
+Arguments for `PAPI_hl_read`:
+
+* *region* -- a unique region name corresponding to PAPI_hl_region_begin.
+
+```c
+int retval = PAPI_hl_region_end(const char *region);
+```
+Arguments for `PAPI_hl_region_end`:
+
+* *region* -- a unique region name corresponding to PAPI_hl_region_begin.
+
+```c
+int retval = PAPI_hl_stop();
+```
+No arguments for `PAPI_hl_stop.`
+
+### Fortran:
+```fortran
+
+call PAPIF_hl_region_begin(c_string region, c_int check)
+```
+
+```fortran
+
+call PAPIF_hl_read(c_string region, c_int check)
+```
+
+```fortran
+
+call PAPIF_hl_region_end(c_string region, c_int check)
+```
+
+```fortran
+
+call PAPI_hl_stop(c_int check)
+```
 
 ***
 # Recording Performance Events
