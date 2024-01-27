@@ -270,7 +270,7 @@ call PAPIF_event_name_to_code(EventName, EventCode, check)
 ```
 Fortran arguments for `PAPIF_event_name_to_code`:
 
-* *EventName* -- a string containing the. event name as listed in PAPI_presets or discussed in PAPI_native.
+* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
 * *EventCode* -- the numeric code for the event.
 * *check* -- an error return value for Fortran.
 
