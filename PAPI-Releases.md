@@ -47,7 +47,7 @@ This release is the result of efforts from many people. The PAPI team would like
 
 
 
-To verify the integrity of the download, check the MD5 hash 'md5sum papi-7.1.0.tar.gz':
+To verify the integrity of the download, check the MD5 hash `md5sum papi-7.1.0.tar.gz`:
 
     d07d6e03b66bfe40922c09e3cea0628a
 
@@ -76,7 +76,7 @@ PAPI 7.0.1 has been shipped. This is a minor release of PAPI introducing the fol
 ## [Download papi-7.0.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-7.0.1.tar.gz)
 
 
-To verify the integrity of the download, check the MD5 hash 'md5sum papi-7.0.1.tar.gz':
+To verify the integrity of the download, check the MD5 hash `md5sum papi-7.0.1.tar.gz`:
 
     14bb2b09dab28232911f929ef4e4b98b
 
@@ -120,7 +120,7 @@ This release is the result of efforts from many people. The PAPI team would like
 ## [Download papi-7.0.0.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-7.0.0.tar.gz)
 
 
-To verify the integrity of the download, check the MD5 hash 'md5sum papi-7.0.0.tar.gz':
+To verify the integrity of the download, check the MD5 hash `md5sum papi-7.0.0.tar.gz`:
 
     71602266f8523e97a30b1a556adde1ba
 
@@ -135,7 +135,7 @@ PAPI 6.0.0.1 was released April 3, 2020. This release fixes a bug for static bui
 ## [Download papi-6.0.0.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-6.0.0.1.tar.gz)
 
 
-To verify the integrity of the download, check the MD5 hash 'md5sum papi-6.0.0.1.tar.gz':
+To verify the integrity of the download, check the MD5 hash `md5sum papi-6.0.0.1.tar.gz`:
 
     34c536f3c4a6ad4b5615de23018503ad
 
@@ -181,7 +181,7 @@ This release is the result of efforts from many people. The PAPI team would like
 ## [Download papi-6.0.0.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-6.0.0.tar.gz)
 
 
-To verify the integrity of the download, check the MD5 hash 'md5sum papi-6.0.0.tar.gz':
+To verify the integrity of the download, check the MD5 hash `md5sum papi-6.0.0.tar.gz`:
 
     67d06f70fca62f4fcc95672f197638a2
 
@@ -229,7 +229,7 @@ This release is the result of efforts from many people. The PAPI team would like
 ## [Download papi-5.7.0.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-5.7.0.tar.gz)
 
 
-To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.tar.gz':
+To verify the integrity of the download, check the MD5 hash `md5sum papi-5.7.0.tar.gz`:
 
     0e7468d61c279614ff6f39488ac3600d
 
@@ -277,7 +277,7 @@ This release is the result of efforts from many people, with special Thanks to V
 ## [Download papi-5.6.0.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-5.6.0.tar.gz)
 
 
-To verify the integrity of the download, check the MD5 hash "md5sum papi-5.6.0.tar.gz":
+To verify the integrity of the download, check the MD5 hash `md5sum papi-5.6.0.tar.gz`:
 
     fdd075860b2bc4b8de8b8b5c3abf594a
 
@@ -306,6 +306,6 @@ For specific and detailed information on changes made in this release, see Chang
 
 ## [Download papi-5.5.1.tar.gz](http://icl.utk.edu/projects/papi/downloads/papi-5.5.1.tar.gz)
 
-To verify the integrity of the download, check the MD5 hash "md5sum papi-5.5.1.tar.gz":
+To verify the integrity of the download, check the MD5 hash `md5sum papi-5.5.1.tar.gz`:
 
     86a8a6f3d0f34cd83251da3514aae15d
