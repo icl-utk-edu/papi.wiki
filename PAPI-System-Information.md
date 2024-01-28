@@ -10,7 +10,7 @@ Information about the executable’s address space can be obtained by using the 
 
 ### C:
 ```c
-const PAPI_exe_info_t *retval = PAPI_get_executable_info();
+const PAPI_exe_info_t *prg_info = PAPI_get_executable_info();
 ```
 No arguments for `PAPI_get_executable_info`. See `PAPI_exe_info_t` within the `papi.h` header file to see what information of the current program is contained within the returned pointer to a structure. 
  
@@ -22,7 +22,7 @@ No arguments for `PAPI_get_executable_info`. See `PAPI_exe_info_t` within the `p
    integer(c_long_long) data_end, bss_start, bss_end
    integer(c_int) check
    call PAPIF_get_exe_info(fullname, name, text_start, text_end,
-. data_start, data_end, bss_start, bss_end, check)
+& data_start, data_end, bss_start, bss_end, check)
 ```
 Fortran arguments that are explicitly returned by `PAPIF_get_exe_info`:
 
@@ -35,18 +35,6 @@ Fortran arguments that are explicitly returned by `PAPIF_get_exe_info`:
 * *bss_start* -- start address of program bss segment.
 * *bss_end* -- end address of program bss segment.
 * *check* -- an error return value for Fortran.
- 
-<!---
-### Arguments
-The following arguments are implicit in the structure returned by the C function, or explicitly returned by Fortran:
-
-* *fullname* -- fully qualified path + filename of the executable
-* *name*	-- filename of the executable with no path information
-* *text_start, text_end*	-- Start and End addresses of program text segment
-* *data_start, data_end*	-- Start and End addresses of program data segment
-* *bss_start, bss_end* -- Start and End addresses of program bss segment
-* *lib_preload_env* -- environment variable for preloading libraries
---->
 
 Note that the arguments text\_start and text\_end are the only fields that are filled on every architecture.
 
@@ -105,18 +93,18 @@ Information about the system hardware can be obtained by using the following low
 
 ### C:
 ```c
-const PAPI_hw_info_t *retval = PAPI_get_hardware_info();
+const PAPI_hw_info_t *hwinfo = PAPI_get_hardware_info();
 ```
 No arguments for `PAPI_get_hardware_info`. See `PAPI_hw_info_t` within the `papi.h` header file to see what hardware information is contained within the returned pointer to a structure.  
  
 ### Fortran:
 ```fortran
-use iso_c_binding
-integer(c_int) ncpu, nnodes, totalcpus, vendor, model
-character(PAPI_MAX_STR_LEN, c_char) vendor_string, model_string
-real(c_float) revision, mhz
-call PAPIF_get_hardware_info(ncpu, nnodes, totalcpus, vendor,
-.vendor_string, model, model_string, revision, mhz)
+    use iso_c_binding
+    integer(c_int) ncpu, nnodes, totalcpus, vendor, model
+    character(PAPI_MAX_STR_LEN, c_char) vendor_string, model_string
+    real(c_float) revision, mhz
+    call PAPIF_get_hardware_info(ncpu, nnodes, totalcpus, vendor,
+& vendor_string, model, model_string, revision, mhz)
 ```
 Fortran arguments that are explicitly returned for `PAPIF_get_hardware_info`:
 
@@ -186,12 +174,12 @@ Implementation details about the current component features can be obtained by u
 
 ### C:
 ```c
-int index;
-const PAPI_component_info_t *retval = PAPI_get_component_info(index);
+int index = 0; /* 0 is always the cpu component */
+const PAPI_component_info_t *cmpinfo = PAPI_get_component_info(index);
 ```
 Arguments for `PAPI_get_component_info`:
 
-* *index* -- component index
+* *index* -- component index.
  
 ### Fortran:
 
