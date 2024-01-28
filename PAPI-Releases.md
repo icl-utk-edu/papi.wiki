@@ -207,9 +207,9 @@ For specific and detailed information on changes made for this release, see Chan
 * Added power monitoring support for AMD Fam17h architectures via RAPL.
 * Added power capping support for NVIDIA GPUs.
 * Added benchmarks and testing for the “nvml” component, which allows power-management (reporting and setting) for NVIDIA GPUs.
-* Re-implementation of the “cuda” component to better handle GPU events,metrics (values computed from multiple events), and NVLink events, each of which have differently handling requirements and may require separate read groupings.
+* Re-implementation of the “cuda” component to better handle GPU events,metrics (values computed from multiple events), and NVLink events, each of which have different handling requirements and may require separate read groupings.
 * Enhanced NVLink support, and added additional tests and example code for NVLink (high-speed GPU interconnect).
-* Extension of test suite with more advanced testing: attach_cpu_sys_validate,attach_cpu_validate, event_destroy test, openmp.F test, attach_validate test(rdpmc issue).
+* Extension of test suite with more advanced testing: attach_cpu_sys_validate, attach_cpu_validate, event_destroy test, openmp.F test, attach_validate test(rdpmc issue).
 
 
 ## Other Changes include:
