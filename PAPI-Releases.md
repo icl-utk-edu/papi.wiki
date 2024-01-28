@@ -90,7 +90,7 @@ Just in time for Supercomputing 2022, PAPI 7.0.0 is now available.
 
 This is a major release of PAPI, which offers several new components,  including "intel_gpu" with monitoring capabilities on Intel GPUs; "sysdetect" (along with a new user API) for detecting details of the available hardware on a given compute system; a significant revision of the "rocm" component for AMD GPUs; the extension of the "cuda" component to enable performance monitoring on NVIDIA's compute capabilities 7.0 and beyond. Furthermore, PAPI 7.0.0 ships with a standalone "libsde" library and a new C++ API for software developers to define software-defined events from within their applications. 
 
-For specific and detailed information on changes made for this release, see ChangeLogP700.txt for filenames or keywords of interest and change summaries, or go directly to the PAPI git repository.
+For specific and detailed information on changes made for this release, see ChangeLogP700.txt for filenames or keywords of interest and change summaries, or go directly to the [PAPI git repository](https://github.com/icl-utk-edu/papi).
 
 
 ## Some Major Changes for PAPI 7.0.0 include:
@@ -148,7 +148,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-6.0.0.1
 PAPI 6.0.0 was released March 4, 2020. This release includes a new API for SDEs (Software Defined Events), a major revision of the 'high-level API', and several new components, including ROCM and ROCM_SMI (for AMD GPUs), powercap_ppc and sensors_ppc (for IBM Power9 and later), SDE, and the IO component (exposes I/O
 statistics exported by the Linux kernel). Furthermore, PAPI 6.0 ships CAT, a new Counter Analysis Toolkit that assists with native performance counter disambiguation through micro-benchmarks.
 
-For specific and detailed information on changes made for this release, see ChangeLogP600.txt for filenames or keywords of interest and change summaries, or go directly to the PAPI git repository.
+For specific and detailed information on changes made for this release, see ChangeLogP600.txt for filenames or keywords of interest and change summaries, or go directly to the [PAPI git repository](https://github.com/icl-utk-edu/papi).
 
 
 ## Some Major Changes for PAPI 6.0 include:
@@ -197,7 +197,7 @@ This release also upgrades the (to date read-only) PAPI “nvml” component wit
 
 We have added power monitoring as well as PMU support for recent Intel architectures such as Cascade Lake, Kaby Lake, Skylake, and Knights Mill (KNM). Furthermore, measuring power usage for AMD Fam17h chips is now available via the “rapl” component.
 
-For specific and detailed information on changes made for this release, see ChangeLogP570.txt for filenames or keywords of interest and change summaries, or go directly to the [PAPI git repository](https://bitbucket.org/icl/papi.git).
+For specific and detailed information on changes made for this release, see ChangeLogP570.txt for filenames or keywords of interest and change summaries, or go directly to the [PAPI git repository](https://github.com/icl-utk-edu/papi).
 
 
 ## Some Major Changes for PAPI 5.7 include:
@@ -241,7 +241,7 @@ To verify the integrity of the download, check the MD5 hash 'md5sum papi-5.7.0.t
 
 PAPI 5.6.0 was released December 20, 2017. It contains a major cleanup of the source code and the build system to have consistent code structure, eliminate errors, and reduce redundancies.  A number of validation tests have been added to PAPI to verify the PAPI preset events. Improvements and changes to multiple PAPI components have been made, varying from supporting new events to fixes in the component testing. 
 
-For specific and detailed information on changes made in this release, see ChangeLogP560.txt for keywords of interest or go directly to the PAPI git repository.
+For specific and detailed information on changes made in this release, see ChangeLogP560.txt for keywords of interest or go directly to the [PAPI git repository](https://github.com/icl-utk-edu/papi).
 
 
 ## Major changes
@@ -289,7 +289,7 @@ To verify the integrity of the download, check the MD5 hash "md5sum papi-5.6.0.t
 
 PAPI 5.5.1 was released November, 18, 2016. This is a point release intended primarily to add support for uncore performance monitoring events on Intel Xeon Phi Knights Landing (KNL).  Other minor bug fixes have also been made.
 
-For specific and detailed information on changes made in this release, see ChangeLogP551.txt for keywords of interest or go directly to the PAPI git repository.
+For specific and detailed information on changes made in this release, see ChangeLogP551.txt for keywords of interest or go directly to the [PAPI git repository](https://github.com/icl-utk-edu/papi).
 
 
 ## New Platforms
