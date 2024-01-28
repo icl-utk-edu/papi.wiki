@@ -10,7 +10,7 @@ void *buf;
 unsigned bufsiz;
 vptr_t offset;
 unsigned scale;
-int EventSet, EventCode, threshold, flags;
+int EventSet = PAPI_NULL, EventCode, threshold, flags;
 int retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags);
 ```
 Arguments for `PAPI_profil`:
