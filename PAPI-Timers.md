@@ -39,8 +39,7 @@ Fortran arguments for `PAPIF_get_real_usec`:
 
 * *time* -- stores real time counter value in microseconds.
 
- 
-Both of these functions return the total real time passed since some arbitrary starting point and are equivalent to wall clock time. Also, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform.
+Both of these functions return the total real time passed since some arbitrary starting point and are equivalent to wall clock time. Also, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform. 
 
 In the following code example, **PAPI\_get\_real\_cyc** and **PAPI\_get\_real\_usec** are used to obtain the real time it takes to create an event set in clock cycles and microseconds, respectively:
 ```c
@@ -131,6 +130,8 @@ call PAPIF_get_virt_usec(time)
 Fortran arguments for `PAPIF_get_virt_usec`:
 
 * *time* -- stores virtual time counter value in microseconds.
+
+As a note, make sure to initialize the PAPI library to use `PAPI_get_virt_cyc` and `PAPIF_get_virt_cyc`.
  
 Both of these functions return the total number of virtual units from some arbitrary starting point. Virtual units accrue every time a process is running in user-mode. Like the real time counters, these functions always succeed (error-free) since they are guaranteed to exist on every PAPI supported platform. However, the resolution can be as bad as 1/Hz as defined by the operating system on some platforms.
 
