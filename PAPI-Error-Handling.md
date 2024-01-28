@@ -58,7 +58,7 @@ PAPI_perror(message);
 ```
 Arguments for `PAPI_perror`:
 
-* **message* -- optional message to print before the string describing the last error message.
+* *message* -- optional message to print before the string describing the last error message.
  
 ### Fortan:
 ```fortran
@@ -70,18 +70,15 @@ Fortran arguments for `PAPI_perror`:
 
 * *message* -- optional message to print before the string describing the last error message.
 
-<!---
-### Arguments
-* *code*	-- the error code to interpret
-* **message* -- the error message string
---->
 
-**PAPI\_perror** produces a message on the standard error output, describing the last error encountered during a call to PAPI. If message is not NULL, message is printed, followed by a colon and a space. Then the error message and a new-line are printed. 
+**PAPI\_perror** produces a message on the standard error output describing the last error encountered during a call to PAPI. If the message is not NULL then the message is printed, followed by a colon and a space. Then the error message and a new-line are printed. 
 
-**PAPI\_strerror** returns a pointer to the error message corresponding to the error code, code. If the call fails, the function returns a NULL pointer. Otherwise, a non-NULL pointer is returned. **Note that this function is not implemented in Fortran.**
+**PAPI\_strerror** returns a pointer to the error message corresponding to the error code provided. If the call fails, the function returns a NULL pointer. Otherwise, a non-NULL pointer is returned. **Note that this function is not implemented in Fortran.**
+
+As a note, make sure to initialize the PAPI library to use the above low-level functions.
 
 ### Example
-In the following code example, PAPI\_perror is used to convert error codes to error messages:
+In the following code example, `PAPI_strerror` is used to convert error codes to error messages:
 
 ```c 
 #include <papi.h>
@@ -98,7 +95,6 @@ int main()
 {
     int retval, EventSet = PAPI_NULL;
     int event = 0x0;
-    char error_str[PAPI_MAX_STR_LEN];
 	        
     /* Initialize the PAPI library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
@@ -136,10 +132,7 @@ int main()
 On success, PAPI\_perror returns PAPI\_OK and on error, a non-zero error code is returned.
 
 ## Handling Errors
-Throughout the sections of this overview, a function titled `handle_error(...)` is commonly used. In the above example you can see one implementation of `handle_error(...)` being declared and defined. However, you may implement this function in whatever way makes sense for your circumstances, below is another possible implementation that could be used.
-<!---
-Throughout this Overview, the code snippets often reference a routine called handle\_error. Feel free to implement this routine in whatever way makes sense for your circumstances. One possible implementation, based on the routines discussed above, is shown below.
--->
+Throughout the sections of this overview, a function titled `handle_error(...)` is commonly used. In the above example, you can see one implementation of `handle_error(...)` being declared and defined. However, you may implement this function in whatever way makes sense for your circumstances, below is another possible implementation that could be used.
 ```c
 void handle_error (int retval)
 {
