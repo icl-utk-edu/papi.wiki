@@ -76,7 +76,7 @@ From the observations in the previous two tables, it becomes clear that no singl
 |PAPI\_VEC\_DP	|2\*(FP\_COMP\_OPS\_EXE:SSE\_FP\_PACKED\_DOUBLE) + 4\*(SIMD\_FP\_256:PACKED\_DOUBLE)
 
 
-The table below shows measurements taken on a Sandy Bridge processor. Similar results should be expected on Ivy Bridge. In all cases where values are reported, the numbers have positive deviations from theoretical of varying magnitudes. The majority of counts are high by < 15%, which could be attributable to speculative execution. The deviations between measured FP\_INS and FP\_OPS offer an indication of run-to-run variability in a range from 0.2% to 8 or 9%. Highly optimized operations, such as the GEMMs actually show the best accuracy for both SSE and AVX versions, with deviation from theoretical on the order of 1 to 2%.
+The table below shows measurements taken on a Sandy Bridge processor. Similar results should be expected on Ivy Bridge. In all cases where values are reported, the numbers have positive deviations from theoretical of varying magnitudes. The majority of counts are high by < 15%, which could be attributable to speculative execution. The deviations between measured FP\_INS and FP\_OPS offer an indication of run-to-run variability in a range from 0.2% to 8 or 9%. Highly optimized operations such as the GEMMs, actually show the best accuracy for both SSE and AVX versions, with deviation from theoretical on the order of 1 to 2%.
 
 ![](PAPI-Flops-Sandy.png)
 
