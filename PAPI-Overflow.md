@@ -90,9 +90,21 @@ int main()
     exit(0); 
 }
 ```
-### Expected Output
+### Possible Output
+    handler(0) Overflow at 0x40128b! vector=0x1
+    handler(0) Overflow at 0x401286! vector=0x1
+    handler(0) Overflow at 0x401282! vector=0x1
+    handler(0) Overflow at 0x401286! vector=0x1
+    handler(0) Overflow at 0x401282! vector=0x1
+    handler(0) Overflow at 0x401282! vector=0x1
+    handler(0) Overflow at 0x401286! vector=0x1
+    handler(0) Overflow at 0x40128b! vector=0x1
+    handler(0) Overflow at 0x7f8d4689d51d! vector=0x1
+    Overflows: 9
+
+
     PASSED
 
-On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above possible output is returned. On error, a non-zero error code is returned.
 
 For more code examples, see ctests/overflow.c, ctests/overflow_twoevents.c or ctests/overflow_pthreads.c in the papi source distribution.
