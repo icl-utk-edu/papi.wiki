@@ -70,12 +70,11 @@ Fortran arguments for `PAPI_perror`:
 
 * *message* -- optional message to print before the string describing the last error message.
 
+As a note, make sure to initialize the PAPI library to use the above low-level functions.
 
 **PAPI\_perror** produces a message on the standard error output describing the last error encountered during a call to PAPI. If the message is not NULL then the message is printed, followed by a colon and a space. Then the error message and a new-line are printed. 
 
 **PAPI\_strerror** returns a pointer to the error message corresponding to the error code provided. If the call fails, the function returns a NULL pointer. Otherwise, a non-NULL pointer is returned. **Note that this function is not implemented in Fortran.**
-
-As a note, make sure to initialize the PAPI library to use the above low-level functions.
 
 ### Example
 In the following code example, `PAPI_strerror` is used to convert error codes to error messages:
