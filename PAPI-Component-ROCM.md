@@ -42,7 +42,7 @@ These added environment variables are `ROCP_METRICS`, `ROCPROFILER`, `HSA_VEN_AM
 	export HSA_VEN_AMD_AQLPROFILE_LOG=1
 	export AQLPROFILE_READ_API=1
 
-The first of these, ROCP\_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three above are fixed settings.
+The first of these, ROCP\_METRICS, must point at a file containing the descriptions of metrics. The standard location is shown above, the final three environment variables above are fixed settings.
 	
 
 ## Known Limitations
