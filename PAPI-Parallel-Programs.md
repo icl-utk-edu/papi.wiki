@@ -19,7 +19,7 @@ int retval = PAPI_thread_init(pthread_self);
 ```
 Arguments for `PAPI_thread_init`:
 
-* *pthread_self* -- unless otherwise known, you should always use pthread_self as an argument to PAPI_thread_init. Never use omp_get_thread_num.
+* *pthread_self* -- returns current thread ID. unless otherwise known, you should always use pthread_self as an argument to PAPI_thread_init. Never use omp_get_thread_num.
 
 #### Fortran:
 ```fortran
@@ -30,6 +30,7 @@ call PAPIF_thread_init(omp_get_thread_num, check)
 ```
 Fortran arguments for `PAPIF_thread_init`:
 
+* *omp_get_thread_num* -- returns current thread ID.
 * *check* -- an error return value for Fortran.
 
 This function should be called only once, after PAPI\_library\_init and before any other PAPI calls. Applications that make no use of threads do not need to call this function.
@@ -51,7 +52,7 @@ call PAPIF_thread_id(thread_id)
 ```
 Fortran arguments for `PAPIF_thread_id`:
 
-* *thread_id* -- thread identifier of the current thread
+* *thread_id* -- thread identifier of the current thread.
 
 Note: If a segmentation fault occurs with the above example, try replacing `integer(c_int)` with either `integer(c_long)` or `integer(c_long_long)`.
 
