@@ -71,11 +71,12 @@ Arguments for `PAPI_set_multiplex`:
 #### Fortran:
 ```fortran
 use iso_c_binding
-integer(c_int) EventSet, check
-call PAPIF_add_event(EventSet, check)
+integer(c_int) EventSet, EventCode, check
+call PAPIF_add_event(EventSet, EventCode, check)
 ```
-Fortran arguments for `PAPI_add_event`:
+Fortran arguments for `PAPIF_add_event`:
 * *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *EventCode* -- a defined event such as PAPI_TOT_INS. 
 * *check* -- an error return value for Fortran.
 
 ```fortran
@@ -142,7 +143,6 @@ int main()
     retval = PAPI_create_eventset(&EventSet); // crerating a new empty PAPI EventSet
     if (retval != PAPI_OK)
         handle_error(retval);
-
 
     /* Add Total Instructions to our EventSet,
     must be done such that we can call PAPI_set_multiplex */
