@@ -10,7 +10,7 @@ int retval = PAPI_get_opt(option, ptr);
 Arguments for `PAPI_get_opt`:
 
 * *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
-* **ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
+* *ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
 
 ```c
 int option;
