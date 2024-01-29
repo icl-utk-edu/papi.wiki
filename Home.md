@@ -107,7 +107,7 @@ The above history is the result of rebasing feature branches onto PAPI master be
 
 **Authors PR Checklist**
 
-PRs, and code within them, should follow a certain format, made available to the users through a checklist. A checklist example is following reported:
+PRs, and code within them, should follow a certain format, made available to the users through a checklist. A checklist example can be seen below:
 
 <img width="850" alt="image" src="https://github.com/icl-utk-edu/papi/assets/851634/2913b4b7-e1e8-4a8f-8434-38874fdc7515">
 
