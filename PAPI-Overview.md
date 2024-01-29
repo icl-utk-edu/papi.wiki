@@ -187,7 +187,7 @@ Preset events, also known as predefined events, are a common set of cpu events d
 ## [Event Query](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events#event-query)
 Several low-level functions can be called to learn more about preset or native events.
 
-**PAPI\_query\_event** returns a **TRUE** or **FALSE** to indicate if a given event is implemented on a given platform;
+**PAPI\_query\_event** returns `PAPI_OK` if the event can be counted or if the event cannot be counted an error code is returned. 
 
 **PAPI\_get\_event\_info** returns a structure containing information about a specific event; and
 
