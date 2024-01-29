@@ -15,7 +15,7 @@ We assume that you have tried to install the [lastest PAPI release](https://gith
 
 		$ cat /proc/cpuinfo | grep "name" | head -n 1
 
-3. What is your compiler including compiler version you tried to build PAPI with? Example:
+3. What is your compiler including compiler version you tried to build PAPI with? Example with gcc:
 
 		$ gcc --version
 
