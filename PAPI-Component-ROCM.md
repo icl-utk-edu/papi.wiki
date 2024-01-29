@@ -13,7 +13,7 @@ The component is an adapter to the ROCm profiling library (ROC-profiler) which i
 
 To enable reading ROCM events the user needs to link against a PAPI library that was configured with the ROCM component enabled. As an example the following command: `./configure --with-components="rocm"` is sufficient to enable the component.
 
-Typically, the utility `papi_components_avail` (available in `papi/src/utils/papi_components_avail`) will display the components available to the user, and whether they are disabled, and when they are disabled why.
+Typically, the utility `papi_components_avail` (available in `papi/src/your-papi-build/bin/papi_component_avail`) will display the components available to the user, and whether they are disabled, and when they are disabled why.
 
 ## Environment Variables
 
