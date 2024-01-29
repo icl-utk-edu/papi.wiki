@@ -28,20 +28,19 @@ The handler function is a user-supplied callback routine that performs whatever 
 
 ### Arguments for example Overflow Handler function:
 * *EventSet* -- a reference to the event set in use.
-* **address* -- the address of the program counter when the overflow occurred.
+* *address* -- the address of the program counter when the overflow occurred.
 * *overflow_vector* -- a 64-bit vector that specifies which counter(s) generated the overflow. Bit 0 corresponds to counter 0. The handler should be able to deal with multiple overflow bits per call if more than one event may be set to overflow.
-* **context* -- a platform dependent structure containing information about the state of the machine when the overflow occurred. This structure is provided for completeness, but can generally be ignored by most users.
+* *context* -- a platform dependent structure containing information about the state of the machine when the overflow occurred. This structure is provided for completeness, but can generally be ignored by most users.
 
 ### Example
 In the following code example, **PAPI\_overflow** is used to mark PAPI\_TOT\_INS in order to generate an overflow signal after every 100,000 counted events:
 ```c
-#include <papi.h>
+#include <papi.h>    
 #include <stdio.h>
 #include <stdlib.h>
 
-/* total overflows, for handler function */
-int total = 0;  
-    
+int total = 0; 
+
 void handle_error (int retval)
 {
     printf("PAPI error %d: %s\n", retval, PAPI_strerror(retval));
@@ -54,16 +53,27 @@ void handler(int EventSet, void *address, long_long overflow_vector, void *conte
             EventSet, address, overflow_vector);
     total++;
 }
-    
+
+void do_flops( int n ) 
+{
+    int i;
+    double a = 0.5, b = 2.2, c = 0.11;
+
+    for ( i = 0; i < n; i++ ) { 
+        c += a * b;
+    }   
+}
+
 int main()
 {
-    int retval, EventSet = PAPI_NULL, threshold = 100000;
-    
+    int EventSet = PAPI_NULL, EventCode = PAPI_TOT_INS, n = 100000, threshold = 100000, flags = 0, retval;
+    long long values[1];
+
     /* Initialize the PAPI library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
     if (retval != PAPI_VER_CURRENT)
         handle_error(retval);
-    
+
     /* Create the EventSet */
     retval = PAPI_create_eventset(&EventSet);
     if (retval != PAPI_OK)
@@ -73,20 +83,33 @@ int main()
     retval = PAPI_add_event(EventSet, PAPI_TOT_INS);
     if (retval != PAPI_OK)
         handle_error(retval);
-    
-    /* Call handler every 100000 instructions */
-    retval = PAPI_overflow(EventSet, PAPI_TOT_INS, threshold, 0, handler);
+
+    retval = PAPI_overflow(EventSet, EventCode, threshold, flags, handler);
     if (retval != PAPI_OK)
         handle_error(retval);
-    
-    /* Start counting */
+
+    /* start overflow run */
     retval = PAPI_start(EventSet);
-    if (retval != PAPI_OK)
-        handle_error(1);
+    if (retval != PAPI_OK) { 
+        handle_error(retval);
+    }
+
+    /* do arbitrary work */
+    do_flops(n);
+
+    /* stop overflow run */
+    retval = PAPI_stop( EventSet, values );
+    if ( retval != PAPI_OK )
+        handle_error(retval);
+    retval = PAPI_overflow( EventSet, EventCode, 0, flags, handler );
+    if ( retval != PAPI_OK )
+        handle_error(retval);
+
+    printf("Overflows: %d\n", total);
 
     /* Executes if all low-level PAPI
     function calls returned PAPI_OK */
-    printf("\033[0;32mPASSED\n\033[0m");
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
     exit(0); 
 }
 ```
