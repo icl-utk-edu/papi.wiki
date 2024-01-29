@@ -41,7 +41,7 @@ int retval = PAPI_hl_read(region);
 ```
 Arguments for `PAPI_hl_read`:
 
-* *region* -- a unique region name corresponding to PAPI_hl_region_begin. Such as "computation".
+* *region* -- a unique region name corresponding to `PAPI_hl_region_begin`. Such as "computation".
 
 ```c
 const char *region;
@@ -49,7 +49,7 @@ int retval = PAPI_hl_region_end(region);
 ```
 Arguments for `PAPI_hl_region_end`:
 
-* *region* -- a unique region name corresponding to PAPI_hl_region_begin. Such as "computation".
+* *region* -- a unique region name corresponding to `PAPI_hl_region_begin`. Such as "computation".
 
 ```c
 int retval = PAPI_hl_stop();
@@ -61,7 +61,7 @@ No arguments for `PAPI_hl_stop.`
 use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) region
 integer(c_int) check
-call PAPIF_hl_region_begin(c_string region, c_int check)
+call PAPIF_hl_region_begin(region, check)
 ```
 Fortran arguments for `PAPIF_hl_region_begin`:
 
@@ -72,28 +72,28 @@ Fortran arguments for `PAPIF_hl_region_begin`:
 use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) region
 integer(c_int) check
-call PAPIF_hl_read(c_string region, c_int check)
+call PAPIF_hl_read(region, check)
 ```
 Fortran arguments for `PAPIF_hl_read`:
 
-* *region* -- a unique region name corresponding to PAPIF_hl_region_begin. Such as "computation".
+* *region* -- a unique region name corresponding to `PAPIF_hl_region_begin`. Such as "computation".
 * *check* -- an error return value for Fortran.
 
 ```fortran
 use iso_c_binding
 character(PAPI_MAX_STR_LEN, c_char) region
 integer(c_int) check
-call PAPIF_hl_region_end(c_string region, c_int check)
+call PAPIF_hl_region_end(region, check)
 ```
 Fortran arguments for `PAPIF_hl_region_end`:
 
-* *region* -- a unique region name corresponding to PAPIF_hl_region_begin. Such as "computation".
+* *region* -- a unique region name corresponding to `PAPIF_hl_region_begin`. Such as "computation".
 * *check* -- an error return value for Fortran.
 
 ```fortran
 use iso_c_binding
 integer(c_int) check
-call PAPIF_hl_stop(c_int check)
+call PAPIF_hl_stop(check)
 ```
 Fortran arguments for `PAPIF_hl_stop`:
 
@@ -176,7 +176,7 @@ On success, all PAPI functions return PAPI\_OK and the above output is returned.
    
 On success, all PAPI functions return PAPI\_OK and the above output is returned. On error, a non-zero error code is returned.
 
-**Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside of a region. However, the name argument must match the corresponding region name. It should also be noted, that a marked region is thread-local and therefore has to be in the same thread. If the programmer wants to mix high-level and low-level API calls, he must call PAPI_hl_stop() if low-level calls are used after a marked region.
+**Note:** To get a more detailed performance events evaluation **PAPI\_hl\_read** can be called several times inside of a region. However, the name argument must match the corresponding region name. It should also be noted, that a marked region is thread-local and therefore has to be in the same thread. If the programmer wants to mix high-level and low-level API calls, they must call PAPI_hl_stop() if low-level calls are used after a marked region.
     
 #### Measurement Run:
 If events are not specified via the environment variable **PAPI_EVENTS**, an output with default events is generated after the run.
@@ -202,7 +202,7 @@ export PAPI_EVENTS="PAPI_TOT_INS,PAPI_TOT_CYC"
 export PAPI_OUTPUT_DIRECTORY="scratch/measurement"
 ```
 
-This will generate a directory called "papi_hl_output" in "scratch/measurement" that contains one or more output files in case of a MPI application.
+This will generate a directory called `papi_hl_output` in `scratch/measurement` that contains one or more output files in case of a MPI application.
 
 **Note:** Performance events are stored as delta values, meaning the difference of the value from the end region call and the begin region call. Some events, like temperature or power, are specified as instantaneous values (see example below). In this case, only the value of the end region call is stored.
 
