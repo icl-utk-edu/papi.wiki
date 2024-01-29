@@ -156,7 +156,7 @@ Throughout this overview are a number of blocks of example code. It is our inten
 	     exit(1);
 	}
 
-As a note, you can create your own handle_error() function. Another variation of handle_error() can be seen in the section titled [Handling Errors](https://github.com/icl-utk-edu/papi/wiki/PAPI-Error-Handling#handling-errors) of PAPI Error Handling. 
+As a note, you can create your own handle_error() functionv if you would like. Another variation of handle_error() can be seen in the section titled [Handling Errors](https://github.com/icl-utk-edu/papi/wiki/PAPI-Error-Handling#handling-errors) of PAPI Error Handling. 
 
 <!---
 We have developed and tested these examples assuming a linux and gcc toolchain. Your environment may differ and require appropriate adaptation. To compile the above error handler, assuming that the file containing it is in the same directory as papi.h, use a command line similar to:
@@ -164,7 +164,7 @@ We have developed and tested these examples assuming a linux and gcc toolchain. 
 	gcc -I. -c handle_error.c
 --->
 
-To compile an example code block, use a command line like:
+To compile an example code block, use a command such as the one below:
 
 	gcc -I. example.c libpapi.a -o example
 
