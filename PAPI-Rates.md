@@ -13,7 +13,7 @@ int retval = PAPI_flops_rate(event, &real_time, &proc_time, &flpops, &mflops);
 Arguments for `PAPI_flops_rate`:
 
 * *event* -- one of the three presets PAPI_FP_OPS, PAPI_SP_OPS or PAPI_DP_OPS.
-* *real_time* -- realtime since the latest call.
+* *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *flops* -- floating point operations since the latest call.
 * *mflops* -- incremental (Mega) floating point operations per seconds since the latest call.
@@ -22,12 +22,12 @@ Arguments for `PAPI_flops_rate`:
 int event;
 float real_time, proc_time, mflips;
 long long flpins;
-int retval = PAPI_flips_rate(event, &real_time, &proc_time, &flpins, &mflips)
+int retval = PAPI_flips_rate(event, &real_time, &proc_time, &flpins, &mflips);
 ```
 Arguments for `PAPI_flips_rate`:
 
 * *event* --  one of the three presets PAPI_FP_INS, PAPI_VEC_SP or PAPI_VEC_DP.
-* *real_time* -- realtime since the latest call.
+* *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *flpins* -- floating point instructions since the latest call.
 * *mflips* -- incremental (Mega) floating point instructions per seconds since the latest call.
@@ -36,7 +36,7 @@ Arguments for `PAPI_flips_rate`:
 int event;
 float real_time, proc_time, epc;
 long long ref, core, evt;
-int retval = PAPI_epc(event, &real_time, &proc_time, &ref, &core, &evt, &epc)
+int retval = PAPI_epc(event, &real_time, &proc_time, &ref, &core, &evt, &epc);
 ```
 Arguments for `PAPI_epc`:
 
@@ -51,33 +51,33 @@ Arguments for `PAPI_epc`:
 ```c
 float real_time, proc_time, ipc;
 long long ins;
-int retval = PAPI_ipc(&real_time, &proc_time, &ins, &ipc)
+int retval = PAPI_ipc(&real_time, &proc_time, &ins, &ipc);
 ```
 Arguments for `PAPI_ipc`:
 
-* *real_time* -- realtime since the latest call.
+* *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *ins* -- instructions since the latest call.
 * *ipc* -- incremental instructions per cycle since the latest call. 
 
 ```c
-int retval = PAPI_rate_stop()
+int retval = PAPI_rate_stop();
 ```
 No arguments for `PAPI_rate_stop`.
 
 ### Fortran:
 
 ```fortran
-use iso_c_binding
-character(PAPI_MAX_STR_LEN, c_char) EventName
-real(c_float) real_time, proc_time, mflops
-integer(c_long_long) flpops
-integer(c_int) check
-call PAPIF_flops_rate(EventName, real_time, proc_time, flpops, mflops, check)
+    use iso_c_binding
+    integer(C_int) EventCode, check
+    real(c_float) real_time, proc_time, mflops
+    integer(c_long_long) flpops
+    call PAPIF_flops_rate(EventCode, real_time, proc_time,
+& flpops, mflops, check)
 ```
 Fortran arguments for `PAPIF_flops_rate`:
 
-* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
+* *EventCode* -- one of the three presets PAPI_FP_OPS, PAPI_SP_OPS or PAPI_DP_OPS.
 * *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *flpops* -- floating point operations since the latest call.
@@ -85,34 +85,33 @@ Fortran arguments for `PAPIF_flops_rate`:
 * *check* -- an error return value for Fortran.
 
 ```fortran
-use iso_c_binding
-character(PAPI_MAX_STR_LEN, c_char) EventName
-real(c_float) real_time, proc_time, mflips
-integer(c_long_long) flpins
-integer(c_int) check
-call PAPIF_flips_rate(EventName, real_time, proc_time, flpins, mflips, check)
+    use iso_c_binding
+    integer(c_int) EventCode, check
+    real(c_float) real_time, proc_time, mflips
+    integer(c_long_long) flpins
+    call PAPIF_flips_rate(EventCode, real_time, proc_time,
+& flpins, mflips, check);
 ```
 Fortran arguments for `PAPIF_flips_rate`:
 
-* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
+* *EventCode* -- one of the three presets PAPI_FP_INS, PAPI_VEC_SP or PAPI_VEC_DP.
 * *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *flpins* -- floating point instructions since the latest call.
 * *mflips* -- incremental (Mega) floating point instructions per seconds since the latest call.
 * *check* -- an error return value for Fortran.
 
-
 ```fortran
-use iso_c_binding
-character(PAPI_MAX_STR_LEN, c_char) EventName
-real(c_float) real_time, proc_time, epc
-integer(c_long_long) ref, core, evt
-integer(c_int) check
-call PAPIF_epc(EventName, real_time, proc_time, ref, core, evt, epc, check)
+    use iso_c_binding
+    integer(c_int) EventCode, check
+    real(c_float) real_time, proc_time, epc
+    integer(c_long_long) ref, core, evt
+    call PAPIF_epc(EventCode, real_time, proc_time, 
+& ref, core, evt, epc, check)
 ```
 Fortran arguments for `PAPIF_epc`:
 
-* *EventName* -- a string containing the event name as listed in PAPI_presets or discussed in PAPI_native.
+* *EventCode* -- event code to be measured (0 defaults to PAPI_TOT_INS).
 * *real_time* -- real time since the latest call.
 * *proc_time* -- process time since the latest call.
 * *ref* -- incremental reference clock cycles since the latest call.
@@ -126,7 +125,7 @@ use iso_c_binding
 real(c_float) real_time, proc_time, ipc
 integer(c_long_long) ins
 integer(c_int) check
-PAPIF_ipc(real_time, proc_time, ins, ipc, check)
+call PAPIF_ipc(real_time, proc_time, ins, ipc, check)
 ```
 Fortran arguments for `PAPIF_ipc`:
 
@@ -139,7 +138,7 @@ Fortran arguments for `PAPIF_ipc`:
 ```fortran
 use iso_c_binding
 integer(c_int) check
-call PAPIF_rate_stop(c_int check)
+call PAPIF_rate_stop(check)
 ```
 Fortran arguments for `PAPIF_rate_stop`:
 
