@@ -269,7 +269,7 @@ cat papi_hl_output/rank_720050.json
 
 #### Enhanced Output:
 
-The generated measurement output (see example above) can be converted in a better readable output. The python script **papi\_hl\_output\_writer.py** located at `src/high-level/scripts`, enhances the output by creating some derived metrics, like *IPC*, *MFlops/s*, and *MFlips/s* as well as real and processor time in case the corresponding PAPI events have been recorded.
+The generated measurement output (see example above) can be converted in a better readable output. The python script `papi_hl_output_writer.py` located at `src/high-level/scripts`, enhances the output by creating some derived metrics, like *IPC*, *MFlops/s*, and *MFlips/s* as well as real and processor time in case the corresponding PAPI events have been recorded.
 
 Example to generate an enhanced output using Python 3:
 ```python
@@ -316,4 +316,4 @@ Environment Variable        | Description                                 | Type
 **PAPI_DEBUG=HIGHLEVEL**    | Enable debugging of high-level routines     | String
 **PAPI_HL_THREAD_MULTIPLE** | Set to "0" to disable multi-thread monitoring  | String
 
-**Note:** Environment variables without a type are enabled when they are set to any value. The value will not be interpreted. To disable those variables use the command "unset".
+**Note:** Environment variables without a type are enabled when they are set to any value. The value will not be interpreted. To disable those variables use the command `unset`.
