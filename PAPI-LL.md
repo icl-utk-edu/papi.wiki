@@ -5,11 +5,11 @@
 
 ***
 # Low Level API
-The low-level API (Application Programming Interface) manages hardware events in user-defined groups called Event Sets. It is meant for experienced application programmers and tool developers wanting fine-grained measurement and control of the PAPI interface. Unlike the high-level interface, it allows both PAPI preset and native events. Other features of the low-level API are the ability to obtain information about the executable and the hardware as well as to set options for multiplexing and overflow handling. Some of the benefits of using the low-level API rather than the high-level API are that it increases efficiency and functionality.
+The low-level API (Application Programming Interface) manages hardware events in user-defined groups called Event Sets. It is meant for experienced application programmers and tool developers wanting fine-grained measurements and control of the PAPI interface. Unlike the high-level interface, it allows both PAPI preset and native events. Other features of the low-level API are the ability to obtain information about the executable and the hardware as well as to set options for multiplexing and overflow handling. Some of the benefits of using the low-level API rather than the high-level API are that it increases efficiency and functionality.
 
 It should also be noted that the low-level interface could be used in conjunction with the high-level interface, as long as attention is paid to insure that the PAPI library is initialized prior to the first low-level PAPI call.
 
-The low-level API is only as powerful as the substrate upon which it is built. Thus, some features may not be available on every platform. The converse may also be true, that more advanced features may be available on every platform and defined in the header file. Therefore, the user is encouraged to read the documentation for each platform carefully. There are approximately 50 functions that represent the low-level API. For an example using the low-level interface, see the Low Level Code Example [below](#low-level-code-example), or src/ctests/low_level.c in the PAPI source distribution.
+The low-level API is only as powerful as the substrate upon which it is built. Thus, some features may not be available on every platform. The converse may also be true, that more advanced features may be available on every platform and defined in the header file. Therefore, the user is encouraged to read the documentation for each platform carefully. There are approximately 50 functions that represent the low-level API. For an example using the low-level interface, see the Low Level Code Example [below](#low-level-code-example), or `src/ctests/low-level.c` in the PAPI source distribution.
 
 **Note that most functions are implemented in both C and Fortran, but some are implemented in only one of these two languages. For full details on the calling semantics of these functions, please refer to the [PAPI Programmer’s Reference](https://icl.utk.edu/projectsdev/papi/docs/).**
 
@@ -29,18 +29,12 @@ Arguments for `PAPI_library_init`:
 ### Fortran:
 ```fortran
 use iso_c_binding
-integer(c_int) check
-call PAPIF_library_init(check)
+integer(c_int) version
+call PAPIF_library_init(version)
 ```
 Fortran arguments for `PAPIF_library_init`:
 
-* *check* -- an error return value for Fortran.
-
-<!---
-#### Argument version:
-
-Upon initialization, PAPI checks the argument against the internal value of **PAPI\_VER\_CURRENT** when the library was compiled. This guards against portability problems when updating the PAPI shared libraries on your system.
---->
+* *version* -- upon initialization, PAPI checks the argument against the internal value of PAPI_VER_CURRENT when the library was compiled. This guards against portability problems when updating the PAPI shared libraries on your system.
 
 **Note that this function must be called before calling any other low-level PAPI function.**
 
@@ -54,9 +48,9 @@ Beginning with PAPI 3.0, there are a number of options for examining the current
 
 **PAPI\_VER\_CURRENT** contains the MAJOR and MINOR components and is useful for determining library compatibility changes.
 
-**PAPI\_VERSION\_MAJOR**, **PAPI\_VERSION\_MINOR**, **PAPI\_VERSION\_REVISION** are macros that extract specified component from the version number.
+**PAPI\_VERSION\_MAJOR**, **PAPI\_VERSION\_MINOR**, **PAPI\_VERSION\_REVISION** are macros that extract a specified component from the version number.
 
-The following is a code example of using PAPI\_library\_init to initialize the PAPI library:
+The following is a code example of using PAPI\_library\_init to initialize the PAPI library and extract the major, minor and revision version numbers:
 
 ```c
 #include <papi.h>
@@ -104,7 +98,7 @@ int main()
 
     
     PASSED
-On success, all PAPI functions return PAPI\_OK and the possible above output is returned. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI\_OK and the above output is returned for PAPI Version 7.1.0. On error, a non-zero error code is returned.
 ***
 # Low Level Code Example
 The following is a simple code example that applies the same technique as the High Level example, except it uses the Low Level API:
@@ -222,7 +216,7 @@ int retval = PAPI_enum_dev_type(modifier, &handle);
 Arguments for `PAPI_enum_dev_type`:
 
 * *modifier* -- device type modifier, used to filter out enumerated device types.
-* *handle* -- opaque handle
+* *handle* -- opaque handle.
 
 ```c
 void *handle, *value;
@@ -231,22 +225,22 @@ int retval = PAPI_get_dev_type_attr(handle, attribute, &value);
 ```
 Arguments for `PAPI_get_dev_type_attr`:
 
-* *handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
+* *handle* -- opaque handle for device, obtained through `PAPI_enum_dev_type`.
 * *attribute* -- device type attribute to query.
-* **value* -- value of the requested device type attribute.
+* *value* -- value of the requested device type attribute.
 
 ```c
 void *handle, *value;
 int dev_id;
 PAPI_dev_attr_e attribute;
-int retval = PAPI_get_dev_attr(handle, dev_id, attribute, value);
+int retval = PAPI_get_dev_attr(handle, dev_id, attribute, &value);
 ```
 Argument for `PAPI_get_dev_attr`:
 
-* **handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
-* *dev_id* -- device attribute to query.
+* *handle* -- opaque handle for device, obtained through `PAPI_enum_dev_type`.
+* *dev_id* -- integer identifier of queried device.
 * *attribute* -- device attribute to query.
-* **value* -- value of the requested device attribute.
+* *value* -- value of the requested device attribute.
 
 ### Fortran:
 ```fortran
@@ -257,34 +251,38 @@ call PAPIF_enum_dev_type(modifier, handle_index, check)
 Fortran arguments for `PAPIF_enum_dev_type`:
 
 * *modifer* -- device type modifier, used to filter out enumerated device types.
+* *handle_index* -- stores handle of next device type. 
 * *check* -- an error return value for Fortran.
 
-
 ```fortran
-use iso_c_binding
-integer(c_int) handle, attribute, value, check
-character(PAPI_MAX_STR_LEN, c_char) string
-call PAPIF_get_dev_type_attr(handle_index, attribute, value, string, check)
+    use iso_c_binding
+    integer(c_int) handle_index, attribute, value, check
+    character(PAPI_MAX_STR_LEN, c_char) string
+    call PAPIF_get_dev_type_attr(handle_index, attribute,
+& value, string, check)
 ```
 Fortran arguments for `PAPIF_get_dev_type_attr`:
 
-* *handle* -- opaque handle for device, obtained through PAPIF_enum_dev_type.
+* *handle_index* -- opaque handle for device, obtained through `PAPIF_enum_dev_type`.
 * *attribute* -- device type attribute to query.
-* *value* -- value of the requested device type attribute.
+* *value* -- stores value of the requested device attribute if the selected attribute returns a numeric value. 
+* *string* -- stores value of the requested device attribute if the selected attribute returns either a character or character string.
 * *check* -- an error return value for Fortran.
 
 ```fortran
-use iso_c_binding
-integer(c_int) handle, dev_id, attribute, value, check
-character(PAPI_MAX_STR_LEN, c_char) string
-call PAPIF_get_dev_attr(handle, id, attribute, value, string, check)
+    use iso_c_binding
+    integer(c_int) handle_index, dev_id, attribute, value, check
+    character(PAPI_MAX_STR_LEN, c_char) string
+    call PAPIF_get_dev_attr(handle_index, dev_id, attribute,
+& value, string, check)
 ```
 Fortran arguments for `PAPIF_get_dev_attr`:
 
-* *handle* -- opaque handle for device, obtained through PAPI_enum_dev_type.
-* *dev_id* -- device attribute to query.
+* *handle_index* -- opaque handle for device, obtained through `PAPIF_enum_dev_type`.
+* *dev_id* -- integer identifier of queried device.
 * *attribute* -- device attribute to query.
-* *value* -- value of the requested device attribute.
+* *value* -- stores value of the requested device attribute if the selected attribute returns a numeric value. 
+* *string* -- stores value of the requested device attribute if the selected attribute returns either a character or character string. 
 * *check* -- an error return value for Fortran.
 
 ### Code Example
