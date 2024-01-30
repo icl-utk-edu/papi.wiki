@@ -4,22 +4,22 @@ The options of the PAPI library or a specific event set can be obtained and set 
 ### C:
 ```c
 int option;
-PAPI_option_t *ptr;
-int retval = PAPI_get_opt(option, ptr);
+PAPI_option_t ptr;
+int retval = PAPI_get_opt(option, &ptr);
 ```
 Arguments for `PAPI_get_opt`:
 
-* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
-* *ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
+* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in `papi.h` and briefly described in the table below.
+* *ptr* -- pointer to a structure determined by the selected option. See `PAPI_option_t` below or within `papi.h`for a description of possible structures.
 
 ```c
 int option;
-PAPI_option_t *ptr;
-int retval = PAPI_set_opt(option, ptr);
+PAPI_option_t ptr;
+int retval = PAPI_set_opt(option, &ptr);
 ```
 Arguments for `PAPI_set_opt`:
-* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
-* **ptr* -- pointer to a structure determined by the selected option. See PAPI_option_t for a description of possible structures.
+* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in `papi.h` and briefly described in the table below.
+* *ptr* -- pointer to a structure determined by the selected option. See `PAPI_option_t` below or within `papi.h` for a description of possible structures.
  
 ### Fortran:
 ```fortran
