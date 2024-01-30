@@ -15,10 +15,10 @@ int retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, thresh
 ```
 Arguments for `PAPI_profil`:
 
-* *buf* -- pointer to profile buffer array.
+* *buf* -- pointer to a buffer of bufsiz bytes in which the histogram counts are stored in an array of unsigned short, unsigned int, or unsigned long long values, or 'buckets'. 
 * *bufsiz* -- the size of the histogram buffer in bytes.
 * *offset* -- the start address of the region to be profiled.
-* *scale* -- scaling factor for bin values.
+* *scale* -- a contraction factor that indicates how much smaller the histogram buffer is than the region to be profiled.
 * *EventSet* -- the PAPI EventSet to profile when it is started.
 * *EventCode* -- code of the Event in the EventSet to profile.
 * *threshold* -- minimum number of events that must occur before the PC is sampled. If hardware overflow is supported for your component, this threshold will trigger an interrupt when reached. 
