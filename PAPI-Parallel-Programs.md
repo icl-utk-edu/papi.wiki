@@ -125,9 +125,9 @@ No arguments for `PAPI_unregister_thread`.
 ```c
 int tag;
 void *ptr;
-int retval = PAPI_get_thr_specific(tag, &ptr);
+int retval = PAPI_set_thr_specific(tag, ptr);
 ```
-Arguments for `PAPI_get_thr_specific`:
+Arguments for `PAPI_set_thr_specific`:
 
 * *tag* -- an identifier, the value of which is either PAPI_USR1_TLS or PAPI_USR2_TLS. This identifier indicates which of several data structures associated with this thread is to be accessed.
 * *ptr* -- pointer to the memory containing the data structure. 
@@ -135,9 +135,9 @@ Arguments for `PAPI_get_thr_specific`:
 ```c
 int tag;
 void *ptr;
-int retval = PAPI_set_thr_specific(tag, ptr);
+int retval = PAPI_get_thr_specific(tag, &ptr);
 ```
-Arguments for `PAPI_set_thr_specific`:
+Arguments for `PAPI_get_thr_specific`:
 
 * *tag* -- an identifier, the value of which is either PAPI_USR1_TLS or PAPI_USR2_TLS. This identifier indicates which of several data structures associated with this thread is to be accessed.
 * *ptr* -- pointer to the memory containing the data structure. 
