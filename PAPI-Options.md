@@ -37,8 +37,8 @@ call PAPIF_get_domain(EventSet, domain, mode, check)
 Fortran arguments for `PAPIF_get_domain`:
 
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI_create_eventset.
-//* *domain* -- 
-* *mode* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
+* *domain* -- stores domain setting for specified EventSet. 
+* *mode* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in `papi.h` and briefly described in the table below.
 * *check* -- an error return value for Fortran.
 
 ```fortran
@@ -49,10 +49,9 @@ call PAPIF_get_granularity(EventSet, granularity, mode, check)
 Fortran arguments for `PAPIF_get_granularity`:
 
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI_create_eventset.
-//* *granularity* -- 
-* *mode* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described in the table below.
+* *granularity* -- stores the granularity setting for the specified EventSet.
+* *mode* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in `papi.h` and briefly described in the table below.
 * *check* -- an error return value for Fortran.
-
 
 ```fortran
 use iso_c_binding
@@ -60,15 +59,12 @@ character(PAPI_MAX_STR_LEN, c_char) preload
 integer(c_int) check
 call PAPIF_get_preload(preload, check)
 ```
-Fortran arguments for `PAPI_get_preload`:
+Fortran arguments for `PAPIF_get_preload`:
 
 * *preload* -- stores return value for environment variable.
 * *check* -- an error return value for Fortran.
 
-<!---
-### Arguments
-* *option* -- is an input parameter describing the course of action. The Fortran calls are implementations of specific options. Possible values are defined in papi.h and briefly described below:
---->
+The below table shows various Option definitions that are available. As a note the table is non exhaustive and if you would like to see all available Options please visit `papi.h`.
 
 |Option name	| Explanation |
 |---|---|
@@ -79,13 +75,13 @@ Fortran arguments for `PAPI_get_preload`:
 |PAPI\_EXEINFO	|Get Executable addresses for text/data/bss.
 |PAPI\_HWINFO	|Get information about the hardware.
 |PAPI\_SHLIBINFO |	Get shared library information used by the program.
-|PAPI\_COMPONENTINFO |	Get the PAPI features the specified component supports. Requires a component index.
+|PAPI\_COMPONENTINFO |	Find out what the component supports.
 |PAPI\_LIB_VERSION |	Get the full PAPI version of the library.
 |PAPI\_PRELOAD	 |Get ‘‘LD\_PRELOAD’’ environment equivalent.
 |***Defaults for the global library*** |
 |PAPI_DEFDOM	|Get/Set the default counting domain for newly created event sets.
 |PAPI_DEFGRN	|Get/Set the default counting granularity.
-|PAPI_DEBUG	|Get/Set the PAPI debug state and the debug handler. The available debug states are defined in papi.h. The debug state is available in ptr->debug.level. The debug handler is available in ptr->debug.handler. For information regarding the behavior of the handler, please see the man page for PAPI_set_debug.
+|PAPI_DEBUG	|Get/Set the PAPI debug state and the debug handler. The available debug states are defined in papi.h. The debug state is available in ptr->debug.level. The debug handler is available in ptr->debug.handler. For more information regarding the behavior of the handler, please see the man page for PAPI_set_debug.
 |***Multiplexing control***	|
 |PAPI\_MULTIPLEX	|Get/Set options for multiplexing.
 |PAPI\_MAX\_MPX_CTRS|	Get maximum number of multiplexing counters.
@@ -96,21 +92,11 @@ Fortran arguments for `PAPI_get_preload`:
 |PAPI\_CPU\_ATTACH	|Get ptr->cpu.cpu_num and Attach state for EventSet specified in ptr->cpu.eventset.
 |PAPI\_DETACH	|Get thread or process id to which event set is attached. Returns TRUE if currently detached. Set event set specified in ptr->ptr->attach.eventset to be detached from any thread or process id.
 |PAPI\_DOMAIN	|Get/Set domain for a single event set. The event set is specified in ptr->domain.eventset
-|PAPI\_GRANUL	|Get/Set granularity for a single event set. The event set is specified in ptr->granularity.eventset. Currently unimplemented.
+|PAPI\_GRANUL	|Get/Set granularity for a single event set. The event set is specified in ptr->granularity.eventset. 
 |PAPI\_INHERIT	|Get current inheritance state for specified EventSet.
 |***Platform Specific Options***	|
 |PAPI\_DATA\_ADDRESS|	Set data address range to restrict event counting for event set specified in ptr->addr.eventset. Starting and ending addresses are specified in ptr->addr.start and ptr->addr.end, respectively. If exact addresses cannot be instantiated, offsets are returned in ptr->addr.start_off and ptr->addr.end_off. Currently implemented on Itanium only.
 |PAPI\_INSTR\_ADDRESS	| Set instruction address range as described above. Itanium only.
-
-<!---
-* **ptr* -- is a pointer to a structure that acts as both an input and output parameter. It is defined in papi.h and below.
-* *EventSet* -- input; a reference to an EventSetInfo structure
-* *clockrate* -- output; cycle time of this CPU in MHz; *may* be an estimate generated at init time with a quick timing routine
-* *domain* -- output; execution domain for which events are counted
-* *granularity* -- output; execution granularity for which events are counted
-* *mode* -- input; determines if domain or granularity are default or for the current event set
-* *preload* -- output; environment variable string for preloading libraries
---->
 
 **PAPI\_get\_opt** and **PAPI\_set\_opt** query or change the options of the PAPI library or a specific event set created by **PAPI\_create\_eventset**. In the C interface, these functions pass a pointer to the PAPI\_option_t structure. Not all options require or return information in this structure. The Fortran interface is a series of calls implementing various subsets of the C interface. **Not all options in C are available in Fortran.**
 
@@ -182,7 +168,7 @@ typedef struct _papi_granularity_option {
     int granularity;
 } PAPI_granularity_option_t;
 ``` 
-For **PAPI\_DEFDOM** and **PAPI\_DOMAIN**:
+For **PAPI\_DOMAIN** and **PAPI\_DEFDOM**:
 ```c
 typedef struct _papi_domain_option {
     int def_cidx; /* Requires a component index to set default domains */
@@ -216,7 +202,7 @@ For **PAPI\_ITIMER**:
 ```c
 typedef struct _papi_itimer_option {
     int itimer_num;
-    itimer_sig;
+    int itimer_sig;
     int ns;
     int flags;
 } PAPI_itimer_option_t;
@@ -264,7 +250,7 @@ For **PAPI\_EXEINFO**:
 ```c
 typedef struct _papi_program_info {
     char fullname[PAPI_HUGE_STR_LEN];  /* path+name */
-    PAPI_address_map_t address_info;
+    PAPI_address_map_t address_info;   /* executable's address space info */
 } PAPI_exe_info_t;
 ``` 
 For **PAPI\_CMPINFO**:
@@ -320,7 +306,7 @@ typedef struct _papi_addr_range_option { /* if both are zero, range disabled */
 	int end_off;            /* Hardware specified offset from end address */
 } PAPI_addr_range_option_t;
 ```` 
-The file, **papi.h**, contains current definitions for the structures unioned in the PAPI_option_t structure. Users should refer to **papi.h** for specifics on the use of fields in these structures.
+The file, **papi.h**, contains current definitions for the structures unioned in the `PAPI_option_t` structure. Users should refer to **papi.h** for specifics on the use of fields in these structures.
 
 In the following code example, PAPI\_get\_opt is used to acquire the option, PAPI\_MAX\_HWCTRS, of an event set and PAPI\_set\_opt is used to set the option, PAPI\_DOMAIN, to the same event set:
 
