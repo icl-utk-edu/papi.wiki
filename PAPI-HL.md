@@ -209,7 +209,7 @@ This will generate a directory called `papi_hl_output` in `scratch/measurement` 
 Example for setting instantaneous events:
 
 ```bash
-export PAPI_EVENTS="coretemp:::hwmon0:temp2_input=instant"
+export PAPI_EVENTS="coretemp:::hwmon0:temp3_input=instant"
 ```
 
 #### Possible Output File:
