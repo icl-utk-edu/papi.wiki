@@ -5,7 +5,7 @@ On this page:
 * [Adding SDEs to a library](#adding-sdes-to-a-library)
     * [Header files and linking](#header-files-and-linking)
     * [Minimal example](#minimal-example)
-    * [Counter Group and Function-pointer example](#counter-group-and-function-pointer-example)
+    * [Counter Group and Callback counter example](#counter-group-and-callback-counter-example)
     * [Listing SDEs through the papi_native_avail utility](#listing-sdes-through-the-papi_native_avail-utility)
     * [Created Counter example](#created-counter-example)
         * [Using the Overflow mechanism to monitor a Created Counter](#using-the-overflow-mechanism-to-monitor-a-created-counter)
@@ -89,11 +89,11 @@ After obtaining the handle, `mintest` calls:
 
 ---
 
-## Counter Group and Function-pointer example ##
+## Counter Group and Callback-counter example ##
 
 This section uses parts of the example code that can be found in the PAPI repository under `src/components/sde/tests/Simple2/`.
 
-The following code demonstrates the use of counter groups and function-pointers that can produce an event counter at run-time. Let's call this library `Simple`.
+The following code demonstrates the use of counter groups and callback counters that register a function that computes the value of an event at run-time. Let's call this example library `Simple`.
 
 
 ```c
@@ -141,10 +141,10 @@ void simple_init(void){
     return;
 }
 ```
-Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Simple2/` make sure you have included `sde_lib.h`, `papi.h`, and `string.h`.
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Simple2/Simple2_Lib.c` make sure you have included `sde_lib.h`, and relevant system headers.
 
-In addition to registering counters as the example in the previous section did, this code uses two more SDE features. First, it registers a function-pointer counter by calling the function:  
-  `papi_sde_register_fp_counter(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);`
+In addition to registering counters as the example in the previous section did, this code uses two more SDE features. First, it registers a callback counter by calling the function:  
+  `papi_sde_register_counter_cb(handle, ev_names[0], PAPI_SDE_RO|PAPI_SDE_INSTANT, PAPI_SDE_double, counter_accessor_function, &comp_value);`
 
 The first four parameters of this call have the same semantics as in the case of `papi_sde_register_counter()`. However, the fifth parameter is a pointer to a callback function (instead of a pointer to a counter). This function will be called by PAPI when the application makes a call to PAPI_read(), or PAPI_stop(). Therefore, using this functionality a library can create events whose value is computed at run-time and does not necessarily correspond to a program variable. The last parameter is a user-specified pointer that is opaque to PAPI, and it will be passed by PAPI to the callback when it is called.
 
