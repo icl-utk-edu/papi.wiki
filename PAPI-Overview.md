@@ -36,7 +36,7 @@ PAPI is written in C. The function calls in the C interface are defined in the h
 
 	<returned data type> PAPI_function_name(arg1, arg2, …)
 	
-The function calls in the Fortran interface are defined in the header file, **fpapi.h** and consist of the following form:
+The function calls in the Fortran interface are defined in the source file, **papi_fwrappers.c** and consist of the following form:
 
  
 	PAPIF_function_name(arg1, arg2, …, check) 
