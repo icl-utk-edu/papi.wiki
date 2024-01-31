@@ -69,7 +69,7 @@ In the following code example, PAPI\_profil is used to generate a PC histogram:
 ```c
 #include <papi.h>
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdlib.h> 
 #include <string.h>
 
 void handle_error (int retval)
@@ -81,62 +81,113 @@ void handle_error (int retval)
 int main()
 {
     int retval;
-    int EventSet = PAPI_NULL;
-    unsigned long start, end, length;
+    void *buf;
+    unsigned bufsiz;
+    vptr_t offset;
+    unsigned scale = 65536;
+    int EventSet = PAPI_NULL, EventCode, threshold = 100000, flags = PAPI_PROFIL_POSIX | PAPI_PROFIL_BUCKET_16;
     const PAPI_exe_info_t *prginfo = NULL;
-    unsigned short *profbuf;
-		
-    /* Initialize the PAPI library */
+    long long values[2];
+
+    /* Initialize the library */
     retval = PAPI_library_init(PAPI_VER_CURRENT);
-    if (retval != PAPI_VER_CURRENT & retval > 0)
+    if (retval != PAPI_VER_CURRENT)
         handle_error(retval);
-
-    /* Check for possible failures */	
-    if (retval < 0)
-	handle_error(retval);
-
+    
+    /* Obtaining address space info */
     prginfo = PAPI_get_executable_info();
-    if (prginfo == NULL)
-	 handle_error(-1);
-		
-    start = (unsigned long)prginfo->address_info.text_start;
-    end = (unsigned long)prginfo->address_info.text_end;
-    length = end - start;
-		
-    profbuf = (unsigned short *)malloc(length*sizeof(unsigned short));
-    if (profbuf == NULL)
-        handle_error(-1);
-		
-    memset(profbuf,0x00,length*sizeof(unsigned short));
+    if (prginfo == NULL) {
+        handle_error(1); 
+    }
+    
+    offset = prginfo->address_info.text_start;
+    bufsiz = prginfo->address_info.text_end - prginfo->address_info.text_start;
 
+    buf = (unsigned short *)malloc(bufsiz);
+    if (buf == NULL) {
+        handle_error(1);
+    }
+    memset(buf, 0x00, bufsiz);
+
+    /* Creating an EventSet */
     retval = PAPI_create_eventset(&EventSet);
     if (retval != PAPI_OK)
         handle_error(retval);
-		
-    /* Add Total FP Instructions Executed to our EventSet */
-    retval = PAPI_add_event(EventSet, PAPI_FP_INS);
+
+    /* Adding events to the EventSet*/
+    EventCode = PAPI_TOT_INS;
+    retval = PAPI_add_event(EventSet, EventCode);
     if (retval != PAPI_OK)
         handle_error(retval);
 
-    /* Generate PC histogram */
-    retval = PAPI_profil(profbuf, length, &start, 65536, EventSet, PAPI_FP_INS,
-                         1000000, PAPI_PROFIL_POSIX | PAPI_PROFIL_BUCKET_16);
+    retval = PAPI_add_event(EventSet, PAPI_FP_OPS);
     if (retval != PAPI_OK)
-	handle_error(retval);
-		
-    /* Start counting */
+        handle_error(retval);
+
+    /* Enable the collection of profiling information */
+    retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+
+    /* Start counting events in an EventSet */
     retval = PAPI_start(EventSet);
     if (retval != PAPI_OK)
         handle_error(retval);
 
+    /* Code to monitor */
+    
+    /* Stop counting events in an EventSet */
+    retval = PAPI_stop(EventSet, values);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+
+    /* Disable collection of profiling information by setting threshold to 0 */
+    retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, 0, flags);
+    if (retval != PAPI_OK)
+        handle_error(retval);
+
+    /* Formatting output */
+    printf("------------------------------------------\n");
+    printf("Test type   : \tPAPI_PROFIL_POSIX\n");
+    printf("------------------------------------------\n\n\n");  
+    printf("PAPI_profil() hash table.\n");
+    printf("address\t\tflat   \n");
+
+    /* Output */
+    for (int i = 0; i < (int) bufsiz/2; i++) {
+        if ( ((unsigned long*)buf)[i]) {
+            printf("%#lx\t%d \n",
+                  (unsigned long) offset + (unsigned long) (2 * i),  ((unsigned long*)buf)[i]);
+        }
+    }
+
     /* Executes if all low-level PAPI
     function calls returned PAPI_OK */
-    printf("\033[0;32mPASSED\n\033[0m");
-    exit(0);  
+    PAPI_shutdown();
+    printf("\033[0;32m\n\nPASSED\n\033[0m");
+    exit(0); 
 }
 ```
-### Output
+### Possible Output
+    ------------------------------------------
+    Test type   :   PAPI_PROFIL_POSIX
+    ------------------------------------------
+
+
+    PAPI_profil() hash table.
+    address         flat   
+    0x401402        257 
+    0x401404        8296176 
+    0x401408        1 
+    0x40140a        8427584 
+    0x40140c        8344544
+    .
+    .
+    0x40148c        4 
+    0x40148e        3843 
+    0x401496        1048672 
+
 
     PASSED
 
-On success, all PAPI functions return PAPI_OK and the above output is returned. On error, a non-zero error code is returned.
+On success, all PAPI functions return PAPI_OK and the possible above output is returned. On error, a non-zero error code is returned.
