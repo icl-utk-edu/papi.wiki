@@ -218,7 +218,7 @@ papi_handle_t papi_sde_hook_list_events( papi_sde_fptr_struct_t *fptr_struct){
     return handle;
 }
 ```
-Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Simple2/` make sure you have included `sde_lib.h`, `papi.h`, and `string.h`.
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Simple2/Simple2_Lib.c` make sure you have included `sde_lib.h`, and relevant system headers.
 
 ---
 
@@ -264,7 +264,7 @@ void cclib_do_work(void){
     return;
 }
 ```
-Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Created_Counter/` make sure you have included `sde_lib.h`, `papi.h`, `stdlib.h`, and `unistd.h`.
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Created_Counter/Lib_With_Created_Counter.c` make sure you have included `sde_lib.h`, and relevant system headers.
 
 ### Using the Overflow mechanism to monitor a Created Counter ###
 
@@ -321,11 +321,11 @@ void recorder_do_work_(void){
     return;
 }
 ```
-Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Recorder/` make sure you have included `sde_lib.h`, `papi.h` and `stdlib.h`.
+Note: If choosing to copy the code block instead of visiting the full example code located at `src/components/sde/tests/Recorder/Lib_With_Recorder.c` make sure you have included `sde_lib.h`, and relevant system headers.
 
-Just as is the case with registering counters, the creation of a recorder happens only once. However, in order to record elements, the library code must call the function `papi_sde_record()` for every element that must be recorded. This function takes as parameters:  
+Just as is the case with registering counters, the creation of a recorder happens only once. However, to record elements, the library code must call the function `papi_sde_record()` for every element that must be recorded. This function takes as parameters:  
 
-1. The recorder handle (which was written by `papi_sde_create_recorder()`).
+1. The recorder handle (i.e., the last parameter passed to `papi_sde_create_recorder()`).
 2. The size of the element being recorded.
 3. A pointer to the element being recorded.
 
@@ -333,4 +333,4 @@ It is worth noting that PAPI treats the recorded element as opaque, which means 
 
 ### Reading the elements in a Recorder ###
 
-`PAPI_read()` can only read one value per event. If the SDE that is being read is a recorder, then PAPI stores into the read value a pointer to a contiguous buffer that contains all the recorder elements. Additionally, every time a recorder is created, PAPI automatically creates an additional SDE whose value is equal to the number of elements stored in the recorder. The name of this auxiliary SDE is formed by appending the suffix `:CNT` to the name of the recorder. An example of reading the elements in a recorder can be found in the PAPI repo under: `src/components/sde/tests/Recorder/Recorder_Driver.c`.
+`PAPI_read()` can only read one value per event. If the SDE that is being read is a recorder, then PAPI stores in the read value a pointer to a contiguous buffer that contains all the recorder elements. Additionally, every time a recorder is created, PAPI automatically creates an additional SDE whose value is equal to the number of elements stored in the recorder. The name of this auxiliary SDE is formed by appending the suffix `:CNT` to the name of the recorder. This auxiliary SDE is automatically updated every time a new element is recorded. An example of reading the elements stored in a recorder can be found in the PAPI repo under: `src/components/sde/tests/Recorder/Recorder_Driver.c`.
