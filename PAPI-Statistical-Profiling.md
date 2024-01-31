@@ -10,7 +10,7 @@ void *buf;
 unsigned bufsiz;
 vptr_t offset;
 unsigned scale;
-int EventSet = PAPI_NULL, EventCode, threshold, flags;
+int EventSet, EventCode, threshold, flags;
 int retval = PAPI_profil(buf, bufsiz, offset, scale, EventSet, EventCode, threshold, flags);
 ```
 Arguments for `PAPI_profil`:
@@ -25,17 +25,17 @@ Arguments for `PAPI_profil`:
 * *flags* -- bit pattern to control profiling behavior.
 
 ```c
-PAPI_sprofil_t *prof;
+PAPI_sprofil_t prof;
 int profcnt, EventSet, EventCode, threshold, flags;
-int retval = PAPI_sprofil(prof, profcnt, EventSet, EventCode, threshold, flags);
+int retval = PAPI_sprofil(&prof, profcnt, EventSet, EventCode, threshold, flags);
 ```
 Arguments for `PAPI_sprofil`:
 
-* **prof* -- pointer to an array of PAPI_sprofil_t structures. Each copy of the structure contains the following:
+* *prof* -- pointer to an array of PAPI_sprofil_t structures. Each copy of the structure contains the following:
   * buf -- pointer to a buffer of bufsiz bytes in which the histogram counts are stored in an array of unsigned short, unsigned int, or unsigned long long values, or 'buckets'. The size of the buckets is determined by values in the flags argument.
   * bufsiz -- the size of the histogram buffer in bytes. It is computed from the length of the code region to be profiled, the size of the buckets, and the scale factor as discussed below.
   * offset -- the start address of the region to be profiled.
-  * scale -- broadly and historically speaking, a contraction factor that indicates how much smaller the histogram buffer is than the region to be profiled. More precisely, scale is interpreted as an unsigned 16-bit fixed-point fraction with the decimal point implied on the left. Its value is the reciprocal of the number of addresses in a subdivision, per counter of histogram buffer.
+  * scale -- a contraction factor that indicates how much smaller the histogram buffer is than the region to be profiled.
 * *profcnt* -- number of structures in the prof array for hardware profiling.
 * *EventSet* -- the PAPI EventSet to profile when it is started.
 * *EventCode* -- code of the Event in the EventSet to profile.
@@ -43,19 +43,6 @@ Arguments for `PAPI_sprofil`:
 * *flags* -- bit pattern to control profiling behavior.
 
 **Note: The profiling routines have no Fortran interface.**
-
-<!---
-### Arguments
-
-* *buf* -- pointer to profile buffer array.
-* *bufsiz* -- the size of the histogram buffer in bytes.
-* *offset* -- the start address of the region to be profiled.
-* *scale* -- scaling factor for bin values.
-* *EventSet* -- The PAPI EventSet to profile when it is started.
-* *EventCode* -- code of the Event in the EventSet to profile.
-* *threshold* -- threshold value for the Event triggers the handler.
-* *flags* -- bit pattern to control profiling behavior.
---->
 
 The defined bit values for the flags variable are shown in the table below:
 
