@@ -41,11 +41,11 @@ In the following text, we will provide examples of different features and explai
 SDE counters come in a total of size flavors:
 
 * The most common is a program variable that is being **registered** with PAPI as an SDE. Registered counters incur zero overhead since they are program variables whose values are being modified as part of the normal execution of the library without requiring any SDE-specific API calls.
-* **Created counters**, are variables that are created and managed internally by PAPI. Modifying their value requires SDE-specific API calls, which causes overhead, but PAPI is always aware of their value and therefore can deliver accurate overflow notifications.
-* **Callback counters**, allow libraries to associate a callback with a counter. Every time a user code reads the counter, the callback is invoked, allowing the library to generate complex dynamic values that might not reside in any particular variable.
-* **Counter groups**, enable users to read the sum, minimum, or maximum value of all counters in the group by treating the counter group as a new counter. Counter groups are first-class citizens and can be recursively combined with other counters or groups into larger groups.
-* **Recorders**, are multi-value counters that are also managed internally by PAPI. Recorders enable libraries to record an arbitrarily long sequence of data.
-* **Counting Sets**, enable libraries to store objects, where each object is unique, just as a traditional `set` data-structure. In addition to the traditional data-structure, however, counting sets also keep track of the number of times each object was added to the counting set. In other words, counting sets enable libraries to automatically create histograms of library-specific objects with arbitrary data types.
+* ${{\color{Goldenrod}{\textsf{Created\ counters}}}}\$, are variables that are created and managed internally by PAPI. Modifying their value requires SDE-specific API calls, which causes overhead, but PAPI is always aware of their value and therefore can deliver accurate overflow notifications.
+* ${{\color{Goldenrod}{\textsf{Callback\ counters}}}}\$, allow libraries to associate a callback with a counter. Every time a user code reads the counter, the callback is invoked, allowing the library to generate complex dynamic values that might not reside in any particular variable.
+* ${{\color{Goldenrod}{\textsf{Counter\ groups}}}}\$, enable users to read the sum, minimum, or maximum value of all counters in the group by treating the counter group as a new counter. Counter groups are first-class citizens and can be recursively combined with other counters or groups into larger groups.
+* ${{\color{Goldenrod}{\textsf{Recorders}}}}\$, are multi-value counters that are also managed internally by PAPI. Recorders enable libraries to record an arbitrarily long sequence of data.
+* ${{\color{Goldenrod}{\textsf{Counting\ sets}}}}\$, enable libraries to store objects, where each object is unique, just as a traditional `set` data-structure. In addition to the traditional data-structure, however, counting sets also keep track of the number of times each object was added to the counting set. In other words, counting sets enable libraries to automatically create histograms of library-specific objects with arbitrary data types.
 
 ---
 
