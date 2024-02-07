@@ -49,7 +49,7 @@ This release is the result of efforts from many people. The PAPI team would like
 
 To verify the integrity of the download, check the MD5 hash `md5sum papi-7.1.0.tar.gz`:
 
-    d07d6e03b66bfe40922c09e3cea0628a
+    0f3a940795b2dce430551142e8f938f2
 
 
 ***
