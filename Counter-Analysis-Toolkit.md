@@ -132,7 +132,7 @@ The next meta-data line (line 16) specifies the parameters of a different run, t
 
 The graph shown below depicts an example of data collected by the data cache read benchmark. The X axis of the graph is in log scale. To improve readability, we mark on the X axis the indices at which the buffer size exceeds the size of the three caches on that architecture.
 
-
+[[/images/OFFCORE_REQUESTS:ALL_REQUESTS.png]]
 
 The six subplots show the data from the six different parameter sets, and the labels in the bottom part of the graph show the parameters used. In particular:
 
