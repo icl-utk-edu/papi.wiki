@@ -1,6 +1,6 @@
 # The Counter Analysis Toolkit #
 
-Starting with PAPI 6.0, the release contains the **C**ounter **A**nalysis **T**oolkit (CAT) to help PAPI users understand and verify CPU native events. The code resides under the directory `src/counter_analysis_toolkit/`.
+Starting with PAPI 6.0, releases contain the **C**ounter **A**nalysis **T**oolkit (CAT) to help PAPI users understand and verify CPU native events. The code resides under the directory `src/counter_analysis_toolkit/`.
 
 ***
 
@@ -37,7 +37,7 @@ Therefore, the first line of this file instructs the tool to monitor the followi
 
 The last three lines of the example file specify a value of zero, so no additional qualifiers will be added. Specifying a value higher than one will produce combinations of qualifiers appended to a base event.
 
-The parameter `out OUT_DIR` instructs the tool to store all output files under the directory "OUT_DIR". The tool expects the directory to exist, and will fail if it does not.
+The parameter `-out OUT_DIR` instructs the tool to store all output files under the directory "OUT_DIR". The tool expects the directory to exist, and will fail if it does not.
 
 By using one or more of the flags `-branch`, `-dcr`, `-dcw`, `-flops`, `-ic`, `-vec`, and `-instr` the user can determine if the tool will use the kernels that stress the *brach instructions*, *data cache reads*, *data cache writes*, *floating point operations*, *instruction caches*, *vector floating point operations*, or *instructions*.
 
@@ -59,7 +59,7 @@ export OMP_NUM_THREADS=12
 
 ### **Configuration file** ###
 
-Users who seek more fine-grained control of the cache benchmarks can modify the configuration file `.cat_cfg`. This file contains lines (commended out, by default) for manually setting the following attributes:
+Users who seek more fine-grained control of the cache benchmarks can modify the configuration file `.cat_cfg`. This file contains lines (commented out, by default) for manually setting the following attributes:
 
 + sizes of the different levels of the cache hierarchy, i.e., L3_DCACHE_SIZE=33554432, 
 
@@ -122,7 +122,7 @@ Let us consider the following example output:
   100663296 2.277065 2.246612 2.286312 2.250087  
   ...  
 
-The first line specifies that there were four threads and they were bound onto cores 0,1,2, and 7.
+The first line specifies that there were four threads and they were bound onto cores 0,1,2, and 3.
 The second line specifies the sizes (in bytes) of the three data caches found on the system.
 The third line specifies the parameters used in the run that generated the subsequent measurements.
 The following 12 lines have the same format. The first column contains the size of the buffer used and the remaining columns contain the value of the event being measured (which is specified by the file name), as measured by each thread. The reported value is normalized by the number of iterations in the kernel. In other words, the event measurements are reported per-iteration.
