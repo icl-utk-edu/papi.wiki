@@ -1,6 +1,6 @@
 # The Counter Analysis Toolkit #
 
-Starting with PAPI 6.0, releases contain the **C**ounter **A**nalysis **T**oolkit (CAT) to help PAPI users understand and verify CPU native events. The code resides under the directory `src/counter_analysis_toolkit/`.
+Starting with PAPI 6.0, releases contain the ${\color{lightblue}\textsf{C}\color{white}\textsf{ounter}}$ ${\color{lightblue}\textsf{A}\color{white}\textsf{nalysis}}$ ${\color{lightblue}\textsf{T}\color{white}\textsf{oolkit}}$ (${\color{lightblue}\textsf{CAT}}$) to help PAPI users understand and verify CPU native events. The code resides under the directory `src/counter_analysis_toolkit/`.
 
 ***
 
