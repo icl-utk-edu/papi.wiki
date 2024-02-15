@@ -11,9 +11,11 @@ Simply running `make` in the directory `src/counter_analysis_toolkit/` should pr
 
 ### **Running CAT** ###
 
-CAT is a collection of benchmarks that stress different parts of the CPU to help understand what type of information each native event collects. An example of using the tool (to stress branch instructions) is the following:  
-`./cat_collect -in event_list.txt -out OUT_DIR -branch` 
-
+CAT is a collection of benchmarks that stress different parts of the CPU to help understand what type of information each native event collects. An example of using the tool (to stress branch instructions) can be seen below. As a note, CAT expects the directory to exist, and will fail if it does not.
+```bash
+mkdir OUT_DIR
+./cat_collect -in event_list.txt -out OUT_DIR -branch
+```
 The parameter `-in event_list.txt` specifies that the input file `event_list.txt` contains the list of events that the benchmark should monitor while executing its kernels. 
 Each line in the input file `event_list.txt` must contain a native event name followed by the number of qualifiers that `cat_collect` should append to the event name. For example, consider the following lines:
 ```bash
@@ -37,7 +39,7 @@ Therefore, the first line of this file instructs the tool to monitor the followi
 
 The last three lines of the example file specify a value of zero, so no additional qualifiers will be added. Specifying a value higher than one will produce combinations of qualifiers appended to a base event.
 
-The parameter `-out OUT_DIR` instructs the tool to store all output files under the directory "OUT_DIR". The tool expects the directory to exist, and will fail if it does not.
+The parameter `-out OUT_DIR` will instruct the tool to store all output files under the directory `OUT_DIR`.
 
 By using one or more of the flags `-branch`, `-dcr`, `-dcw`, `-flops`, `-ic`, `-vec`, and `-instr` the user can determine if the tool will use the kernels that stress the *brach instructions*, *data cache reads*, *data cache writes*, *floating point operations*, *instruction caches*, *vector floating point operations*, or *instructions*.
 
