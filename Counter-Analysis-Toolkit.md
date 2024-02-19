@@ -99,9 +99,9 @@ The output file (say L2_RQSTS:ALL_PF.data.reads) contains two types of lines. Li
 
 Below will be an excerpt of example output. As a note, the ordered numbers on the left do not accompany the actual output you would see on your machine. Rather they are being placed there to help with understanding upon the line by line breakdown directly after.
 ```bash
-1.  \# Core: 0 1 2 3
-2.  \# L1:49152 L2:1310720 L3:12582912
-3.  \# PTRN=3, STRIDE=64, PPB=512.000000, ThreadCount=4  
+1.  # Core: 0 1 2 3
+2.  # L1:49152 L2:1310720 L3:12582912
+3.  # PTRN=3, STRIDE=64, PPB=512.000000, ThreadCount=4  
 4.  10332 0.000850 0.000224 0.001233 0.000296  
 5.  17377 0.000446 0.000266 0.000719 0.000587  
 6.  29225 0.008044 0.001204 0.009319 0.000924  
