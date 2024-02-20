@@ -2,7 +2,7 @@
 
 * [Overview of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview)
 * [PAPI Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/projectsdev/papi/docs/)
-* [Software Defined Events](Software Defined Events)
+* [Software Defined Events](https://github.com/icl-utk-edu/papi/wiki/Software%20Defined%20Events)
 
 To use PAPI in your own programs:
 
