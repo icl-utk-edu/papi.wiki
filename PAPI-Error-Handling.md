@@ -38,7 +38,7 @@ All of the functions contained in the PAPI library return standardized error cod
 |-23|	PAPI\_ECOUNT|	Too many events or attributes
 |-24|	PAPI\_ECOMBO|	Bad combination of features
 |-25|   PAPI\_ECMP_DISABLED|   Component containing event is disabled
-|-26|   PAPI\_EDELAY_INIT|   Delayed initialisation component
+|-26|   PAPI\_EDELAY_INIT|   Delayed initialization component
 |-27|   PAPI\_EMULPASS|   Event exists, but cannot be counted due to multiple passes required by hardware
 
 ## Converting Error Codes to Error Messages
