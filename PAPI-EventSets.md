@@ -165,7 +165,7 @@ int retval = PAPI_accum(EventSet, values);
 ```
 Arguments for `PAPI_accum`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* *values* -- an array to hold the counter values of the counting events.
+* *values* -- an array to hold the counter values of the counting events. $`{{\color{Darkorange}{\textsf{Note: The "values" array must be initialized for PAPI\_accum(), because its values are read in PAPI\_accum().}}}}`\$
 
 ```c
 int EventSet;
@@ -227,7 +227,7 @@ Fortran arguments for `PAPIF_stop`:
 
 **PAPI\_read** reads (copies) the counters of the indicated event set into the array, values. The counters are left counting after the read without resetting.
 
-**PAPI\_accum** adds the counters of the indicated event set into the array, values. The counters are reset and left counting after the call of this function.
+**PAPI\_accum** adds the counters of the indicated event set into the array, values. The counters are reset and left counting after the call of this function. (Please make sure to see note above regarding `PAPI_accum()`.)
 
 **PAPI\_stop** stops the counting events in a previously defined event set and returns the current events.
 
