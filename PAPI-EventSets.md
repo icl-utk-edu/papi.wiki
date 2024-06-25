@@ -165,7 +165,7 @@ int retval = PAPI_accum(EventSet, values);
 ```
 Arguments for `PAPI_accum`:
 * *EventSet* -- an integer handle for a PAPI Event Set as created by PAPI\_create\_eventset.
-* *values* -- an array to hold the counter values of the counting events. $`{{\color{Darkorange}{\textsf{Note: The "values" array must be initialized for PAPI\_accum(), because its values are read in PAPI\_accum().}}}}`\$
+* *values* -- an array to hold the counter values of the counting events. $`{{\color{Darkorange}{\textsf{Note: The "values" array must be initialized for PAPI\_accum() because its values are read in PAPI\_accum().}}}}`\$
 
 ```c
 int EventSet;
