@@ -227,7 +227,7 @@ Fortran arguments for `PAPIF_stop`:
 
 **PAPI\_read** reads (copies) the counters of the indicated event set into the array, values. The counters are left counting after the read without resetting.
 
-**PAPI\_accum** adds the counters of the indicated event set into the array, values. The counters are reset and left counting after the call of this function. (Please make sure to see the note above regarding `PAPI_accum`.)
+**PAPI\_accum** adds the counters of the indicated event set to the array, values. The counters are reset and left counting after the call of this function. Please make sure the array (second parameter) is initialized, see not above for more details.
 
 **PAPI\_stop** stops the counting events in a previously defined event set and returns the current events.
 
