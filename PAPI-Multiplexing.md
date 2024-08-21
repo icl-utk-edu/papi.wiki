@@ -66,7 +66,9 @@ int retval = PAPI_set_multiplex(EventSet);
 ```
 Arguments for `PAPI_set_multiplex`:
 
-* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset.
+* *EventSet* -- an integer handle for a PAPI event set as created by PAPI\_create\_eventset. 
+
+$`{{\color{Darkorange}{\textsf{Note: PAPI\_set\_multiplex cannot be called until after the EventSet is bound to a component. See paragraph below for details.}}}}`\$
 
 #### Fortran:
 ```fortran
