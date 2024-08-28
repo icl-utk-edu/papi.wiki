@@ -81,6 +81,14 @@ To install PAPI with additional components, you have to specify them during conf
 For example, to install PAPI with the CUDA component enabled:
 
 	./configure --with-components="cuda"
+
+For CUDA, PAPI requires one environment variable: `PAPI_CUDA_ROOT`. This is
+required for both compiling and runtime. Typically in Linux one would export this (example is shown below) variable but
+some systems have software to manage environment variables (such as `module` or
+`spack`), so consult with your sysadmin if you have such management software. Eg:
+
+    export PAPI_CUDA_ROOT=/path/to/installed/cuda
+
 	
 If you want to install multiple components, you must specify them as a space separated list.
 
