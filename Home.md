@@ -1,4 +1,4 @@
-* [PAPI Library Overview](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview) *
+* [Essential PAPI Overview: Components and Functions of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview)
 * [How to Download and Install PAPI](Downloading-and-Installing-PAPI)
 * [PAPI Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/projectsdev/papi/docs/)
 * [How to Use PAPI](Using-PAPI)
