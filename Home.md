@@ -1,4 +1,4 @@
-* [Overview](#overview)
+* [Overview of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview)
 * [How to Download and Install PAPI](Downloading-and-Installing-PAPI)
 * [How to Use PAPI](Using-PAPI)
 * [Counting Floating Point Operations on Intel Sandy Bridge, Ivy Bridge and Haswell](PAPI-Flops)
