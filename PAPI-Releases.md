@@ -14,7 +14,7 @@
 # PAPI 7.2.0b1 Release
 ***
 
-PAPI 7.2.0b1 is now available as a beta release. This release introduces a new component, rocp_sdk, which supports AMD GPUs/APUs through the ROCprofiler-SDK interface, currently still under development and testing. The release also includes general improvements to the PAPI code, enhancing both design and functionality, as well as various bug fixes.
+PAPI 7.2.0b1 is now available as a beta release. This release introduces a new component, "rocp_sdk", which supports AMD GPUs/APUs through the ROCprofiler-SDK interface, currently still under development and testing. The release also includes general improvements to the PAPI code, enhancing both design and functionality, as well as various bug fixes.
 
 Additional Major Changes are:
 
