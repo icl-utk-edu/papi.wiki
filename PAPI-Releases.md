@@ -52,11 +52,17 @@ Efficiency cores on heterogeneous systems
 * SDE: support for ntv_code_to_info functionality
 * Removed the obsolete bundled perfctr and libpfm-3.y code
 
-Acknowledgements:
+## Acknowledgements:
+
 This release is the result of efforts from many people. The PAPI team would like to express special Thank
 s to Vince Weaver, Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Peinan Zhang, Rashawn K
 napp and Phil Mucci.
 
+## [Download papi-7.2.0b1.tar.gz](https://github.com/icl-utk-edu/papi/releases/download/papi-7-2-0b1-t/papi-7.2.0b1.tar.gz)
+
+To verify the integrity of the download, check the MD5 hash `md5sum papi-7.2.0b1.tar.gz`:
+
+    e81521450fab24e7d49c952bfc347935
 
 ***
 # PAPI 7.1.0 Release
