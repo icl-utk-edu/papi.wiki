@@ -54,9 +54,7 @@ Efficiency cores on heterogeneous systems
 
 ## Acknowledgements:
 
-This release is the result of efforts from many people. The PAPI team would like to express special Thank
-s to Vince Weaver, Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Peinan Zhang, Rashawn K
-napp and Phil Mucci.
+This release is the result of efforts from many people. The PAPI team would like to express special Thanks to Vince Weaver, Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Peinan Zhang, Rashawn Knapp and Phil Mucci.
 
 ## [Download papi-7.2.0b1.tar.gz](https://github.com/icl-utk-edu/papi/releases/download/papi-7-2-0b1-t/papi-7.2.0b1.tar.gz)
 
