@@ -1,4 +1,4 @@
-* [Essential PAPI Overview: Components and Functions of PAPI](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview)
+* [Key Overview](https://github.com/icl-utk-edu/papi/wiki/PAPI-Overview)
 * [How to Download and Install PAPI](Downloading-and-Installing-PAPI)
 * [PAPI Programmer's Reference (Man Pages)](http://icl.cs.utk.edu/projectsdev/papi/docs/)
 * [How to Use PAPI](Using-PAPI)
@@ -10,7 +10,7 @@
 
 ***
 
-# Overview 
+# Introduction
 
 The Performance Application Programming Interface (PAPI) provides tool designers and application engineers with a consistent interface and methodology for the use of low-level performance counter hardware found across the entire compute system (i.e. CPUs, GPUs, on/off-chip memory, interconnects, I/O system, energy/power, etc.). PAPI enables users to see, in near real time, the relations between software performance and hardware events across the entire computer system.
 
