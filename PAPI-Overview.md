@@ -156,7 +156,7 @@ The following table list all available components.
 * [Low Level Functions Code Example](https://github.com/icl-utk-edu/papi/wiki/PAPI-LL)
 * [High Level Functions Code Example](https://github.com/icl-utk-edu/papi/wiki/PAPI-HL)
 
-The above links provides a guide through example code. It is our intention that these code will be executable by simply copying it into a file, compiling it, and linking it to the PAPI library.
+The above links provide guides through example code. It is our intention that these code will be executable by simply copying it into a file, compiling it, and linking it to the PAPI library.
 
 ***
 # [Events](https://github.com/icl-utk-edu/papi/wiki/PAPI-Events)
