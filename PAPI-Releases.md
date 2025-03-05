@@ -25,7 +25,7 @@ Additional Major Changes are:
 * CUDA component:
   * Added support for heterogeneous NVIDIA GPU systems
   * Added support for "device" qualifier to reduce `papi_native_avail` output length
-* Updated libpfm4 to latest commit 762ca94010d9a8f21f0440c0b5807e9a2e849420
+* Updated libpfm4 to latest commit 762ca9
 * AMD power: Added support for family 25 (19h) processors in the RAPL component
 * Intel power: Added support for RaptorLake in the RAPL component
 * IBM POWER10: Added preset events
