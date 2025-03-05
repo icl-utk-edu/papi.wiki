@@ -1,5 +1,6 @@
 # PAPI Releases
 
+* [PAPI 7.2.0b2 Release](#papi-720b2-release) March 5th, 2025
 * [PAPI 7.2.0b1 Release](#papi-720b1-release) August 30, 2024
 * [PAPI 7.1.0 Release](#papi-710-release) December 20, 2023
 * [PAPI 7.0.1 Release](#papi-701-release) March 13, 2023
@@ -9,6 +10,42 @@
 * [PAPI 5.7.0 Release](#papi-570-release) March 4, 2019
 * [PAPI 5.6.0 Release](#papi-560-release) December 20, 2017
 * [PAPI 5.5.1 Release](#papi-551-release) November 18, 2016
+
+***
+# PAPI 7.2.0b2 Release
+***
+
+PAPI 7.2.0b2 is now available as a beta release. This release introduces improvements to the `rocp_sdk` component, which supports AMD GPUs/APUs through the ROCprofiler-SDK interface, currently still under development and testing. The release also includes general improvements to the PAPI code, enhancing both design and functionality, as well as various bug fixes.
+
+Additional Major Changes are:
+
+* AMD ROCprofiler-SDK component (`rocp_sdk`): Support for sampling (device profiling) mode, and multiple devices
+  * Tested on Instinct MI50, MI210, MI250x, and MI300A
+  * Sampling functionality has been tested successfully with ROCm-6.3.2. Earlier versions might lead to unexpected behavior
+* CUDA component:
+  * Added support for heterogeneous systems
+  * Added support for "device" qualifier to reduce `papi_native_avail` output length
+* Updated libpfm4 to latest commit 762ca94010d9a8f21f0440c0b5807e9a2e849420
+* AMD power: Added support for family 25 (19h) processors in the RAPL component
+* Intel power: Added support for RaptorLake in the RAPL component
+* IBM POWER10: Added preset events
+* Updated `papi_events.csv` to remove deprecated preset events
+* Improvements in the Counter Analysis Toolkit (CAT)
+* Added tests for the `lmsensors` component
+* Allow user to optionally disable `perf_event`, `perf_events_uncore`, and cpu
+* Sysdetect: allow users to disable component
+* papi_mem_info: added support for ARM Neoverse V2
+* Testing: `run_tests.sh` tests only active components
+
+## Acknowledgements:
+
+This release is the result of many people's efforts. The PAPI team would like to express special thanks to Vince Weaver, Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Peinan Zhang, Rashawn Knapp, and Phil Mucci.
+
+## [Download papi-7.2.0b2.tar.gz](https://github.com/icl-utk-edu/papi/releases/download/papi-7-2-0b2-t/papi-7.2.0b2.tar.gz)
+
+To verify the integrity of the download, check the MD5 hash `md5sum papi-7.2.0b2.tar.gz`:
+
+    f75e93d9b3abdeb7736a713f9db76b73
 
 ***
 # PAPI 7.2.0b1 Release
