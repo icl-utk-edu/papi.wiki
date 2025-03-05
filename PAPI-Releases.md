@@ -34,7 +34,7 @@ Additional Major Changes are:
 * Added tests for the `lmsensors` component
 * Allow user to optionally disable `perf_event`, `perf_events_uncore`, and cpu
 * Sysdetect: allow users to disable component
-* papi_mem_info: added support for ARM Neoverse V2
+* `papi_mem_info` utility: added support for ARM Neoverse V2
 * Testing: `run_tests.sh` tests only active components
 
 ## Acknowledgements:
