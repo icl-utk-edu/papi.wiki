@@ -1,6 +1,6 @@
 # Bug Report Guidelines
 
-If you encounter a PAPI problem during compilation or at runtime, such as segmentation faults, please follow the instructions below and send an email to <ptools-perfapi@icl.utk.edu>.
+If you encounter a PAPI problem during installation or at runtime, such as segmentation faults, please follow the instructions below and create in issue [here](https://github.com/icl-utk-edu/papi/issues).
 
 ***
 ## If PAPI cannot be installed:
