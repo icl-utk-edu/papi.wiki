@@ -40,7 +40,8 @@ The objective is to enable monitoring of both types of performance events---hard
 
 * Visit our FAQ at: <https://icl-utk-edu.github.io/papi/PAPI_FAQ.html> 
   or read a snapshot of the FAQ in papi/PAPI_FAQ.html
-* For assistance with PAPI, email ptools-perfapi@icl.utk.edu.
+* For questions and assistance with PAPI, email ptools-perfapi@icl.utk.edu.
+* For bug reports, create an issue [here](https://github.com/icl-utk-edu/papi/issues).
 * You can also join the PAPI User Google group by going to
   <https://groups.google.com/a/icl.utk.edu/forum/#!forum/ptools-perfapi> 
   to read historical postings to the list.
