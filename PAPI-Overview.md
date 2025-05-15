@@ -109,8 +109,6 @@ The following table list all available components.
 **CPU**| |
 | |[perf_event](https://github.com/icl-utk-edu/papi/blob/master/src/components/perf_event/README.md)| Linux perf_event CPU counters (default)
 | |[perf_event_uncore](https://github.com/icl-utk-edu/papi/blob/master/src/components/perf_event_uncore/README.md)| Linux perf_event CPU uncore and northbridge (default)
-| |perfctr | Linux perfctr CPU counters (only used for Linux before 2.6.31.)
-| |perfctr_ppc | Linux perfctr CPU counters for IBM PowerPC (9) architecture (only used for Linux before 2.6.31.)
 | |perfmon_ia64 | Linux perfmon2 CPU counters for Itanium architecture (only used for Linux before 2.6.31.)
 | |perfmon2 | Linux perfmon2 CPU counters (only used for Linux before 2.6.31.)
 **GPU** | |
