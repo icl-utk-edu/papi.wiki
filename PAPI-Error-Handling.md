@@ -21,7 +21,7 @@ All of the functions contained in the PAPI library return standardized error cod
 |-6	|PAPI\_EBUG	|Internal error, please send mail to the developers
 |-7	|PAPI\_ENOEVNT	|Hardware event does not exist
 |-8	|PAPI\_ECNFLCT	|Hardware event exists, but cannot be counted due to counter resource limitations
-|-9	|PAPI\_ENOTRUN	|No events or event sets are currently not counting
+|-9	|PAPI\_ENOTRUN	|The EventSet is currently not running
 |-10|	PAPI\_EISRUN|	Event Set is currently running
 |-11|	PAPI\_ENOEVST|	No such event set available
 |-12|	PAPI\_ENOTPRESET|	Event is not a valid preset
