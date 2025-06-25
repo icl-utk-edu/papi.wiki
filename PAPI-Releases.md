@@ -1,7 +1,7 @@
 # PAPI Releases
 
-* [PAPI 7.2.0 Release](#papi-720-release) June, 2025 (IN PROCESS)
-* [PAPI 7.2.0b2 Release](#papi-720b2-release) March 5th, 2025
+* [PAPI 7.2.0 Release](#papi-720-release) June 25, 2025
+* [PAPI 7.2.0b2 Release](#papi-720b2-release) March 5, 2025
 * [PAPI 7.2.0b1 Release](#papi-720b1-release) August 30, 2024
 * [PAPI 7.1.0 Release](#papi-710-release) December 20, 2023
 * [PAPI 7.0.1 Release](#papi-701-release) March 13, 2023
@@ -13,7 +13,7 @@
 * [PAPI 5.5.1 Release](#papi-551-release) November 18, 2016
 
 ***
-# PAPI 7.2.0 Release  (IN PROCESS)
+# PAPI 7.2.0 Release
 ***
 
 PAPI 7.2.0 is now available as the next major release. This release officially introduces two new components: (1) rocp_sdk: Supports AMD GPUs and APUs via the ROCprofiler-SDK interface; (2) topdown: Provides proper support for Intel topdown metrics. PAPI 7.2.0 also introduces preset events for non-CPU devices, starting with CUDA events. In addition, component code has been extended to include a statistics qualifier (e.g., for CUDA events), offering more concise and functional output in the papi_native_avail utility.
@@ -67,7 +67,7 @@ would like to extend a special thank you to Vince Weaver, Willow Cunningham,
 Stephane Eranian (for libpfm4), William Cohen, Steve Kaufmann, Dandan Zhang,
 Yoshihiro Furudera, Akio Kakuno, Richard Evans, Humberto Gomes and Phil Mucci.
 
-## [Download papi-7.2.0.tar.gz (IN PROCESS)](https://github.com/icl-utk-edu/papi/releases/download/papi-7-2-0-t/papi-7.2.0.tar.gz)
+## [Download papi-7.2.0.tar.gz](https://github.com/icl-utk-edu/papi/releases/download/papi-7-2-0-t/papi-7.2.0.tar.gz)
 
 To verify the integrity of the download, check the MD5 hash `md5sum papi-7.2.0.tar.gz`:
 
