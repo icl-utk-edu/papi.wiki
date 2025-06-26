@@ -71,7 +71,7 @@ Yoshihiro Furudera, Akio Kakuno, Richard Evans, Humberto Gomes and Phil Mucci.
 
 To verify the integrity of the download, check the MD5 hash `md5sum papi-7.2.0.tar.gz`:
 
-    TBD
+    fc7f90ef8686d15261831fd35dfdbb1b
 
 
 
