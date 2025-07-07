@@ -1,6 +1,6 @@
 # Bug Report Guidelines
 
-If you encounter a PAPI problem during installation or at runtime, such as segmentation faults, please follow the instructions below and create in issue [here](https://github.com/icl-utk-edu/papi/issues).
+If you encounter a PAPI problem during installation or at runtime, such as segmentation faults, please follow the instructions below and create an issue [here](https://github.com/icl-utk-edu/papi/issues).
 
 ***
 ## If PAPI cannot be installed:
