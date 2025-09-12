@@ -1,8 +1,8 @@
 # PAPI Releases
 
-* [PAPI 7.2.0 Release](#papi-720-release) June 25, 2025
-* [PAPI 7.2.0b2 Release](#papi-720b2-release) March 5, 2025
-* [PAPI 7.2.0b1 Release](#papi-720b1-release) August 30, 2024
+* [PAPI 7.2.0 Release](https://github.com/icl-utk-edu/papi/releases/tag/papi-7-2-0-t) June 25, 2025
+* [PAPI 7.2.0b2 Release](https://github.com/icl-utk-edu/papi/releases/tag/papi-7-2-0b2-t) March 5, 2025
+* [PAPI 7.2.0b1 Release](https://github.com/icl-utk-edu/papi/releases/tag/papi-7-2-0b1-t) August 30, 2024
 * [PAPI 7.1.0 Release](#papi-710-release) December 20, 2023
 * [PAPI 7.0.1 Release](#papi-701-release) March 13, 2023
 * [PAPI 7.0.0 Release](#papi-700-release) November 15, 2022
