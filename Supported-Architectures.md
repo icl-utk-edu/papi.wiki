@@ -12,7 +12,7 @@
 |        | Family 10h   | |
 |        | Opteron      | |
 |        | Athlon       | |
-|**AMD GPUs**| Vega     | power monitoring, temperature, fan |
+|**AMD GPUs** <br>([More details - amd_smi component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-AMD_SMI-Component)) <br> ([More details - rocp_sdk component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-ROCP_SDK-Component))| Vega     | power monitoring, temperature, fan |
 |**ARM** | Cortex, Cavium ThunderX, ARM64 | uncore | |
 |**Cray**| Gemini network | |
 |        | Aries network | | 
@@ -32,7 +32,7 @@
 |        | Knights Landing | Power monitoring and capping |
 |        | Knights Corner | Power monitoring |
 |**InfiniBand**| InfiniBand network | |
-|**NVIDIA**| Volta | NVLink, Power monitoring and capping |
+|**NVIDIA** <br> ([More details - cuda component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-Cuda-Component))| Volta | NVLink, Power monitoring and capping |
 |        | Pascal | NVLink, Power monitoring |
 |        | Maxwell | Power monitoring |
 |        | Kepler | Power monitoring |
