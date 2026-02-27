@@ -12,7 +12,7 @@
 |        | Family 10h   | |
 |        | Opteron      | |
 |        | Athlon       | |
-|**AMD GPUs** <br><nobr>([More details - amd_smi component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-AMD_SMI-Component))</nobr> <br> ([More details - rocp_sdk component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-ROCP_SDK-Component))| Vega     | power monitoring, temperature, fan |
+|**AMD GPUs**<br>([More details - amd_smi component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-AMD_SMI-Component))<br>([More details - rocp_sdk component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-ROCP_SDK-Component))| Vega     | power monitoring, temperature, fan |
 |**ARM** | Cortex, Cavium ThunderX, ARM64 | uncore | |
 |**Cray**| Gemini network | |
 |        | Aries network | | 
