@@ -60,6 +60,7 @@
     <th>Supported GPU Architectures</th>
     <th>Latest Validated APU</th>
     <th>Latest Validated GPU</th>
+    <th>Component Specific Compatibility Details</th>
   </tr>
   <tr>
     <td><code>amd_smi</code></td>
@@ -67,6 +68,7 @@
     <td>CDNA3</td>
     <td>MI300A</td>
     <td>MI325X</td>
+    <td><a href="https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-AMD_SMI-Component">Hardware and Software Support - AMD_SMI Component</a></td>
   </tr>
   <tr>
     <td><code>rocm</code></td>
@@ -74,6 +76,7 @@
     <td>CDNA3</td>
     <td>MI300A</td>
     <td>MI325X</td>
+    <td>N/A</td>
   </tr>
   <tr>
     <td><code>rocm_smi</code></td>
@@ -81,6 +84,7 @@
     <td>CDNA2</td>
     <td>MI300A</td>
     <td>MI250X</td>
+    <td>N/A</td>
   </tr>
   <tr>
     <td><code>rocp_sdk</code></td>
@@ -88,10 +92,9 @@
     <td>CDNA3</td>
     <td>MI300A</td>
     <td>MI325X</td>
+    <td><a href="https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-ROCP_SDK-Component">Hardware and Software Support - ROCP_SDK Component</a></td>
   </tr>
 <table>
-
-For further information on the `amd_smi` and `rocp_sdk` components please visit the GitHub Wiki pages [Hardware and Software Support - AMD_SMI Component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-AMD_SMI-Component) and [Hardware and Software Support - ROCP_SDK Component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-ROCP_SDK-Component) respectively.
 
 ## NVIDIA
 <table>
@@ -99,15 +102,15 @@ For further information on the `amd_smi` and `rocp_sdk` components please visit 
     <th>PAPI Component</th>
     <th>Supported Architectures</th>
     <th>Latest Validated GPU</th>
+    <th>Component Specific Compatibility Details</th>
   </tr>
   <tr>
     <td><code>cuda</code></td>
     <td>Blackwell</td>
     <td>RTX Pro 6000</td>
+    <td><a href="https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-Cuda-Component">Hardware and Software Support - Cuda Component</a></td>
   </tr>
 <table>
-
-For further information on the `cuda` component please visit the GitHub Wiki Page [Hardware and Software Support - Cuda Component](https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-Cuda-Component).
 
 ## Intel
 <table>
