@@ -56,43 +56,28 @@
 <table>
   <tr>
     <th>PAPI Component</th>
-    <th>Supported APU Architectures</th>
-    <th>Supported GPU Architectures</th>
-    <th>Latest Validated APU</th>
-    <th>Latest Validated GPU</th>
-    <th>Component Specific Compatibility Details</th>
+    <th>Latest Supported APUs/GPUs</th>
+    <th>Notes</th>
   </tr>
   <tr>
     <td><code>amd_smi</code></td>
-    <td>CDNA3</td>
-    <td>CDNA3</td>
-    <td>MI300A</td>
-    <td>MI325X</td>
-    <td><a href="https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-AMD_SMI-Component">Hardware and Software Support - AMD_SMI Component</a></td>
+    <td>MI300A/MI325X</td>
+    <td>N/A</td>
   </tr>
   <tr>
     <td><code>rocm</code></td>
-    <td>CDNA3</td>
-    <td>CDNA3</td>
-    <td>MI300A</td>
-    <td>MI325X</td>
+    <td>MI300A/MI325X</td>
     <td>N/A</td>
   </tr>
   <tr>
     <td><code>rocm_smi</code></td>
-    <td>CDNA3</td>
-    <td>CDNA2</td>
-    <td>MI300A</td>
-    <td>MI250X</td>
+    <td>MI300A/MI250X</td>
     <td>N/A</td>
   </tr>
   <tr>
     <td><code>rocp_sdk</code></td>
-    <td>CDNA3</td>
-    <td>CDNA3</td>
-    <td>MI300A</td>
-    <td>MI325X</td>
-    <td><a href="https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-ROCP_SDK-Component">Hardware and Software Support - ROCP_SDK Component</a></td>
+    <td>MI300A/MI325X</td>
+    <td>N/A</td>
   </tr>
 <table>
 
@@ -100,15 +85,13 @@
 <table>
   <tr>
     <th>PAPI Component</th>
-    <th>Supported Architectures</th>
-    <th>Latest Validated GPU</th>
-    <th>Component Specific Compatibility Details</th>
+    <th>Latest Supported GPUs</th>
+    <th>Notes</th>
   </tr>
   <tr>
     <td><code>cuda</code></td>
-    <td>Blackwell</td>
-    <td>RTX Pro 6000</td>
-    <td><a href="https://github.com/icl-utk-edu/papi/wiki/Hardware-and-Software-Support-%E2%80%90-Cuda-Component">Hardware and Software Support - Cuda Component</a></td>
+    <td>Blackwell (RTX Pro 6000)</td>
+    <td>N/A</td>
   </tr>
 <table>
 
@@ -116,13 +99,13 @@
 <table>
   <tr>
     <th>PAPI Component</th>
-    <th>Supported Architectures</th>
-    <th>Latest Validated GPU</th>
+    <th>Latest Supported GPUs<br></th>
+    <th>Notes</th>
   </tr>
   <tr>
     <td><code>intel_gpu</code></td>
-    <td>Xe2-HPG</td>
-    <td>Arc B580</td>
+    <td>Battlemage (Arc B580)</td>
+    <td>N/A</td>
   </tr>
 <table>
 
