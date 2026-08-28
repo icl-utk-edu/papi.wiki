@@ -95,6 +95,8 @@
   </tr>
 <table>
 
+The compute capability (CC) the PAPI team has tested up to is 12.0 as referenced above and serves as an upper bound. Although, 12.0 serves as an upper bound PAPI supports CC's beginning at 3.7 with Kepler. Please see the `cuda` component [README.md](https://github.com/icl-utk-edu/papi/blob/master/src/components/cuda/README.md) for more details.
+
 ## Intel
 <table>
   <tr>
