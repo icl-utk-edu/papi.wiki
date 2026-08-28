@@ -90,7 +90,7 @@
   </tr>
   <tr>
     <td><code>cuda</code></td>
-    <td>Blackwell (RTX Pro 6000)</td>
+    <td>Blackwell (GB202 -- CC 12.0)</td>
     <td>N/A</td>
   </tr>
 <table>
