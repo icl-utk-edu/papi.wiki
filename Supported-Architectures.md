@@ -61,7 +61,7 @@
   </tr>
   <tr>
     <td><code>amd_smi</code></td>
-    <td>MI300A/MI325X</td>
+    <td>MI300A/MI250X/MI300X/MI325X/MI355X</td>
     <td>N/A</td>
   </tr>
   <tr>
@@ -76,7 +76,7 @@
   </tr>
   <tr>
     <td><code>rocp_sdk</code></td>
-    <td>MI300A/MI325X</td>
+    <td>MI300A/MI250X/MI300X/MI325X/MI355X</td>
     <td>N/A</td>
   </tr>
 <table>
